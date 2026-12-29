@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Export the editable vectors in the sizes required by InkApp.
+set -euo pipefail
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
+inkscape leafgram.svg --export-filename=leafgram.png
+for asset in app_icon_s:88 leaf:184; do
+    inkscape reader.svg --export-width="${asset#*:}" --export-type=png --export-filename=- |
+        convert png:- -alpha off -threshold 50% -depth 1 -strip "../app/assets/${asset%:*}.png"
+done

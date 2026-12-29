@@ -4,7 +4,7 @@ local function noop() end
 local ctx = {input = {}, clock = {}, device = {}, state = {}, storage = {}, fonts = {},
     net = {}, package = {}, random = {}, invalidate = noop}
 function ctx.storage:exists() return false end
-function ctx.package:image(key) assert(key == "leaf") return {width = 130} end
+function ctx.package:image(key) assert(key == "leaf") return {width = 184} end
 function ctx.clock:now() return {valid = true, epoch_sec = 1700000000} end
 function ctx.random:bytes(n) return ("r"):rep(n) end
 function ctx.net:request(req, callback)
@@ -37,40 +37,54 @@ local function tap(y)
     assert(on_input(ctx, {type = "pointer", x = 240, y = y, phase = "up", gesture = "tap"}))
 end
 
+-- A public build opens directly into the preview. Hidden developer actions
+-- cannot be triggered by old touch coordinates or an extra keypress.
 ctx.device.model = "x4_classic"
 on_load(ctx)
 see("LeafGram")
+see("Your chats, on paper.")
+see("Telegram for Xteink")
+see("Open preview")
+assert(not drawn["Test connection"] and not drawn["Session and standby"])
 press("ok")
-see("LEAFGRAM  /  PREVIEW")
+see("Preview")
+see("Anna")
 assert(not ctx.net.finish)
-press("back")
-press("down")
-press("ok")
-see("SAMPLE  /  OFFLINE")
 press("back")
 on_leave(ctx)
 
 ctx.device.model, ctx.input.pointer = "x4_pro", true
 on_load(ctx)
-tap(520)
+assert(not on_input(ctx, {type = "pointer", x = 240, y = 470, phase = "up", gesture = "tap"}))
+tap(614)
 see("Anna")
-press("back")
-tap(680)
-see("Session and standby")
-press("back")
+assert(on_input(ctx, {type = "pointer", x = 352, y = 728, phase = "up", gesture = "tap"}))
+see("Settings")
 tap(600)
-ctx.net.finish(true)
-see("Telegram responded")
+assert(ctx.state.reverseScroll)
 press("back")
-tap(600)
-ctx.net.finish(false)
-see("Could not connect")
+see("Chats")
 press("back")
-tap(600)
-press("back")
-assert(ctx.net.cancelled)
-ctx.net.finish(true)
 see("LeafGram")
-assert(not next(ctx.state))
+assert(not ctx.net.finish)
 on_leave(ctx)
-print("Classic keys, Pro taps, network probe and cancellation passed")
+
+-- A provisioned build offers a real login or unlock as the only action.
+local provider = require("provider")
+provider.preview = nil
+on_load(ctx)
+see("Link with Telegram")
+function ctx.storage:exists() return true end
+on_load(ctx)
+see("Unlock chats")
+on_leave(ctx)
+
+local probe = require("probe")
+local result
+probe(ctx, function(ok) result = ok end)
+ctx.net.finish(true)
+assert(result)
+probe(ctx, function(ok, err) result = ok or err end)
+ctx.net.finish(false)
+assert(result == "unexpected_response")
+print("Classic keys, Pro taps, launch modes and direct probe passed")

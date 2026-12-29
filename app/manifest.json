@@ -1,7 +1,7 @@
 {
   "app_id": "octoleo.leafgram",
   "display_name": "LeafGram",
-  "description": "Your chats, on paper. An unofficial client for Xteink that uses the Telegram API. Preview the reading experience or check your connection to Telegram.",
+  "description": "Telegram for Xteink. Your chats, on paper. LeafGram uses the Telegram API. This preview includes offline conversations and local replies.",
   "author": "OctoLeo",
   "version": "0.1.0",
   "api": "2.40",

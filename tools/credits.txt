@@ -5,4 +5,4 @@ Includes LuaGram v0.1.0 by OctoLeo under the Apache License 2.0.
 https://github.com/octoleo/luagram
 See license.txt for both projects.
 
-LeafGram is an unofficial app using the Telegram API. It is independent of Telegram and Xteink.
+LeafGram uses the Telegram API and is independent of Telegram and Xteink.

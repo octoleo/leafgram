@@ -2,7 +2,7 @@
 -- The development file contains an application registration and a fresh,
 -- unapproved transport key. Neither is a signed-in Telegram account.
 local session = require("luagram.session")
-local M = {}
+local M = {development = true}
 local file = "leafgram.dev"
 
 local function credentials(ctx, key)

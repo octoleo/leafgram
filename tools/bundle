@@ -33,7 +33,7 @@ copy_file() {
     install -m 0644 -- "$1" "$stage/$2"
 }
 
-for module in index screen chats login vault probe lock standby sample; do
+for module in index screen chats thread compose dialogs login vault probe lock standby sample; do
     copy_file "app/$module.lua" "$module.lua"
 done
 copy_file "$provider" provider.lua
