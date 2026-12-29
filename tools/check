@@ -24,4 +24,5 @@ if [[ ${SKIP_PROVISION:-0} == 1 && -z ${CI:-} ]]; then
     echo "Skipping local provisioning tests (SKIP_PROVISION=1)."
 else
     python3 -I tests/provision.py
+    python3 -I tests/confirm.py
 fi

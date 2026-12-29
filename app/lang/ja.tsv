@@ -1,0 +1,153 @@
+Back	戻る
+Back to cancel	戻るでキャンセル
+Cancel	キャンセル
+Your chats, on paper.	紙の上で、チャットを。
+Telegram for Xteink	Xteink 用 Telegram
+Open preview	プレビューを開く
+Preview	プレビュー
+Exit preview	プレビュー終了
+Link with Telegram	Telegram と連携
+Unlock chats	ロックを解除
+Unlock code	解除コード
+Settings	設定
+Back to chats	チャットに戻る
+Scrolling · Normal	スクロール・通常
+Scrolling · Reversed	スクロール・反転
+Turn off standby	待機中の同期を停止
+Enable standby	待機中の同期を開始
+Forget this reader	この端末を削除
+Lock LeafGram	LeafGram をロック
+Test connection	接続テスト
+LeafGram uses the Telegram API.	LeafGram は Telegram API を使用します。
+Down shows older messages.	下で古いメッセージを表示。
+Up shows older messages.	上で古いメッセージを表示。
+Preview replies stay here until you exit.	プレビューの返信は終了時に消えます。
+Standby checks the unread count every ten minutes when enabled.	待機中は10分ごとに未読数を確認します。
+
+Private chat	個人チャット
+Group	グループ
+Channel	チャンネル
+Saved Messages	保存したメッセージ
+Chat	チャット
+Personal notes	自分用メモ
+You	自分
+{days}d	{days}日
+Disappearing message	消えるメッセージ
+Could not load	読み込めません
+Check Wi-Fi and try again. If your session expired, link this reader again.	Wi-Fi を確認して再試行してください。期限切れなら端末を再連携してください。
+QR unavailable	QR コードがありません
+Open the chat on your phone.	スマホでチャットを開いてください。
+Open in Telegram	Telegram で開く
+Scan to open this message.	スキャンしてメッセージを開く。
+Scan to open this chat.	スキャンしてチャットを開く。
+Read status unconfirmed	既読状態を確認できません
+Broadcast channel	配信チャンネル
+Open this channel in Telegram. Channel support is in development.	Telegram で開いてください。チャンネル機能は開発中です。
+Opening chat…	チャットを開いています…
+More	続き
+First	最初へ
+Refresh	更新
+Chats	チャット
+No chats on this page.	このページにはチャットがありません。
+Refreshing chats…	チャットを更新中…
+
+Write a message	メッセージを書く
+Message limit is 256 bytes.	上限は256バイトです。
+Invalid text.	無効な文字です。
+Message…	メッセージ…
+Write a reply…	返信を書く…
+Loading…	読み込み中…
+Could not refresh this chat	チャットを更新できません
+Keyboard unavailable	キーボードが使えません
+Check your message	メッセージを確認
+Sending…	送信中…
+Unconfirmed · check before resending	未確認・再送前に確認
+Replying to {name}	{name} に返信
+Replying to yourself	自分に返信
+OK to send   ·   Right to edit	OK 送信 · 右 編集
+Up / Down to scroll   ·   OK to write	上下 スクロール · OK 作成
+No messages yet	メッセージはありません
+Read-only channel	閲覧専用チャンネル
+photo	写真
+voice	音声
+video	動画
+audio	オーディオ
+sticker	スタンプ
+file	ファイル
+poll	投票
+link	リンク
+service	システム
+text	テキスト
+message	メッセージ
+
+Standby is off	待機同期オフ
+Checking for updates	更新を確認中
+Saved count	保存済みの件数
+Up to date	最新の状態です
+Could not refresh	更新できません
+Could not save update	更新を保存できません
+{count} unread	未読 {count} 件
+Last update {time}	最終更新 {time}
+A sleeping reader needs secure access to its session. This build keeps the key off the reader and refreshes chats when you unlock.	待機中は安全にセッションを開けません。鍵は端末に保存されず、解除時にチャットを更新します。
+Check lock screen	ロック画面を確認
+Could not clear the saved count. Check storage and try again.	保存した件数を消せません。ストレージを確認して再試行してください。
+
+Checking Telegram…	Telegram を確認中…
+Contacting Telegram over Wi-Fi. No account or messages are needed.	Wi-Fi で Telegram に接続します。アカウントやメッセージは不要です。
+Telegram responded	Telegram が応答しました
+This reader reached Telegram directly and received a matching response. No login was attempted.	端末から Telegram に直接接続し、正しい応答を受け取りました。ログインは試行していません。
+Check the clock	時計を確認
+Set the reader’s date and time and try again.	端末の日付と時刻を設定して再試行してください。
+Could not connect	接続できません
+Check your saved Wi-Fi network and try again.	登録した Wi-Fi を確認して再試行してください。
+Check the date and time on your reader.	端末の日付と時刻を確認してください。
+No connection	未接続
+Retry	再試行
+Reconnect to Wi-Fi and try again.	Wi-Fi に再接続してお試しください。
+New messages	新着メッセージ
+
+Session expired	セッション期限切れ
+Remove the local session, then link this reader again.	端末のセッションを削除し、再連携してください。
+The development reader needs a new transport key for data center {dc}.	テスト端末にデータセンター {dc} 用の新しい通信鍵が必要です。
+The private development file is missing from this reader.	端末に非公開の開発用ファイルがありません。
+Telegram could not confirm the sign-in. Try again.	Telegram でログインを確認できません。再試行してください。
+Check the unlock code and try again. A damaged file also prevents access.	解除コードを確認して再試行してください。ファイルの破損でも開けません。
+Could not link	連携できません
+Check Wi-Fi and try again. If you already scanned a code, check Devices in Telegram.	Wi-Fi を確認して再試行してください。スキャン済みなら Telegram の「デバイス」を確認してください。
+Requesting a fresh code…	新しいコードを取得中…
+Finish on your computer	パソコンで完了
+Run tools/confirm on your computer for data center {dc}. Then choose Continue.	パソコンでデータセンター {dc} 用に tools/confirm を実行し、「続行」を選択してください。
+Continue	続行
+Finish setup	設定を完了
+On your phone, open Telegram.\nGo to Settings, then Devices.\nChoose Link Desktop Device and scan.	スマホで Telegram を開きます。\n設定からデバイスへ進みます。\nPC を連携してスキャンします。
+
+Session not saved	セッション未保存
+Revoke the new session under Telegram’s Settings and Devices. Remove any remaining development file.	Telegram の「設定」→「デバイス」で新しいセッションを終了し、残っている開発用ファイルを削除してください。
+Remove development file	開発ファイルを削除
+Delete leafgram.dev from this reader before opening the saved session.	保存済みセッションを開く前に端末から leafgram.dev を削除してください。
+Could not remove session	セッション削除失敗
+Check reader storage and try again.	端末のストレージを確認して再試行してください。
+Session removed	セッション削除済み
+Revoke this reader in Telegram under Settings and Devices.	Telegram の「設定」→「デバイス」でこの端末を解除してください。
+Forget this reader?	この端末を削除しますか？
+Delete the encrypted session and unread count from this reader. To revoke access on Telegram, remove this device in Telegram’s Devices menu too.	端末の暗号化セッションと未読数を削除します。アクセスを取り消すには Telegram の「デバイス」からも削除してください。
+Remove local session	端末のセッションを削除
+
+Weekend walks	週末の散歩
+The reading room	読書室
+I saved your place in the book. Look for the pressed leaf on page 47.	続きのところに印をつけておいたよ。47ページの押し葉を探してね。
+Did I leave my bookmark at your place?	しおり、そっちに忘れたかな？
+The jacarandas are flowering again.	ジャカランダがまた咲いたよ。
+Under the trees by the gate?	門のそばの木の下？
+How about the garden this time?	今度は庭にしない？
+Where shall we meet?	どこで会う？
+I have your book. I’ll bring it this afternoon.	本、預かってるよ。今日の午後持っていくね。
+Meet at the trailhead at six? We should catch the sunrise over Windhoek.	6時に登山口で会おうか？ウィントフックの朝日が見られそう。
+The ridge trail is open.	尾根道が通れるよ。
+I’ll bring coffee for everyone.	みんなの分のコーヒーを持っていくね。
+This week’s question\n\nWhich book felt completely different the second time you read it?	今週の質問\n\n読み返したら印象がまるで変わった本は何ですか？
+Our next meeting is at the library on Saturday at ten.	次回は土曜日10時、図書館で会いましょう。
+Found the map! I’ll bring it tomorrow.	地図があったよ！明日持っていくね。
+Do you still have that old trail map?	あの古い登山地図、まだ持ってる？
+Packing list\n\nWater, hat, binoculars, coffee and a spare mug.	持ち物リスト\n\n水、帽子、双眼鏡、コーヒー、予備のマグカップ。
+Unknown preview chat	不明なプレビューチャット

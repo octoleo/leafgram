@@ -30,7 +30,9 @@ end
 function M.start(ctx, provider, notify)
     local flow, stopped, timer, job = {}, false
     function flow:cancel()
+        if stopped then return end
         stopped = true
+        if ctx.device and ctx.device.keep_awake then ctx.device:keep_awake(0) end
         if timer then timer:cancel(); timer = nil end
         if job then job:cancel(); job = nil end
     end
@@ -51,12 +53,15 @@ function M.start(ctx, provider, notify)
     function adapter.post(url, data, done)
         job = post(url, data, function(...)
             job = nil
-            if not stopped then done(...) end
+            if not stopped then
+                if ctx.budget then ctx.budget:extend() end
+                done(...)
+            end
         end)
         return job
     end
 
-    local session, client, auth, accepted, stale
+    local session, client, auth, accepted, stale, waiting
     local visited, keys = {}, {}
     local connect, result
     local function authorized(value)
@@ -66,6 +71,27 @@ function M.start(ctx, provider, notify)
             or not user.self or user.bot or user.deleted then return fail("login_failed") end
         flow:cancel()
         notify("authorized", session)
+    end
+
+    -- While Telegram awaits a password, the local helper has exclusive use
+    -- of this key. Do not poll or resume until the user signals completion.
+    -- A button press is never proof that the account was authorized.
+    function flow:resume()
+        if stopped or not waiting then return end
+        waiting = false
+        notify("connecting")
+        if stopped then return end
+        client:request({ _ = "users.getUsers", id = {{ _ = "inputUserSelf" }} },
+            function(users, err)
+                if stopped then return end
+                if err == "AUTH_KEY_DUPLICATED" then return fail("key_unavailable", session.dc) end
+                if not users then
+                    waiting = true
+                    return notify("password", flow, session.dc)
+                end
+                if not users or #users ~= 1 then return fail("login_failed") end
+                authorized({ _ = "auth.authorization", user = users[1] })
+            end)
     end
 
     -- Updates arrive while LuaGram is still processing a response. Poll only
@@ -121,6 +147,10 @@ function M.start(ctx, provider, notify)
     function result(token, err)
         if stopped then return end
         if err == "SESSION_PASSWORD_NEEDED" then
+            if provider.computer and not provider.proof then
+                waiting = true
+                return notify("password", flow, session.dc)
+            end
             if type(provider.proof) ~= "function" then return fail("password_required") end
             return auth:password(function(params)
                 if stopped then return end
@@ -166,15 +196,25 @@ function M.start(ctx, provider, notify)
                 or type(api.qr) ~= "function" or type(api.import_qr) ~= "function"
                 or type(api.password) ~= "function" then return fail("setup_required") end
             auth = api
-            if migration then auth:import_qr(migration, result) else auth:qr(result) end
+            if migration then
+                auth:import_qr(migration, result)
+            elseif provider.computer and provider.pending == dc then
+                -- The reader may have slept while the computer was finishing.
+                -- Wait for explicit confirmation before reusing the key.
+                waiting = true
+                notify("password", flow, dc)
+            else
+                auth:qr(result)
+            end
         end)
         if not ok then fail("key_unavailable", dc) end
     end
 
     if not adapter.now() then fail("invalid_clock")
     else
+        if ctx.device and ctx.device.keep_awake then ctx.device:keep_awake(300000) end
         notify("connecting")
-        connect(provider.dc)
+        connect(provider.computer and provider.pending or provider.dc)
     end
     return flow
 end

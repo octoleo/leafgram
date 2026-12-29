@@ -1,0 +1,153 @@
+Back	Zpět
+Back to cancel	Zpět pro zrušení
+Cancel	Zrušit
+Your chats, on paper.	Vaše chaty na papíře.
+Telegram for Xteink	Telegram pro Xteink
+Open preview	Spustit ukázku
+Preview	Ukázka
+Exit preview	Ukončit
+Link with Telegram	Připojit Telegram
+Unlock chats	Odemknout chaty
+Unlock code	Kód pro odemknutí
+Settings	Nastavení
+Back to chats	Zpět na chaty
+Scrolling · Normal	Běžné posouvání
+Scrolling · Reversed	Obrácené posouvání
+Turn off standby	Vypnout pohotovost
+Enable standby	Zapnout pohotovost
+Forget this reader	Zapomenout čtečku
+Lock LeafGram	Zamknout LeafGram
+Test connection	Test připojení
+LeafGram uses the Telegram API.	LeafGram používá API Telegramu.
+Down shows older messages.	Dolů zobrazí starší zprávy.
+Up shows older messages.	Nahoru zobrazí starší zprávy.
+Preview replies stay here until you exit.	Po ukončení ukázky odpovědi zmizí.
+Standby checks the unread count every ten minutes when enabled.	V pohotovosti se počet nepřečtených zpráv kontroluje každých 10 minut.
+
+Private chat	Soukromý chat
+Group	Skupina
+Channel	Kanál
+Saved Messages	Uložené zprávy
+Chat	Chat
+Personal notes	Osobní poznámky
+You	Vy
+{days}d	{days}d
+Disappearing message	Mizející zpráva
+Could not load	Načtení se nezdařilo
+Check Wi-Fi and try again. If your session expired, link this reader again.	Zkontrolujte Wi-Fi a zkuste to znovu. Pokud relace vypršela, znovu připojte čtečku.
+QR unavailable	QR kód není dostupný
+Open the chat on your phone.	Otevřete chat v telefonu.
+Open in Telegram	Otevřít v Telegramu
+Scan to open this message.	Naskenujte pro otevření zprávy.
+Scan to open this chat.	Naskenujte pro otevření chatu.
+Read status unconfirmed	Přečtení nepotvrzeno
+Broadcast channel	Vysílací kanál
+Open this channel in Telegram. Channel support is in development.	Otevřete kanál v Telegramu. Podporu kanálů připravujeme.
+Opening chat…	Otevírání chatu…
+More	Další
+First	Začátek
+Refresh	Obnovit
+Chats	Chaty
+No chats on this page.	Na této stránce nejsou chaty.
+Refreshing chats…	Obnova chatů…
+
+Write a message	Napsat zprávu
+Message limit is 256 bytes.	Limit je 256 bajtů.
+Invalid text.	Neplatný text.
+Message…	Zpráva…
+Write a reply…	Odpovědět…
+Loading…	Načítání…
+Could not refresh this chat	Chat se nepodařilo obnovit
+Keyboard unavailable	Klávesnice není dostupná
+Check your message	Zkontrolujte zprávu
+Sending…	Odesílání…
+Unconfirmed · check before resending	Před dalším odesláním ověřte
+Replying to {name}	Odpověď · {name}
+Replying to yourself	Odpověď sobě
+OK to send   ·   Right to edit	OK odeslat · Vpravo upravit
+Up / Down to scroll   ·   OK to write	Nahoru / dolů · OK psát
+No messages yet	Zatím žádné zprávy
+Read-only channel	Kanál jen ke čtení
+photo	fotka
+voice	hlasová zpráva
+video	video
+audio	zvuk
+sticker	nálepka
+file	soubor
+poll	anketa
+link	odkaz
+service	systém
+text	text
+message	zpráva
+
+Standby is off	Pohotovost vypnuta
+Checking for updates	Hledání změn
+Saved count	Uložený počet
+Up to date	Aktuální
+Could not refresh	Obnova selhala
+Could not save update	Uložení selhalo
+{count} unread	Nepřečteno {count}
+Last update {time}	Aktualizace {time}
+A sleeping reader needs secure access to its session. This build keeps the key off the reader and refreshes chats when you unlock.	V pohotovosti je nutný bezpečný přístup k relaci. Klíč zůstává mimo čtečku. Chaty se obnoví po odemknutí.
+Check lock screen	Ověřte zamykací obrazovku
+Could not clear the saved count. Check storage and try again.	Počet nelze smazat. Zkontrolujte úložiště a zkuste to znovu.
+
+Checking Telegram…	Kontrola Telegramu…
+Contacting Telegram over Wi-Fi. No account or messages are needed.	Připojování k Telegramu přes Wi-Fi. Účet ani zprávy nejsou potřeba.
+Telegram responded	Telegram odpověděl
+This reader reached Telegram directly and received a matching response. No login was attempted.	Čtečka dostala správnou odpověď přímo od Telegramu. Přihlášení neproběhlo.
+Check the clock	Zkontrolujte hodiny
+Set the reader’s date and time and try again.	Nastavte datum a čas na čtečce a zkuste to znovu.
+Could not connect	Chyba připojení
+Check your saved Wi-Fi network and try again.	Zkontrolujte uloženou síť Wi-Fi a zkuste to znovu.
+Check the date and time on your reader.	Zkontrolujte datum a čas na čtečce.
+No connection	Bez připojení
+Retry	Opakovat
+Reconnect to Wi-Fi and try again.	Znovu se připojte k Wi-Fi a opakujte pokus.
+New messages	Nové zprávy
+
+Session expired	Relace vypršela
+Remove the local session, then link this reader again.	Smažte místní relaci a znovu připojte čtečku.
+The development reader needs a new transport key for data center {dc}.	Testovací čtečka potřebuje nový přenosový klíč pro datové centrum {dc}.
+The private development file is missing from this reader.	Ve čtečce chybí soukromý vývojový soubor.
+Telegram could not confirm the sign-in. Try again.	Telegram nepotvrdil přihlášení. Zkuste to znovu.
+Check the unlock code and try again. A damaged file also prevents access.	Ověřte kód a zkuste to znovu. Přístup blokuje i poškozený soubor.
+Could not link	Propojení selhalo
+Check Wi-Fi and try again. If you already scanned a code, check Devices in Telegram.	Zkontrolujte Wi-Fi a opakujte pokus. Pokud jste už kód naskenovali, ověřte Zařízení v Telegramu.
+Requesting a fresh code…	Žádám o nový kód…
+Finish on your computer	Dokončete na počítači
+Run tools/confirm on your computer for data center {dc}. Then choose Continue.	Na počítači spusťte tools/confirm pro datové centrum {dc}. Pak zvolte Pokračovat.
+Continue	Pokračovat
+Finish setup	Dokončit nastavení
+On your phone, open Telegram.\nGo to Settings, then Devices.\nChoose Link Desktop Device and scan.	V telefonu otevřete Telegram.\nNastavení → Zařízení.\nPřipojte počítač a naskenujte kód.
+
+Session not saved	Relace neuložena
+Revoke the new session under Telegram’s Settings and Devices. Remove any remaining development file.	V Telegramu v části Nastavení → Zařízení ukončete novou relaci. Odstraňte zbývající vývojové soubory.
+Remove development file	Odstranit vývojový soubor
+Delete leafgram.dev from this reader before opening the saved session.	Než otevřete uloženou relaci, smažte ze čtečky leafgram.dev.
+Could not remove session	Nelze odebrat relaci
+Check reader storage and try again.	Ověřte úložiště čtečky a zkuste to znovu.
+Session removed	Relace odebrána
+Revoke this reader in Telegram under Settings and Devices.	Odeberte čtečku v Telegramu v části Nastavení → Zařízení.
+Forget this reader?	Zapomenout čtečku?
+Delete the encrypted session and unread count from this reader. To revoke access on Telegram, remove this device in Telegram’s Devices menu too.	Smaže se šifrovaná relace a počet nepřečtených zpráv. Pro zrušení přístupu odeberte čtečku také v nabídce Zařízení v Telegramu.
+Remove local session	Smazat místní relaci
+
+Weekend walks	Víkendové procházky
+The reading room	Čítárna
+I saved your place in the book. Look for the pressed leaf on page 47.	Máš tam značku. Na straně 47 najdeš vylisovaný list.
+Did I leave my bookmark at your place?	Nezůstala u tebe moje záložka?
+The jacarandas are flowering again.	Žakarandy zase kvetou.
+Under the trees by the gate?	Pod stromy u brány?
+How about the garden this time?	Co tentokrát na zahradě?
+Where shall we meet?	Kde se sejdeme?
+I have your book. I’ll bring it this afternoon.	Mám tvou knihu. Přinesu ji odpoledne.
+Meet at the trailhead at six? We should catch the sunrise over Windhoek.	V šest na začátku stezky? Stihneme východ slunce nad Windhoekem.
+The ridge trail is open.	Hřebenová stezka je otevřená.
+I’ll bring coffee for everyone.	Přinesu kávu pro všechny.
+This week’s question\n\nWhich book felt completely different the second time you read it?	Otázka týdne\n\nKterá kniha vám při druhém čtení připadala úplně jiná?
+Our next meeting is at the library on Saturday at ten.	Příště se sejdeme v sobotu v deset v knihovně.
+Found the map! I’ll bring it tomorrow.	Mapa se našla! Zítra ji přinesu.
+Do you still have that old trail map?	Máš ještě tu starou mapu tras?
+Packing list\n\nWater, hat, binoculars, coffee and a spare mug.	Co zabalit\n\nVodu, klobouk, dalekohled, kávu a náhradní hrnek.
+Unknown preview chat	Neznámý ukázkový chat

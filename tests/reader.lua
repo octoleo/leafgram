@@ -69,11 +69,11 @@ see("LeafGram")
 assert(not ctx.net.finish)
 on_leave(ctx)
 
--- A provisioned build offers a real login or unlock as the only action.
-local provider = require("provider")
-provider.preview = nil
+-- The same package recognizes a file on the trusted reader.
+ctx.files = {size = function(_, name) assert(name == "leafgram.dev") return 1394 end}
 on_load(ctx)
 see("Link with Telegram")
+ctx.files = nil
 function ctx.storage:exists() return true end
 on_load(ctx)
 see("Unlock chats")

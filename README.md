@@ -2,7 +2,7 @@
 
 # LeafGram
 
-**Your chats, on paper.** Telegram for Xteink X4 Classic and Pro. LeafGram uses the Telegram API through [LuaGram](https://github.com/octoleo/luagram/releases/tag/v0.1.0). The private development build talks directly to Telegram over HTTPS. LeafGram is independent of Telegram and Xteink.
+**Your chats, on paper.** Telegram for Xteink. LeafGram uses the Telegram API through [LuaGram](https://github.com/octoleo/luagram/releases/tag/v0.1.0). A linked reader talks directly to Telegram over HTTPS. LeafGram is independent of Telegram and Xteink.
 
 ## Try the preview
 
@@ -16,7 +16,17 @@ Choose **Open preview**, then open Anna’s conversation. The newest chat comes 
 - **X4 Classic** — Choose a chat with the directional keys and OK. Use Up and Down to read. Left selects the message at the bottom for a reply. OK opens the system text picker with a short message excerpt in its title. Confirm the text, then press OK to send or Right to edit it.
 - **Settings** — Reverse scrolling from the inbox. This changes the swipe and key directions inside a conversation. The on-screen arrows keep their original direction.
 
-The public build contains no credentials and cannot sign in. The private build opens **Chats** after a successful link or unlock. See the [engineering notes](docs/reader.md) for login, encrypted sessions, standby and the remaining hardware tests.
+## Link a real Telegram account
+
+The same Studio package opens **Link with Telegram** when it finds an encrypted transfer on a trusted reader. Use [the setup guide](docs/development.md) and `tools/pair` on Ubuntu. Both login paths start with a QR on the reader. When Telegram requests two-step verification, the pairing tool completes it locally before the reader checks the signed-in account. No credentials or sessions ship in the package.
+
+After pairing, LeafGram talks to Telegram directly. It refreshes the visible inbox or newest messages while open and saves an encrypted session for the next launch. The separate unlock code is still required. The computer is only needed during setup. See the [engineering notes](docs/reader.md) for the hardware qualification plan, restrictions on broadcast channels and why standby remains disabled.
+
+## Readers and languages
+
+The layout uses the reported screen, safe area, keyboard and available controls. The target profiles are X4 Pro, X4 Classic, X4 Neo, X6 and Ultra. Hardware support depends on compatible Gancao firmware and XTApp API 2.40 or later. The offline suite includes an additional high-resolution profile for unknown screen sizes. A simulated layout test does not establish physical compatibility.
+
+The interface follows the reader language. The package contains Simplified Chinese, Traditional Chinese, English, Japanese, Korean, Russian, German, Spanish, French, Italian, Dutch, Polish, Czech, Swedish, Portuguese, Thai, Indonesian and Vietnamese catalogs. The fallback is English. User names and real messages are never translated.
 
 ## Build the Studio project
 
@@ -35,7 +45,7 @@ LUA=lua5.4 tools/check
 
 For a source-only build, run `tools/bundle` after cloning LuaGram. To reuse an existing checkout, set `LUAGRAM_ROOT` to its absolute path. The build checks the Lua files against the v0.1.0 checksums. Edit `app/` and rebuild. Studio receives **dist/leafgram/**, the directory with the complete manifest, modules and assets.
 
-GitHub Actions runs offline tests with 32-bit Lua 5.5 and uploads **leafgram-studio-source**. Extract the artifact and use its manifest directory with the [official international XTApp Studio plugin](https://github.com/linchuanXu/xtapp-studio-mcp-intl). Select `x4_classic` and `x4_pro` in turn. A source archive needs Studio to package it for an actual reader.
+GitHub Actions runs offline tests with 32-bit Lua 5.5 and uploads **leafgram-studio-source**. Extract the artifact and use its manifest directory with the [official international XTApp Studio plugin](https://github.com/linchuanXu/xtapp-studio-mcp-intl). Select the available device profiles in turn. A source archive needs Studio to package it for an actual reader.
 
 ## Contributing
 

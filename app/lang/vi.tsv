@@ -1,0 +1,153 @@
+Back	Quay lại
+Back to cancel	Quay lại để hủy
+Cancel	Hủy
+Your chats, on paper.	Trò chuyện trên trang giấy.
+Telegram for Xteink	Telegram cho Xteink
+Open preview	Xem thử
+Preview	Xem thử
+Exit preview	Thoát
+Link with Telegram	Liên kết Telegram
+Unlock chats	Mở khóa trò chuyện
+Unlock code	Mã mở khóa
+Settings	Cài đặt
+Back to chats	Về danh sách chat
+Scrolling · Normal	Cuộn bình thường
+Scrolling · Reversed	Cuộn ngược
+Turn off standby	Tắt chế độ chờ
+Enable standby	Bật chế độ chờ
+Forget this reader	Quên máy đọc này
+Lock LeafGram	Khóa LeafGram
+Test connection	Kiểm tra kết nối
+LeafGram uses the Telegram API.	LeafGram dùng API Telegram.
+Down shows older messages.	Nhấn xuống để xem tin cũ.
+Up shows older messages.	Nhấn lên để xem tin cũ.
+Preview replies stay here until you exit.	Câu trả lời sẽ biến mất khi thoát bản xem thử.
+Standby checks the unread count every ten minutes when enabled.	Khi ở chế độ chờ, máy kiểm tra số tin chưa đọc mỗi 10 phút.
+
+Private chat	Chat riêng
+Group	Nhóm
+Channel	Kênh
+Saved Messages	Tin nhắn đã lưu
+Chat	Trò chuyện
+Personal notes	Ghi chú cá nhân
+You	Bạn
+{days}d	{days}n
+Disappearing message	Tin tự xóa
+Could not load	Không thể tải
+Check Wi-Fi and try again. If your session expired, link this reader again.	Kiểm tra Wi-Fi và thử lại. Nếu phiên đã hết hạn, liên kết lại máy đọc.
+QR unavailable	Không có mã QR
+Open the chat on your phone.	Mở cuộc trò chuyện trên điện thoại.
+Open in Telegram	Mở trong Telegram
+Scan to open this message.	Quét để mở tin nhắn.
+Scan to open this chat.	Quét để mở cuộc trò chuyện.
+Read status unconfirmed	Chưa xác nhận đã đọc
+Broadcast channel	Kênh phát
+Open this channel in Telegram. Channel support is in development.	Mở kênh này trong Telegram. Tính năng kênh đang được phát triển.
+Opening chat…	Đang mở chat…
+More	Thêm
+First	Đầu
+Refresh	Làm mới
+Chats	Trò chuyện
+No chats on this page.	Trang này chưa có cuộc trò chuyện.
+Refreshing chats…	Đang làm mới…
+
+Write a message	Soạn tin
+Message limit is 256 bytes.	Tối đa 256 byte.
+Invalid text.	Văn bản không hợp lệ.
+Message…	Tin nhắn…
+Write a reply…	Trả lời…
+Loading…	Đang tải…
+Could not refresh this chat	Không thể làm mới chat
+Keyboard unavailable	Bàn phím không khả dụng
+Check your message	Kiểm tra tin nhắn
+Sending…	Đang gửi…
+Unconfirmed · check before resending	Kiểm tra trước khi gửi lại
+Replying to {name}	Trả lời {name}
+Replying to yourself	Trả lời chính bạn
+OK to send   ·   Right to edit	OK gửi · Phải sửa
+Up / Down to scroll   ·   OK to write	Lên / xuống · OK viết
+No messages yet	Chưa có tin nhắn
+Read-only channel	Kênh chỉ đọc
+photo	ảnh
+voice	ghi âm
+video	video
+audio	âm thanh
+sticker	nhãn dán
+file	tệp
+poll	bình chọn
+link	liên kết
+service	hệ thống
+text	văn bản
+message	tin nhắn
+
+Standby is off	Đã tắt chế độ chờ
+Checking for updates	Đang kiểm tra cập nhật
+Saved count	Số đã lưu
+Up to date	Đã cập nhật
+Could not refresh	Không thể làm mới
+Could not save update	Không thể lưu cập nhật
+{count} unread	Chưa đọc {count}
+Last update {time}	Cập nhật lúc {time}
+A sleeping reader needs secure access to its session. This build keeps the key off the reader and refreshes chats when you unlock.	Chế độ chờ cần truy cập phiên an toàn. Khóa không lưu trên máy đọc. Tin nhắn sẽ cập nhật khi mở khóa.
+Check lock screen	Kiểm tra màn hình khóa
+Could not clear the saved count. Check storage and try again.	Không thể xóa số đã lưu. Kiểm tra bộ nhớ rồi thử lại.
+
+Checking Telegram…	Kiểm tra Telegram…
+Contacting Telegram over Wi-Fi. No account or messages are needed.	Kết nối Telegram qua Wi-Fi. Không cần tài khoản hay tin nhắn.
+Telegram responded	Telegram đã phản hồi
+This reader reached Telegram directly and received a matching response. No login was attempted.	Máy đọc đã nhận phản hồi đúng trực tiếp từ Telegram. Không thử đăng nhập.
+Check the clock	Kiểm tra đồng hồ
+Set the reader’s date and time and try again.	Đặt ngày giờ trên máy đọc và thử lại.
+Could not connect	Không thể kết nối
+Check your saved Wi-Fi network and try again.	Kiểm tra mạng Wi-Fi đã lưu rồi thử lại.
+Check the date and time on your reader.	Kiểm tra ngày giờ trên máy đọc.
+No connection	Mất kết nối
+Retry	Thử lại
+Reconnect to Wi-Fi and try again.	Kết nối lại Wi-Fi rồi thử lại.
+New messages	Tin nhắn mới
+
+Session expired	Phiên đã hết hạn
+Remove the local session, then link this reader again.	Xóa phiên cục bộ rồi liên kết lại máy đọc.
+The development reader needs a new transport key for data center {dc}.	Máy thử cần khóa truyền tải mới cho trung tâm dữ liệu {dc}.
+The private development file is missing from this reader.	Thiếu tệp phát triển riêng trên máy đọc.
+Telegram could not confirm the sign-in. Try again.	Telegram không thể xác nhận đăng nhập. Hãy thử lại.
+Check the unlock code and try again. A damaged file also prevents access.	Kiểm tra mã mở khóa rồi thử lại. Tệp hỏng cũng có thể chặn truy cập.
+Could not link	Không thể liên kết
+Check Wi-Fi and try again. If you already scanned a code, check Devices in Telegram.	Kiểm tra Wi-Fi và thử lại. Nếu đã quét mã, kiểm tra mục Thiết bị trong Telegram.
+Requesting a fresh code…	Đang yêu cầu mã mới…
+Finish on your computer	Hoàn tất trên máy tính
+Run tools/confirm on your computer for data center {dc}. Then choose Continue.	Chạy tools/confirm trên máy tính cho trung tâm dữ liệu {dc}. Sau đó chọn Tiếp tục.
+Continue	Tiếp tục
+Finish setup	Hoàn tất thiết lập
+On your phone, open Telegram.\nGo to Settings, then Devices.\nChoose Link Desktop Device and scan.	Mở Telegram trên điện thoại.\nCài đặt → Thiết bị.\nLiên kết máy tính rồi quét mã.
+
+Session not saved	Chưa lưu phiên
+Revoke the new session under Telegram’s Settings and Devices. Remove any remaining development file.	Vào Cài đặt → Thiết bị trong Telegram để kết thúc phiên mới. Xóa các tệp phát triển còn lại.
+Remove development file	Xóa tệp phát triển
+Delete leafgram.dev from this reader before opening the saved session.	Xóa leafgram.dev khỏi máy đọc trước khi mở phiên đã lưu.
+Could not remove session	Không thể xóa phiên
+Check reader storage and try again.	Kiểm tra bộ nhớ máy đọc và thử lại.
+Session removed	Đã xóa phiên
+Revoke this reader in Telegram under Settings and Devices.	Gỡ máy đọc này trong Telegram ở Cài đặt → Thiết bị.
+Forget this reader?	Quên máy đọc này?
+Delete the encrypted session and unread count from this reader. To revoke access on Telegram, remove this device in Telegram’s Devices menu too.	Xóa phiên mã hóa và số tin chưa đọc trên máy này. Để thu hồi quyền truy cập, hãy gỡ máy khỏi mục Thiết bị trong Telegram.
+Remove local session	Xóa phiên cục bộ
+
+Weekend walks	Dạo chơi cuối tuần
+The reading room	Phòng đọc sách
+I saved your place in the book. Look for the pressed leaf on page 47.	Mình đánh dấu chỗ bạn đang đọc rồi. Tìm chiếc lá ép ở trang 47 nhé.
+Did I leave my bookmark at your place?	Mình để quên dấu trang ở nhà bạn à?
+The jacarandas are flowering again.	Phượng tím lại nở rồi.
+Under the trees by the gate?	Dưới tán cây gần cổng nhé?
+How about the garden this time?	Lần này gặp ở vườn nhé?
+Where shall we meet?	Mình gặp nhau ở đâu?
+I have your book. I’ll bring it this afternoon.	Mình đang giữ sách của bạn. Chiều nay mình mang đến.
+Meet at the trailhead at six? We should catch the sunrise over Windhoek.	Sáu giờ gặp ở đầu đường mòn nhé? Mình sẽ kịp ngắm bình minh trên Windhoek.
+The ridge trail is open.	Đường mòn trên sống núi đã mở.
+I’ll bring coffee for everyone.	Mình mang cà phê cho mọi người.
+This week’s question\n\nWhich book felt completely different the second time you read it?	Câu hỏi tuần này\n\nCuốn sách nào mang đến cảm giác hoàn toàn khác khi bạn đọc lần hai?
+Our next meeting is at the library on Saturday at ten.	Lần tới mình gặp ở thư viện lúc mười giờ thứ Bảy.
+Found the map! I’ll bring it tomorrow.	Tìm thấy bản đồ rồi! Mai mình mang theo.
+Do you still have that old trail map?	Bạn còn giữ bản đồ đường mòn cũ không?
+Packing list\n\nWater, hat, binoculars, coffee and a spare mug.	Đồ cần mang\n\nNước, mũ, ống nhòm, cà phê và một cốc dự phòng.
+Unknown preview chat	Chat mẫu không xác định

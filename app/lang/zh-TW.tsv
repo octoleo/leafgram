@@ -1,0 +1,153 @@
+Back	返回
+Back to cancel	按返回取消
+Cancel	取消
+Your chats, on paper.	紙上暢聊。
+Telegram for Xteink	適用於 Xteink 的 Telegram
+Open preview	開啟預覽
+Preview	預覽
+Exit preview	結束預覽
+Link with Telegram	連結 Telegram
+Unlock chats	解鎖聊天
+Unlock code	解鎖碼
+Settings	設定
+Back to chats	返回聊天
+Scrolling · Normal	捲動 · 正常
+Scrolling · Reversed	捲動 · 反向
+Turn off standby	關閉待機同步
+Enable standby	開啟待機同步
+Forget this reader	忘記此閱讀器
+Lock LeafGram	鎖定 LeafGram
+Test connection	測試連線
+LeafGram uses the Telegram API.	LeafGram 使用 Telegram API。
+Down shows older messages.	按下鍵查看較早的訊息。
+Up shows older messages.	按上鍵查看較早的訊息。
+Preview replies stay here until you exit.	預覽回覆只保留到結束時。
+Standby checks the unread count every ten minutes when enabled.	開啟待機同步後，每十分鐘檢查一次未讀數。
+
+Private chat	私人聊天
+Group	群組
+Channel	頻道
+Saved Messages	已存訊息
+Chat	聊天
+Personal notes	個人筆記
+You	你
+{days}d	{days}天
+Disappearing message	自動消失的訊息
+Could not load	載入失敗
+Check Wi-Fi and try again. If your session expired, link this reader again.	檢查 Wi-Fi 後重試。若工作階段已過期，請重新連結閱讀器。
+QR unavailable	無法顯示 QR 碼
+Open the chat on your phone.	請在手機上開啟聊天。
+Open in Telegram	在 Telegram 開啟
+Scan to open this message.	掃碼開啟此訊息。
+Scan to open this chat.	掃碼開啟此聊天。
+Read status unconfirmed	已讀狀態未確認
+Broadcast channel	廣播頻道
+Open this channel in Telegram. Channel support is in development.	請在 Telegram 開啟。頻道功能仍在開發中。
+Opening chat…	正在開啟聊天…
+More	更多
+First	首頁
+Refresh	重新整理
+Chats	聊天
+No chats on this page.	此頁沒有聊天。
+Refreshing chats…	正在重新整理聊天…
+
+Write a message	輸入訊息
+Message limit is 256 bytes.	訊息上限為 256 位元組。
+Invalid text.	文字無效。
+Message…	訊息…
+Write a reply…	輸入回覆…
+Loading…	載入中…
+Could not refresh this chat	無法重新整理聊天
+Keyboard unavailable	鍵盤無法使用
+Check your message	檢查訊息
+Sending…	傳送中…
+Unconfirmed · check before resending	未確認，請先檢查再重傳
+Replying to {name}	回覆 {name}
+Replying to yourself	回覆自己
+OK to send   ·   Right to edit	確定傳送 · 右鍵編輯
+Up / Down to scroll   ·   OK to write	上下捲動 · 確定撰寫
+No messages yet	尚無訊息
+Read-only channel	唯讀頻道
+photo	相片
+voice	語音
+video	影片
+audio	音訊
+sticker	貼圖
+file	檔案
+poll	投票
+link	連結
+service	系統
+text	文字
+message	訊息
+
+Standby is off	待機同步已關閉
+Checking for updates	正在檢查更新
+Saved count	已儲存的數量
+Up to date	已更新
+Could not refresh	更新失敗
+Could not save update	無法儲存更新
+{count} unread	未讀 {count}
+Last update {time}	上次更新 {time}
+A sleeping reader needs secure access to its session. This build keeps the key off the reader and refreshes chats when you unlock.	待機時需要安全存取工作階段。此版本不在閱讀器上儲存金鑰，解鎖後才更新聊天。
+Check lock screen	檢查鎖定畫面
+Could not clear the saved count. Check storage and try again.	無法清除已儲存的數量。請檢查儲存空間後重試。
+
+Checking Telegram…	正在檢查 Telegram…
+Contacting Telegram over Wi-Fi. No account or messages are needed.	正在透過 Wi-Fi 連線 Telegram。無需帳號或訊息。
+Telegram responded	Telegram 已回應
+This reader reached Telegram directly and received a matching response. No login was attempted.	閱讀器已直接連線 Telegram 並收到正確回應。未嘗試登入。
+Check the clock	檢查時鐘
+Set the reader’s date and time and try again.	請設定閱讀器的日期和時間後重試。
+Could not connect	連線失敗
+Check your saved Wi-Fi network and try again.	請檢查已儲存的 Wi-Fi 網路後重試。
+Check the date and time on your reader.	請檢查閱讀器的日期和時間。
+No connection	未連線
+Retry	重試
+Reconnect to Wi-Fi and try again.	重新連接 Wi-Fi 後重試。
+New messages	新訊息
+
+Session expired	工作階段已過期
+Remove the local session, then link this reader again.	請移除本機工作階段，再重新連結閱讀器。
+The development reader needs a new transport key for data center {dc}.	測試閱讀器需要資料中心 {dc} 的新傳輸金鑰。
+The private development file is missing from this reader.	此閱讀器缺少私人開發檔。
+Telegram could not confirm the sign-in. Try again.	Telegram 無法確認登入，請重試。
+Check the unlock code and try again. A damaged file also prevents access.	請檢查解鎖碼後重試。檔案損毀也會導致無法存取。
+Could not link	連結失敗
+Check Wi-Fi and try again. If you already scanned a code, check Devices in Telegram.	檢查 Wi-Fi 後重試。若已掃碼，請查看 Telegram 的裝置清單。
+Requesting a fresh code…	正在要求新碼…
+Finish on your computer	在電腦上完成
+Run tools/confirm on your computer for data center {dc}. Then choose Continue.	在電腦上為資料中心 {dc} 執行 tools/confirm，再選取「繼續」。
+Continue	繼續
+Finish setup	完成設定
+On your phone, open Telegram.\nGo to Settings, then Devices.\nChoose Link Desktop Device and scan.	在手機上開啟 Telegram。\n前往「設定」中的「裝置」。\n選「連結桌面裝置」並掃碼。
+
+Session not saved	工作階段未儲存
+Revoke the new session under Telegram’s Settings and Devices. Remove any remaining development file.	在 Telegram 的「設定」→「裝置」中終止新工作階段，並刪除剩餘開發檔。
+Remove development file	刪除開發檔
+Delete leafgram.dev from this reader before opening the saved session.	開啟已儲存的工作階段前，請從閱讀器刪除 leafgram.dev。
+Could not remove session	無法移除工作階段
+Check reader storage and try again.	請檢查閱讀器儲存空間後重試。
+Session removed	工作階段已移除
+Revoke this reader in Telegram under Settings and Devices.	請在 Telegram 的「設定」→「裝置」中移除此閱讀器。
+Forget this reader?	忘記此閱讀器？
+Delete the encrypted session and unread count from this reader. To revoke access on Telegram, remove this device in Telegram’s Devices menu too.	刪除此閱讀器上的加密工作階段和未讀數。若要撤銷存取權，還需在 Telegram 的裝置清單移除此裝置。
+Remove local session	移除本機工作階段
+
+Weekend walks	週末健行
+The reading room	閱覽室
+I saved your place in the book. Look for the pressed leaf on page 47.	我幫你做了記號。翻到第 47 頁，找那片壓平的葉子。
+Did I leave my bookmark at your place?	我把書籤留在你家了嗎？
+The jacarandas are flowering again.	藍花楹又開了。
+Under the trees by the gate?	大門旁的樹下？
+How about the garden this time?	這次去花園如何？
+Where shall we meet?	在哪裡見？
+I have your book. I’ll bring it this afternoon.	你的書在我這裡，下午帶給你。
+Meet at the trailhead at six? We should catch the sunrise over Windhoek.	六點在步道入口見？應該能看到溫荷克的日出。
+The ridge trail is open.	稜線步道開放了。
+I’ll bring coffee for everyone.	我幫大家帶咖啡。
+This week’s question\n\nWhich book felt completely different the second time you read it?	本週問題\n\n哪本書重讀時讓你有了截然不同的感受？
+Our next meeting is at the library on Saturday at ten.	下次聚會在週六十點，地點是圖書館。
+Found the map! I’ll bring it tomorrow.	找到地圖了！明天帶來。
+Do you still have that old trail map?	那張舊步道地圖你還留著嗎？
+Packing list\n\nWater, hat, binoculars, coffee and a spare mug.	打包清單\n\n水、帽子、望遠鏡、咖啡和備用杯。
+Unknown preview chat	未知預覽聊天

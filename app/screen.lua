@@ -1,5 +1,7 @@
--- All positioning is in the 480 x 800 portrait coordinate space on both X4s.
--- Drawing and input share the same hit rectangles.
+-- Draw in the visible area reported by XTApp. Every action uses the same
+-- rectangle for touch input as for drawing, including on touch-only readers.
+local tr = require("i18n").tr
+local layout = require("layout")
 local icons = require("luagram.icons")
 local M = {}
 
@@ -14,101 +16,137 @@ function M.contains(r, ev)
     return ev.x >= r.x and ev.x < r.x + r.w and ev.y >= r.y and ev.y < r.y + r.h
 end
 
-local function targets(page)
-    if page.welcome then return {{x = 53, y = 572, w = 374, h = 78}} end
+
+local function targets(page, f)
+    if page.welcome then
+        local inset = f.w // 9
+        return {{x = f.x + inset, y = f.y + f.h * 5 // 7, w = f.w - 2 * inset, h = f.h // 10}}
+    end
     local result, total = {}, #page.actions
-    page.top = 728 - 76 * total
+    local step = math.min(100, f.h * 76 // 800)
+    page.top = f.bottom - 72 - step * total
+    local start = f.y + 108
+    local footer = f.bottom - step - 27
+    local row = (footer - start - 29) // 5
     for i = 1, total do
         if not page.list then
-            result[i] = {x = 24, y = page.top + 76 * (i - 1), w = 432, h = 66}
+            result[i] = {x = f.x + 24, y = page.top + step * (i - 1), w = f.w - 48, h = step - 10}
         elseif i <= page.rows then
-            result[i] = {x = 12, y = 108 + (i - 1) * 112, w = 456, h = 108}
+            result[i] = {x = f.x + 12, y = start + (i - 1) * row, w = f.w - 24, h = row - 4}
         else
-            local step = 448 // (total - page.rows)
-            result[i] = {x = 22 + step * (i - page.rows - 1), y = 697, w = step - 12, h = 70}
+            local span = (f.w - 32) // (total - page.rows)
+            result[i] = {x = f.x + 22 + span * (i - page.rows - 1), y = footer, w = span - 12, h = step - 6}
         end
     end
     return result
 end
 
-local function welcome(ctx, g, page, title)
+local function button_label(g, font, r, text, active, arrow)
+    local inset = arrow and 24 or 8
+    g:text_box(r.x + inset, r.y, r.w - inset * 2 - (arrow and 36 or 0), r.h, text,
+        {font = font, wrap = "word", align = "center", valign = "middle", overflow = "ellipsis",
+         color = active and 0 or 15, bold = arrow or false})
+end
+
+local function welcome(ctx, g, page, title, f)
     local icon, fonts = ctx.package:image("leaf"), ctx.fonts
-    if icon then g:image(icon, 240 - icon.width // 2, 98) end
+    if icon then
+        g:image(icon, f.x + (f.w - icon.width) // 2, f.y + f.h * 19 // 80 - (icon.height or icon.width) // 2)
+    end
+    local x, w = f.x + 20, f.w - 40
+    M.line(g, title, x, f.y + f.h * 37 // 100, w, f.h // 9, "LeafGram", {bold = true, align = "center"})
     local center = {align = "center"}
-    M.line(g, title, 20, 298, 440, 83, "LeafGram", {bold = true, align = "center"})
-    M.line(g, fonts.medium, 20, 388, 440, 48, "Your chats, on paper.", center)
+    M.line(g, fonts.medium, x, f.y + f.h * 49 // 100, w, 48, tr("Your chats, on paper."), center)
     local r = page.targets[1]
-    g:rect(r.x, r.y, r.w, r.h, {radius = 39, fill = true})
-    M.line(g, fonts.medium, 82, r.y, 288, r.h, page.actions[1].text,
-        {align = "center", color = 0, bold = true})
-    g:polyline({364,611,386,611,376,601,386,611,376,621}, {color = 0, line_width = 3})
-    M.line(g, fonts.small, 20, 672, 440, 44, "Telegram for Xteink", center)
+    g:rect(r.x, r.y, r.w, r.h, {radius = r.h // 2, fill = true})
+    button_label(g, fonts.medium, r, page.actions[1].text, true, true)
+    local ax, ay = r.x + r.w - 40, r.y + r.h // 2
+    g:polyline({ax-22,ay,ax,ay,ax-10,ay-10,ax,ay,ax-10,ay+10}, {color = 0, line_width = 3})
+    M.line(g, fonts.small, x, r.y + r.h + 22, w, 44, tr("Telegram for Xteink"), center)
 end
 
 local function row(g, fonts, r, item, selected)
-    local y = r.y
+    local cy = r.y + r.h // 2
+    local radius = math.min(40, r.h * 27 // 100)
+    local cx = r.x + 19 + radius
+    local left, right = cx + radius + 17, r.x + r.w - 24
     if selected then
-        g:rect(r.x, y, r.w, r.h, {line_width = 3, radius = 14})
+        g:rect(r.x, r.y, r.w, r.h, {line_width = 3, radius = 14})
     else
-        g:line(106, y + r.h, 454, y + r.h)
+        g:line(left, r.y + r.h, right, r.y + r.h)
     end
-    g:circle(60, y + 54, 29, {line_width = 2})
-    icons.draw(g, item.icon, 44, y + 38, 32)
-    M.line(g, fonts.medium, 106, y + 13, 274, 40, item.text, {bold = true})
+    g:circle(cx, cy, radius, {line_width = 2})
+    local half = radius * 4 // 7
+    icons.draw(g, item.icon, cx - half, cy - half, half * 2)
+    local width = right - left
+    local stamp = item.stamp and math.max(72, width // 5) or 0
+    M.line(g, fonts.medium, left, cy - 41, width - stamp, 40, item.text, {bold = true})
     if item.stamp then
-        M.line(g, fonts.small, 375, y + 13, 68, 40, item.stamp, {align = "right"})
+        M.line(g, fonts.small, right - stamp, cy - 41, stamp, 40, item.stamp, {align = "right"})
     end
-    M.line(g, fonts.small, 106, y + 54, item.detail and 278 or 339, 38, item.subtitle or "")
+    local badge = item.detail and 62 or 0
+    M.line(g, fonts.small, left, cy, width - badge, 38, item.subtitle or "")
     if item.detail then
         local count = #item.detail > 2 and "99+" or item.detail
-        g:rect(390, y + 56, 52, 33, {radius = 16, fill = true})
-        M.line(g, fonts.small, 390, y + 56, 52, 33, count, {color = 0, align = "center"})
+        g:rect(right - 52, cy + 2, 52, 33, {radius = 16, fill = true})
+        M.line(g, fonts.small, right - 52, cy + 2, 52, 33, count, {color = 0, align = "center"})
     end
 end
 
-local function standard(ctx, g, page, focus)
-    local f = ctx.fonts
-    M.line(g, f.large, 25, 24, page.list and 265 or 430, 54, page.title, {bold = true})
+local function standard(ctx, g, page, focus, f)
+    local fonts = ctx.fonts
+    local x, w = f.x + 24, f.w - 48
+    local label = page.list and w * 3 // 8 or 0
+    M.line(g, fonts.large, x, f.y + 24, w - label, 54, page.title, {bold = true})
     if page.list then
-        M.line(g, f.small, 292, 28, 162, 46, page.label, {align = "right"})
+        M.line(g, fonts.small, f.right - 24 - label, f.y + 28, label, 46, page.label, {align = "right"})
     end
-    g:line(24, 90, 456, 90, {line_width = 2})
-    local y = 120
+    g:line(x, f.y + 90, f.right - 24, f.y + 90, {line_width = 2})
+    local y = f.y + 120
     if page.qr then
         local code = page.qr
-        g:image(code, (480 - code.width) // 2, y, {invert = ctx.device:display().dark})
-        y = y + code.height + 25
+        -- Keep QR modules at the integer pixel size selected by the encoder.
+        g:image(code, f.x + (f.w - code.width) // 2, y, {invert = ctx.device:display().dark})
+        y = y + code.height + 18
     end
     if page.body then
-        g:text_box(24, y, 432, (page.list and 672 or page.top) - y - 12, page.body,
-            {font = f.medium, line_gap = 6, wrap = "word", align = page.qr and "center" or "left",
-             overflow = "ellipsis"})
+        local limit = page.list and f.bottom - 128 or page.top
+        if limit > y + 12 then
+            g:text_box(x, y, w, limit - y - 12, page.body, {font = fonts.medium, line_gap = 5,
+                wrap = "word", align = page.qr and "center" or "left", overflow = "ellipsis"})
+        end
     end
     for i, item in ipairs(page.actions) do
         local r, chosen = page.targets[i], i == focus
         if page.list and i <= page.rows then
-            row(g, f, r, item, chosen)
+            row(g, fonts, r, item, chosen)
         else
             g:rect(r.x, r.y, r.w, r.h, {radius = r.h // 2, line_width = 2, fill = chosen})
-            M.line(g, page.list and f.small or f.medium, r.x + 6, r.y, r.w - 12, r.h,
-                item.text, {align = "center", color = chosen and 0 or 15})
+            button_label(g, page.list and fonts.small or fonts.medium, r, item.text, chosen)
         end
     end
-    if page.hint then M.line(g, f.small, 20, 748, 440, 40, page.hint, {align = "center"}) end
+    if page.hint then
+        M.line(g, fonts.small, x, f.bottom - 52, w, 40, page.hint, {align = "center"})
+    end
 end
 
 function M.new(ctx)
     local current, focus
     local ui = {}
-    local title = ctx.fonts.size and ctx.fonts:size(56, "LeafGram") or ctx.fonts.large
-    if title and title.line_height and title.line_height > 80 then title = ctx.fonts.large end
+    local title, title_size
 
-    function ui:show(page)
+    function ui:show(page, preserve)
         if current and current.qr then current.qr:release() end
+        local selected = preserve and current and current.actions[focus]
         current, focus = page, 1
         page.actions = page.actions or {}
+        if selected then
+            for i, action in ipairs(page.actions) do
+                if (action.key or action.text) == (selected.key or selected.text) then focus = i break end
+            end
+        end
         assert(#page.actions <= 8, "too many actions")
-        page.targets = targets(page)
+        page.targets = targets(page, layout.new(ctx))
         ctx:invalidate()
         return page
     end
@@ -156,9 +194,20 @@ function M.new(ctx)
     function ui:draw(g)
         g:clear()
         if not current then return end
-        if current.draw then current.draw(g)
-        elseif current.welcome then welcome(ctx, g, current, title)
-        else standard(ctx, g, current, focus) end
+        if current.draw then return current.draw(g) end
+        local f = layout.new(ctx)
+        current.targets = targets(current, f)
+        if current.welcome then
+            local size = math.min(80, f.w * 56 // 480)
+            if title_size ~= size then
+                title = ctx.fonts.size and ctx.fonts:size(size, "LeafGram") or ctx.fonts.large
+                title_size = size
+                if title and title.line_height and title.line_height > f.h // 9 then title = ctx.fonts.large end
+            end
+            welcome(ctx, g, current, title, f)
+        else
+            standard(ctx, g, current, focus, f)
+        end
     end
     return ui
 end
