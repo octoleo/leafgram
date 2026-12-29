@@ -1,0 +1,22 @@
+{
+  "app_id": "octoleo.leafgram",
+  "display_name": "LeafGram",
+  "description": "Your chats, on paper. An unofficial client for Xteink that uses the Telegram API. Preview the reading experience or check your connection to Telegram.",
+  "author": "OctoLeo",
+  "version": "0.1.0",
+  "api": "2.40",
+  "entry": "index.lua",
+  "display": { "orientation": "portrait" },
+  "app_icon_s": "app_icon_s",
+  "permissions": ["net"],
+  "lockscreen": {
+    "entry": "lock.lua",
+    "interval_sec": 600,
+    "net": true,
+    "net_interval_sec": 600
+  },
+  "data_files": [
+    { "name": "license.txt", "format": "txt", "max_bytes": 16384 },
+    { "name": "credits.txt", "format": "txt", "max_bytes": 2048 }
+  ]
+}

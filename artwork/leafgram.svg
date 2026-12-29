@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="title description">
+  <title id="title">LeafGram</title>
+  <desc id="description">A translucent white leaf folded into a paper glider, soaring across a blue sky.</desc>
+  <defs>
+    <linearGradient id="sky" x1=".18" y1="0" x2=".76" y2="1">
+      <stop stop-color="#36bffc"/>
+      <stop offset=".52" stop-color="#1498e8"/>
+      <stop offset="1" stop-color="#096cd2"/>
+    </linearGradient>
+    <linearGradient id="farWing" x1=".52" y1="0" x2=".63" y2="1">
+      <stop stop-color="#fff"/>
+      <stop offset=".7" stop-color="#e5faff"/>
+      <stop offset="1" stop-color="#9edbff" stop-opacity=".86"/>
+    </linearGradient>
+    <linearGradient id="nearWing" x1=".36" y1="0" x2=".62" y2="1">
+      <stop stop-color="#cdefff" stop-opacity=".9"/>
+      <stop offset=".6" stop-color="#fff"/>
+      <stop offset="1" stop-color="#dbf4ff" stop-opacity=".91"/>
+    </linearGradient>
+    <linearGradient id="fold" x1=".1" y1="1" x2=".83" y2=".05">
+      <stop stop-color="#88d1ff"/>
+      <stop offset=".4" stop-color="#b0e7ff"/>
+      <stop offset="1" stop-color="#e0f8ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="113" fill="url(#sky)"/>
+  <g transform="translate(-3 9)">
+    <path fill="#074fba" opacity=".16" transform="translate(0 12)" d="M438 95C289 89 137 128 67 255Q116 280 177 290L194 386 264 328 355 392C413 322 434 191 438 95Z"/>
+    <path fill="url(#farWing)" d="M438 95C289 89 137 128 67 255Q116 280 177 290Z"/>
+    <g fill="#76bfed" opacity=".70">
+      <path d="M124 278C211 181 338 127 412 106C339 131 217 187 132 281Z"/>
+      <path d="M190 224Q152 235 119 229Q158 228 190 219ZM233 192Q217 197 176 192Q201 191 233 187ZM283 163Q261 166 247 159Q264 161 283 159Z"/>
+      <path d="M221 196Q226 172 246 155Q230 175 228 193ZM271 166Q280 144 303 132Q282 149 278 165Z"/>
+    </g>
+    <path fill="#166cc5" d="M177 290L438 95 194 386Z"/>
+    <path fill="url(#fold)" d="M194 386L224 298 438 95 264 328Z"/>
+    <path fill="url(#nearWing)" d="M211 288L438 95C434 191 413 322 355 392Z"/>
+    <g fill="#72b9eb" opacity=".68">
+      <path d="M298 351C321 289 393 194 425 121C397 196 325 297 305 356Z"/>
+      <path d="M317 312Q348 301 376 271Q358 301 315 319ZM355 243Q379 230 401 203Q390 226 353 249ZM379 206Q395 198 410 179Q401 197 377 211Z"/>
+      <path d="M334 283Q326 260 337 228Q331 253 340 278ZM356 245Q352 222 364 204Q356 227 362 237Z"/>
+    </g>
+  </g>
+</svg>

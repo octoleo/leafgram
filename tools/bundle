@@ -1,0 +1,55 @@
+#!/usr/bin/env bash
+# Stage exactly the files Studio may see. A local credential file, extra Lua
+# script or old build must never be swept into a new preview by a directory copy.
+set -euo pipefail
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.."
+
+output=dist/leafgram
+provider=app/provider.lua
+if (( $# == 1 )) && [[ $1 == --development ]]; then
+    output=dist/leafgram-dev
+    provider=tools/development.lua
+elif (( $# )); then
+    echo "Usage: tools/bundle [--development]" >&2
+    exit 2
+fi
+source_root=${LUAGRAM_ROOT:-.tools/luagram}
+if [[ ! -f "$source_root/luagram.lua" ]]; then
+    echo "Set LUAGRAM_ROOT to the LuaGram v0.1.0 source directory." >&2
+    exit 1
+fi
+
+mkdir -p dist
+[[ ! -L dist ]] || { echo "Refusing a symlinked dist directory." >&2; exit 1; }
+stage=$(mktemp -d dist/.leafgram.XXXXXXXX)
+trap 'rm -rf -- "$stage"' EXIT
+mkdir "$stage"/{assets,data,luagram}
+
+copy_file() {
+    if [[ ! -f $1 || -L $1 ]]; then
+        echo "Missing file or unexpected symlink: $1" >&2
+        exit 1
+    fi
+    install -m 0644 -- "$1" "$stage/$2"
+}
+
+for module in index screen chats login vault probe lock standby sample; do
+    copy_file "app/$module.lua" "$module.lua"
+done
+copy_file "$provider" provider.lua
+copy_file app/manifest.json manifest.json
+copy_file app/assets/app_icon_s.png assets/app_icon_s.png
+copy_file app/assets/leaf.png assets/leaf.png
+copy_file tools/credits.txt data/credits.txt
+copy_file LICENSE data/license.txt
+
+# LuaGram v0.1.0. Verify the staged bytes, including generated TL descriptors.
+while read -r digest module; do
+    [[ $digest =~ ^[0-9a-f]{64}$ && $module =~ ^luagram(/[a-z_]+)?\.lua$ ]] || exit 1
+    copy_file "$source_root/$module" "$module"
+done < tools/luagram.sha256
+(cd "$stage" && sha256sum --strict --quiet --check ../../tools/luagram.sha256)
+
+rm -rf -- "$output"
+mv -- "$stage" "$output"
+echo "Studio source ready in $output"
