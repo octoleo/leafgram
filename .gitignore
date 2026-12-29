@@ -1,0 +1,12 @@
+/.tools/
+/dist/
+/.venv/
+__pycache__/
+.env*
+*.dev
+*.lgs
+*.gpg
+*.session*
+*.xtapp
+*.zip
+*.rock

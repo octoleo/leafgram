@@ -1,0 +1,3 @@
+# Only needed on the maintainer's development machine.
+Telethon==1.45.0
+cryptography>=46.0.5,<51

@@ -1,0 +1,36 @@
+-- A lock-screen wake may draw both before and after the one unread-count RPC.
+local standby = require("standby")
+local view
+local labels = {
+    off = "Standby is off",
+    checking = "Checking for updates",
+    cached = "Saved count",
+    fresh = "Up to date",
+    stale = "Could not refresh",
+    unsaved = "Could not save update",
+}
+
+function on_load(ctx)
+    view = standby.start(ctx)
+end
+
+function on_draw(ctx, g)
+    local x, y = ctx.screen.width // 2, ctx.screen.height // 2 + 66
+    local function line(offset, text, font)
+        g:text(x, y + offset, text, { font = font, align = "center", valign = "middle" })
+    end
+    g:clear()
+    local icon = ctx.package:image("leaf")
+    if icon then g:image(icon, x - icon.width // 2, y - 132 - icon.height) end
+    line(-100, "LeafGram", ctx.fonts.large)
+    g:line(x - 56, y - 58, x + 56, y - 58)
+    if view.count then
+        line(0, view.count .. " unread", ctx.fonts.large)
+    end
+    line(view.count and 56 or 0, labels[view.status], ctx.fonts.medium)
+    local now = ctx.clock:now()
+    if view.at and now.valid then
+        local minute = (view.at // 60 + now.offset_minutes) % 1440
+        line(96, string.format("Last update %02d:%02d", minute // 60, minute % 60), ctx.fonts.small)
+    end
+end

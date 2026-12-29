@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# Run the offline suite against the same source tree that Studio receives.
+set -euo pipefail
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.."
+bash tools/bundle
+lua=${LUA:-lua}
+unset LUA_PATH_5_5 LUA_PATH_5_4 LUA_PATH_5_3
+export LUA_PATH='dist/leafgram/?.lua;;'
+
+"$lua" /dev/stdin dist/leafgram/*.lua dist/leafgram/luagram/*.lua tools/development.lua <<'LUA'
+for _, file in ipairs(arg) do assert(loadfile(file, "t")) end
+local provider = require("provider")
+local denied = false
+provider.open({}, false, function(auth, err)
+    denied = not auth and err == "setup_required"
+end)
+assert(denied and not provider.unlock_key({}), "preview must not provide credentials")
+LUA
+
+for test in tests/*.lua; do
+    "$lua" "$test"
+done
+if [[ ${SKIP_PROVISION:-0} == 1 && -z ${CI:-} ]]; then
+    echo "Skipping local provisioning tests (SKIP_PROVISION=1)."
+else
+    python3 -I tests/provision.py
+fi
