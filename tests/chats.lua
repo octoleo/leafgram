@@ -106,4 +106,47 @@ t:draw()
 t:key("back")
 t:tick()
 assert(t.pending.method == "request" and not t.overlap)
+
+-- A foreground refresh is silent, redraws actual changes and never replaces
+-- the visible page while the user is scrolling, quoting or writing.
+t = fixture(true, true)
+t:finish("request", dialogs)
+t:tap("Alice")
+t:finish("history", batch)
+local thread = t.page
+local draws = t.draws
+assert(thread.refresh() and not thread.refresh())
+t:finish("history", batch)
+assert(t.draws == draws and not t.pending)
+assert(thread.refresh())
+t:finish("history", nil)
+assert(t.draws == draws and thread.at_latest())
+local arrival = {items = {
+    {id = 9, kind = "text", text = "New arrival"},
+    batch.items[1],
+}}
+assert(thread.refresh())
+t:key("up")
+t:finish("history", arrival)
+assert(not t:draw():find("New arrival") and not thread.refresh())
+t:key("down")
+assert(thread.refresh())
+t:finish("history", arrival)
+assert(t:draw():find("New arrival"))
+t:tick()
+assert(t.pending.method == "read" and t.pending[2] == 9)
+t:finish("read", true)
+t:touch(85, 665)
+assert(not thread.refresh())
+t:touch(85, 665)
+assert(thread.refresh())
+t:touch(120, 740)
+t:type("Keep this draft")
+t:finish("history", batch)
+assert(t.draft == "Keep this draft" and t:draw():find("New arrival") and not thread.refresh())
+t.options.on_end(t, t.draft, "enter")
+t.options = nil
+assert(not thread.refresh() and t:draw():find("Keep this draft"))
+t:key("back")
+assert(not thread.refresh())
 print("Inbox, scroll direction, conversation, Pro and Classic replies and receipts passed")

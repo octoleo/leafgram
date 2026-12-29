@@ -1,0 +1,153 @@
+Back	Kembali
+Back to cancel	Kembali untuk membatalkan
+Cancel	Batal
+Your chats, on paper.	Obrolanmu di atas kertas.
+Telegram for Xteink	Telegram untuk Xteink
+Open preview	Buka pratinjau
+Preview	Pratinjau
+Exit preview	Keluar
+Link with Telegram	Hubungkan Telegram
+Unlock chats	Buka kunci obrolan
+Unlock code	Kode buka kunci
+Settings	Setelan
+Back to chats	Kembali ke obrolan
+Scrolling · Normal	Gulir normal
+Scrolling · Reversed	Gulir terbalik
+Turn off standby	Matikan siaga
+Enable standby	Aktifkan siaga
+Forget this reader	Lupakan perangkat ini
+Lock LeafGram	Kunci LeafGram
+Test connection	Uji koneksi
+LeafGram uses the Telegram API.	LeafGram memakai API Telegram.
+Down shows older messages.	Tekan bawah untuk pesan lama.
+Up shows older messages.	Tekan atas untuk pesan lama.
+Preview replies stay here until you exit.	Balasan hilang saat pratinjau ditutup.
+Standby checks the unread count every ten minutes when enabled.	Saat siaga, jumlah pesan belum dibaca diperiksa tiap 10 menit.
+
+Private chat	Obrolan pribadi
+Group	Grup
+Channel	Saluran
+Saved Messages	Pesan Tersimpan
+Chat	Obrolan
+Personal notes	Catatan pribadi
+You	Anda
+{days}d	{days}h
+Disappearing message	Pesan sementara
+Could not load	Gagal memuat
+Check Wi-Fi and try again. If your session expired, link this reader again.	Periksa Wi-Fi dan coba lagi. Jika sesi berakhir, hubungkan ulang perangkat.
+QR unavailable	QR tidak tersedia
+Open the chat on your phone.	Buka obrolan di ponsel.
+Open in Telegram	Buka di Telegram
+Scan to open this message.	Pindai untuk membuka pesan.
+Scan to open this chat.	Pindai untuk membuka obrolan.
+Read status unconfirmed	Status baca belum pasti
+Broadcast channel	Saluran siaran
+Open this channel in Telegram. Channel support is in development.	Buka saluran ini di Telegram. Dukungan saluran masih dikembangkan.
+Opening chat…	Membuka obrolan…
+More	Lainnya
+First	Awal
+Refresh	Segarkan
+Chats	Obrolan
+No chats on this page.	Tidak ada obrolan di halaman ini.
+Refreshing chats…	Memuat obrolan…
+
+Write a message	Tulis pesan
+Message limit is 256 bytes.	Maksimal 256 bita.
+Invalid text.	Teks tidak valid.
+Message…	Pesan…
+Write a reply…	Tulis balasan…
+Loading…	Memuat…
+Could not refresh this chat	Obrolan gagal diperbarui
+Keyboard unavailable	Papan ketik tidak tersedia
+Check your message	Periksa pesan
+Sending…	Mengirim…
+Unconfirmed · check before resending	Periksa sebelum mengirim ulang
+Replying to {name}	Balas {name}
+Replying to yourself	Balas diri sendiri
+OK to send   ·   Right to edit	OK kirim · Kanan ubah
+Up / Down to scroll   ·   OK to write	Atas / bawah · OK tulis
+No messages yet	Belum ada pesan
+Read-only channel	Saluran hanya baca
+photo	foto
+voice	pesan suara
+video	video
+audio	audio
+sticker	stiker
+file	berkas
+poll	jajak pendapat
+link	tautan
+service	sistem
+text	teks
+message	pesan
+
+Standby is off	Siaga nonaktif
+Checking for updates	Memeriksa pembaruan
+Saved count	Jumlah tersimpan
+Up to date	Terkini
+Could not refresh	Gagal memperbarui
+Could not save update	Gagal menyimpan pembaruan
+{count} unread	Belum dibaca {count}
+Last update {time}	Terakhir diperbarui {time}
+A sleeping reader needs secure access to its session. This build keeps the key off the reader and refreshes chats when you unlock.	Siaga perlu akses aman ke sesi. Kunci tidak disimpan di perangkat. Obrolan diperbarui saat kunci dibuka.
+Check lock screen	Periksa layar kunci
+Could not clear the saved count. Check storage and try again.	Gagal menghapus jumlah. Periksa penyimpanan dan coba lagi.
+
+Checking Telegram…	Memeriksa Telegram…
+Contacting Telegram over Wi-Fi. No account or messages are needed.	Menghubungi Telegram lewat Wi-Fi. Tidak perlu akun atau pesan.
+Telegram responded	Telegram merespons
+This reader reached Telegram directly and received a matching response. No login was attempted.	Perangkat menerima respons yang benar langsung dari Telegram. Tidak ada upaya masuk.
+Check the clock	Periksa jam
+Set the reader’s date and time and try again.	Atur tanggal dan waktu perangkat lalu coba lagi.
+Could not connect	Gagal terhubung
+Check your saved Wi-Fi network and try again.	Periksa jaringan Wi-Fi tersimpan dan coba lagi.
+Check the date and time on your reader.	Periksa tanggal dan waktu perangkat.
+No connection	Tidak terhubung
+Retry	Coba lagi
+Reconnect to Wi-Fi and try again.	Hubungkan kembali Wi-Fi dan coba lagi.
+New messages	Pesan baru
+
+Session expired	Sesi berakhir
+Remove the local session, then link this reader again.	Hapus sesi lokal lalu hubungkan ulang perangkat.
+The development reader needs a new transport key for data center {dc}.	Perangkat uji memerlukan kunci transportasi baru untuk pusat data {dc}.
+The private development file is missing from this reader.	Berkas pengembangan pribadi tidak ada di perangkat.
+Telegram could not confirm the sign-in. Try again.	Telegram gagal mengonfirmasi proses masuk. Coba lagi.
+Check the unlock code and try again. A damaged file also prevents access.	Periksa kode dan coba lagi. Berkas rusak juga menghalangi akses.
+Could not link	Gagal menautkan
+Check Wi-Fi and try again. If you already scanned a code, check Devices in Telegram.	Periksa Wi-Fi dan coba lagi. Jika kode sudah dipindai, periksa Perangkat di Telegram.
+Requesting a fresh code…	Meminta kode baru…
+Finish on your computer	Selesaikan di komputer
+Run tools/confirm on your computer for data center {dc}. Then choose Continue.	Jalankan tools/confirm di komputer untuk pusat data {dc}. Lalu pilih Lanjutkan.
+Continue	Lanjutkan
+Finish setup	Selesaikan penyiapan
+On your phone, open Telegram.\nGo to Settings, then Devices.\nChoose Link Desktop Device and scan.	Buka Telegram di ponsel.\nPengaturan → Perangkat.\nTautkan komputer lalu pindai.
+
+Session not saved	Sesi tidak tersimpan
+Revoke the new session under Telegram’s Settings and Devices. Remove any remaining development file.	Akhiri sesi baru di Telegram melalui Pengaturan → Perangkat. Hapus berkas pengembangan yang tersisa.
+Remove development file	Hapus berkas uji
+Delete leafgram.dev from this reader before opening the saved session.	Hapus leafgram.dev dari perangkat sebelum membuka sesi tersimpan.
+Could not remove session	Gagal menghapus sesi
+Check reader storage and try again.	Periksa penyimpanan perangkat dan coba lagi.
+Session removed	Sesi dihapus
+Revoke this reader in Telegram under Settings and Devices.	Hapus perangkat ini di Telegram melalui Pengaturan → Perangkat.
+Forget this reader?	Lupakan perangkat ini?
+Delete the encrypted session and unread count from this reader. To revoke access on Telegram, remove this device in Telegram’s Devices menu too.	Hapus sesi terenkripsi dan jumlah pesan belum dibaca dari perangkat. Untuk mencabut akses, hapus juga perangkat dari menu Perangkat di Telegram.
+Remove local session	Hapus sesi lokal
+
+Weekend walks	Jalan akhir pekan
+The reading room	Ruang baca
+I saved your place in the book. Look for the pressed leaf on page 47.	Halamanmu sudah kutandai. Cari daun kering di halaman 47.
+Did I leave my bookmark at your place?	Pembatas bukuku tertinggal di rumahmu?
+The jacarandas are flowering again.	Pohon jakaranda berbunga lagi.
+Under the trees by the gate?	Di bawah pohon dekat gerbang?
+How about the garden this time?	Kali ini di taman saja?
+Where shall we meet?	Kita bertemu di mana?
+I have your book. I’ll bring it this afternoon.	Bukumu ada padaku. Nanti sore kubawa.
+Meet at the trailhead at six? We should catch the sunrise over Windhoek.	Ketemu jam enam di awal jalur? Kita bisa melihat matahari terbit di atas Windhoek.
+The ridge trail is open.	Jalur punggung bukit sudah dibuka.
+I’ll bring coffee for everyone.	Aku bawa kopi untuk semua.
+This week’s question\n\nWhich book felt completely different the second time you read it?	Pertanyaan minggu ini\n\nBuku apa yang terasa sangat berbeda saat dibaca kedua kalinya?
+Our next meeting is at the library on Saturday at ten.	Pertemuan berikutnya di perpustakaan, Sabtu pukul sepuluh.
+Found the map! I’ll bring it tomorrow.	Petanya ketemu! Kubawa besok.
+Do you still have that old trail map?	Masih punya peta jalur lama itu?
+Packing list\n\nWater, hat, binoculars, coffee and a spare mug.	Daftar bawaan\n\nAir, topi, teropong, kopi, dan cangkir cadangan.
+Unknown preview chat	Obrolan uji tidak dikenal

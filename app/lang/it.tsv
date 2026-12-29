@@ -1,0 +1,153 @@
+Back	Indietro
+Back to cancel	Indietro per annullare
+Cancel	Annulla
+Your chats, on paper.	Le tue chat, su carta.
+Telegram for Xteink	Telegram per Xteink
+Open preview	Apri anteprima
+Preview	Anteprima
+Exit preview	Esci
+Link with Telegram	Collega Telegram
+Unlock chats	Sblocca chat
+Unlock code	Codice di accesso
+Settings	Opzioni
+Back to chats	Torna alle chat
+Scrolling · Normal	Scorrimento normale
+Scrolling · Reversed	Scorrimento inverso
+Turn off standby	Disattiva standby
+Enable standby	Attiva standby
+Forget this reader	Dimentica il lettore
+Lock LeafGram	Blocca LeafGram
+Test connection	Verifica connessione
+LeafGram uses the Telegram API.	LeafGram usa le API di Telegram.
+Down shows older messages.	Giù mostra i messaggi precedenti.
+Up shows older messages.	Su mostra i messaggi precedenti.
+Preview replies stay here until you exit.	Le risposte spariscono all’uscita dall’anteprima.
+Standby checks the unread count every ten minutes when enabled.	In standby i messaggi non letti vengono contati ogni 10 minuti.
+
+Private chat	Chat privata
+Group	Gruppo
+Channel	Canale
+Saved Messages	Messaggi salvati
+Chat	Chat
+Personal notes	Note personali
+You	Tu
+{days}d	{days}g
+Disappearing message	Messaggio temporaneo
+Could not load	Caricamento fallito
+Check Wi-Fi and try again. If your session expired, link this reader again.	Verifica il Wi-Fi e riprova. Se la sessione è scaduta, ricollega il lettore.
+QR unavailable	QR non disponibile
+Open the chat on your phone.	Apri la chat sul telefono.
+Open in Telegram	Apri in Telegram
+Scan to open this message.	Scansiona per aprire il messaggio.
+Scan to open this chat.	Scansiona per aprire la chat.
+Read status unconfirmed	Lettura non confermata
+Broadcast channel	Canale di diffusione
+Open this channel in Telegram. Channel support is in development.	Apri il canale in Telegram. Il supporto per i canali è in sviluppo.
+Opening chat…	Apertura chat…
+More	Altre
+First	Inizio
+Refresh	Aggiorna
+Chats	Chat
+No chats on this page.	Nessuna chat in questa pagina.
+Refreshing chats…	Aggiornamento chat…
+
+Write a message	Scrivi un messaggio
+Message limit is 256 bytes.	Massimo 256 byte.
+Invalid text.	Testo non valido.
+Message…	Messaggio…
+Write a reply…	Rispondi…
+Loading…	Caricamento…
+Could not refresh this chat	Chat non aggiornata
+Keyboard unavailable	Tastiera non disponibile
+Check your message	Verifica il messaggio
+Sending…	Invio…
+Unconfirmed · check before resending	Verifica prima di reinviare
+Replying to {name}	Risposta a {name}
+Replying to yourself	Risposta a te
+OK to send   ·   Right to edit	OK invia · Destra modifica
+Up / Down to scroll   ·   OK to write	Su / giù · OK scrivi
+No messages yet	Nessun messaggio
+Read-only channel	Canale in sola lettura
+photo	foto
+voice	vocale
+video	video
+audio	audio
+sticker	adesivo
+file	file
+poll	sondaggio
+link	link
+service	sistema
+text	testo
+message	messaggio
+
+Standby is off	Standby disattivato
+Checking for updates	Ricerca aggiornamenti
+Saved count	Conteggio salvato
+Up to date	Aggiornato
+Could not refresh	Aggiornamento fallito
+Could not save update	Salvataggio non riuscito
+{count} unread	Da leggere {count}
+Last update {time}	Aggiornato alle {time}
+A sleeping reader needs secure access to its session. This build keeps the key off the reader and refreshes chats when you unlock.	In standby serve un accesso sicuro alla sessione. La chiave resta fuori dal lettore. Le chat si aggiornano allo sblocco.
+Check lock screen	Controlla il blocco
+Could not clear the saved count. Check storage and try again.	Conteggio non eliminato. Verifica la memoria e riprova.
+
+Checking Telegram…	Verifica Telegram…
+Contacting Telegram over Wi-Fi. No account or messages are needed.	Connessione a Telegram via Wi-Fi. Non occorrono account o messaggi.
+Telegram responded	Telegram ha risposto
+This reader reached Telegram directly and received a matching response. No login was attempted.	Risposta corretta ricevuta direttamente da Telegram. Nessun tentativo di accesso.
+Check the clock	Verifica l’ora
+Set the reader’s date and time and try again.	Imposta data e ora del lettore e riprova.
+Could not connect	Connessione fallita
+Check your saved Wi-Fi network and try again.	Controlla la rete Wi-Fi salvata e riprova.
+Check the date and time on your reader.	Verifica data e ora sul lettore.
+No connection	Non connesso
+Retry	Riprova
+Reconnect to Wi-Fi and try again.	Riconnetti il Wi-Fi e riprova.
+New messages	Nuovi messaggi
+
+Session expired	Sessione scaduta
+Remove the local session, then link this reader again.	Elimina la sessione locale e ricollega il lettore.
+The development reader needs a new transport key for data center {dc}.	Al lettore di prova serve una nuova chiave di trasporto per il centro dati {dc}.
+The private development file is missing from this reader.	Sul lettore manca il file di sviluppo privato.
+Telegram could not confirm the sign-in. Try again.	Telegram non ha confermato l’accesso. Riprova.
+Check the unlock code and try again. A damaged file also prevents access.	Controlla il codice e riprova. Anche un file danneggiato impedisce l’accesso.
+Could not link	Collegamento fallito
+Check Wi-Fi and try again. If you already scanned a code, check Devices in Telegram.	Controlla il Wi-Fi e riprova. Se hai già scansionato il codice, verifica Dispositivi in Telegram.
+Requesting a fresh code…	Richiesta nuovo codice…
+Finish on your computer	Completa sul PC
+Run tools/confirm on your computer for data center {dc}. Then choose Continue.	Esegui tools/confirm sul computer per il centro dati {dc}. Poi scegli Continua.
+Continue	Continua
+Finish setup	Completa configurazione
+On your phone, open Telegram.\nGo to Settings, then Devices.\nChoose Link Desktop Device and scan.	Apri Telegram sul telefono.\nImpostazioni → Dispositivi.\nCollega un computer e scansiona.
+
+Session not saved	Sessione non salvata
+Revoke the new session under Telegram’s Settings and Devices. Remove any remaining development file.	In Telegram, termina la nuova sessione da Impostazioni → Dispositivi. Elimina eventuali file di sviluppo rimasti.
+Remove development file	Elimina il file di test
+Delete leafgram.dev from this reader before opening the saved session.	Elimina leafgram.dev dal lettore prima di aprire la sessione salvata.
+Could not remove session	Sessione non eliminata
+Check reader storage and try again.	Verifica la memoria del lettore e riprova.
+Session removed	Sessione eliminata
+Revoke this reader in Telegram under Settings and Devices.	Rimuovi il lettore da Telegram in Impostazioni → Dispositivi.
+Forget this reader?	Dimenticare il lettore?
+Delete the encrypted session and unread count from this reader. To revoke access on Telegram, remove this device in Telegram’s Devices menu too.	La sessione cifrata e il conteggio dei non letti saranno eliminati dal lettore. Per revocare l’accesso, rimuovilo anche in Dispositivi su Telegram.
+Remove local session	Elimina sessione locale
+
+Weekend walks	Passeggiate nel weekend
+The reading room	La sala di lettura
+I saved your place in the book. Look for the pressed leaf on page 47.	Ti ho segnato il punto. Cerca la foglia pressata a pagina 47.
+Did I leave my bookmark at your place?	Ho lasciato il segnalibro da te?
+The jacarandas are flowering again.	Le jacarande sono di nuovo in fiore.
+Under the trees by the gate?	Sotto gli alberi al cancello?
+How about the garden this time?	Che ne dici del giardino stavolta?
+Where shall we meet?	Dove ci vediamo?
+I have your book. I’ll bring it this afternoon.	Ho il tuo libro. Te lo porto oggi pomeriggio.
+Meet at the trailhead at six? We should catch the sunrise over Windhoek.	Alle sei all’inizio del sentiero? Dovremmo vedere l’alba su Windhoek.
+The ridge trail is open.	Il sentiero di cresta è aperto.
+I’ll bring coffee for everyone.	Porto il caffè per tutti.
+This week’s question\n\nWhich book felt completely different the second time you read it?	Domanda della settimana\n\nQuale libro ti è sembrato del tutto diverso alla seconda lettura?
+Our next meeting is at the library on Saturday at ten.	Ci vediamo sabato alle dieci in biblioteca.
+Found the map! I’ll bring it tomorrow.	Trovata la mappa! La porto domani.
+Do you still have that old trail map?	Hai ancora la vecchia mappa dei sentieri?
+Packing list\n\nWater, hat, binoculars, coffee and a spare mug.	Da portare\n\nAcqua, cappello, binocolo, caffè e una tazza in più.
+Unknown preview chat	Chat di prova sconosciuta

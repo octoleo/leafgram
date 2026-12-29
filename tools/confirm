@@ -1,0 +1,109 @@
+#!/usr/bin/env -S python3 -I
+"""Finish the pending Telegram QR challenge on a trusted computer."""
+
+import argparse
+import asyncio
+import getpass
+import logging
+from pathlib import Path
+import sys
+import warnings
+
+from cryptography.exceptions import InvalidTag
+from telethon import TelegramClient, errors, functions
+from telethon.crypto import AuthKey
+from telethon.sessions import MemorySession
+
+# Load the checked-out helper, never modules from the invoking directory.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from provision import DATA_CENTERS, endpoint_for, unseal
+
+
+def secret(prompt, terminal):
+    with warnings.catch_warnings():
+        warnings.simplefilter("error", getpass.GetPassWarning)
+        value = getpass.getpass(prompt + "  ", stream=terminal)
+    if not value:
+        raise ValueError("empty input")
+    return value
+
+
+async def complete(credentials, dc, terminal):
+    """Use the DC requested by the reader, with no disk-backed Telethon session."""
+    app_id, app_hash, keys = credentials
+    key = keys[dc]
+
+    def client_for(session):
+        return TelegramClient(
+            session, app_id, app_hash, device_model="LeafGram",
+            receive_updates=False, request_retries=0, flood_sleep_threshold=0,
+        )
+
+    # Do not send an authorization key or a password to a user-entered endpoint.
+    discovery = client_for(MemorySession())
+    try:
+        await discovery.connect()
+        config = await discovery(functions.help.GetConfigRequest())
+        endpoint = endpoint_for(config, dc)
+    finally:
+        await discovery.disconnect()
+
+    session = MemorySession()
+    session.set_dc(dc, endpoint.ip_address, endpoint.port)
+    session.auth_key = AuthKey(key)
+    client = client_for(session)
+
+    def check_transport():
+        if session.dc_id != dc or not session.auth_key or session.auth_key.key != key:
+            raise RuntimeError("transport changed")
+
+    try:
+        await client.connect()
+        check_transport()
+        # This also permits a safe retry if the previous completion reached
+        # Telegram but the connection dropped before returning to the reader.
+        user = await client.get_me()
+        if user is None:
+            params = await client(functions.account.GetPasswordRequest())
+            check_transport()
+            if not params.has_password or not params.srp_id:
+                raise RuntimeError("no pending challenge")
+            # Telethon computes Telegram's SRP proof using fresh parameters.
+            user = await client.sign_in(password=secret("Telegram two-step password", terminal))
+        check_transport()
+        if not user or not user.is_self or user.bot or user.deleted:
+            raise RuntimeError("unexpected identity")
+    finally:
+        await client.disconnect()
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("directory", type=Path, help="Private directory used by provision.py")
+    parser.add_argument("dc", type=int, choices=DATA_CENTERS, help="Number shown on the reader")
+    args = parser.parse_args()
+    logging.disable(logging.CRITICAL)
+    path = args.directory / "leafgram.dev"
+    if not path.is_file() or path.is_symlink() or path.stat().st_size > 1394:
+        sys.exit("Choose the private folder containing the original leafgram.dev file.")
+    if not sys.stdin.isatty():
+        sys.exit("Use a private interactive terminal.")
+    try:
+        with open("/dev/tty", "w", encoding="utf-8") as terminal:
+            print("Only continue if LeafGram is waiting after your QR scan.", file=terminal)
+            credentials = unseal(path.read_bytes(), secret("Reader unlock code", terminal))
+            asyncio.run(complete(credentials, args.dc, terminal))
+            print("Helper disconnected. Choose Continue on the reader.", file=terminal)
+    except (ValueError, InvalidTag, KeyError):
+        sys.exit("Check the unlock code, original file and data center shown on the reader.")
+    except errors.PasswordHashInvalidError:
+        sys.exit("Telegram rejected the password. Leave the reader waiting and retry.")
+    except errors.FloodWaitError as error:
+        sys.exit(f"Telegram requested a wait of {error.seconds} seconds. Do not retry before then.")
+    except (Exception, KeyboardInterrupt) as error:
+        # Never echo library exception bodies, request data or account details.
+        sys.exit(f"Confirmation stopped ({type(error).__name__}). Check the reader and Telegram Devices.")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,153 @@
+Back	Wstecz
+Back to cancel	Wstecz, aby anulować
+Cancel	Anuluj
+Your chats, on paper.	Twoje czaty na papierze.
+Telegram for Xteink	Telegram dla Xteink
+Open preview	Otwórz podgląd
+Preview	Podgląd
+Exit preview	Zamknij
+Link with Telegram	Połącz z Telegramem
+Unlock chats	Odblokuj czaty
+Unlock code	Kod odblokowujący
+Settings	Opcje
+Back to chats	Wróć do czatów
+Scrolling · Normal	Przewijanie zwykłe
+Scrolling · Reversed	Przewijanie odwrotne
+Turn off standby	Wyłącz czuwanie
+Enable standby	Włącz czuwanie
+Forget this reader	Zapomnij czytnik
+Lock LeafGram	Zablokuj LeafGram
+Test connection	Test połączenia
+LeafGram uses the Telegram API.	LeafGram korzysta z API Telegrama.
+Down shows older messages.	W dół do starszych wiadomości.
+Up shows older messages.	W górę do starszych wiadomości.
+Preview replies stay here until you exit.	Odpowiedzi znikną po zamknięciu podglądu.
+Standby checks the unread count every ten minutes when enabled.	W trybie czuwania liczba nieprzeczytanych wiadomości jest sprawdzana co 10 minut.
+
+Private chat	Czat prywatny
+Group	Grupa
+Channel	Kanał
+Saved Messages	Zapisane wiadomości
+Chat	Czat
+Personal notes	Notatki osobiste
+You	Ty
+{days}d	{days}d
+Disappearing message	Znikająca wiadomość
+Could not load	Błąd wczytywania
+Check Wi-Fi and try again. If your session expired, link this reader again.	Sprawdź Wi-Fi i spróbuj ponownie. Jeśli sesja wygasła, połącz czytnik ponownie.
+QR unavailable	Brak kodu QR
+Open the chat on your phone.	Otwórz czat na telefonie.
+Open in Telegram	Otwórz w Telegramie
+Scan to open this message.	Zeskanuj, aby otworzyć wiadomość.
+Scan to open this chat.	Zeskanuj, aby otworzyć czat.
+Read status unconfirmed	Odczyt niepotwierdzony
+Broadcast channel	Kanał nadawczy
+Open this channel in Telegram. Channel support is in development.	Otwórz kanał w Telegramie. Obsługa kanałów jest w przygotowaniu.
+Opening chat…	Otwieranie czatu…
+More	Więcej
+First	Początek
+Refresh	Odśwież
+Chats	Czaty
+No chats on this page.	Brak czatów na tej stronie.
+Refreshing chats…	Odświeżanie czatów…
+
+Write a message	Napisz wiadomość
+Message limit is 256 bytes.	Limit to 256 bajtów.
+Invalid text.	Nieprawidłowy tekst.
+Message…	Wiadomość…
+Write a reply…	Odpowiedz…
+Loading…	Wczytywanie…
+Could not refresh this chat	Nie odświeżono czatu
+Keyboard unavailable	Klawiatura niedostępna
+Check your message	Sprawdź wiadomość
+Sending…	Wysyłanie…
+Unconfirmed · check before resending	Sprawdź przed ponownym wysłaniem
+Replying to {name}	Odpowiedź dla {name}
+Replying to yourself	Odpowiadasz sobie
+OK to send   ·   Right to edit	OK wyślij · W prawo edytuj
+Up / Down to scroll   ·   OK to write	Góra / dół · OK napisz
+No messages yet	Brak wiadomości
+Read-only channel	Kanał tylko do odczytu
+photo	zdjęcie
+voice	głosowa
+video	film
+audio	dźwięk
+sticker	naklejka
+file	plik
+poll	ankieta
+link	link
+service	system
+text	tekst
+message	wiadomość
+
+Standby is off	Czuwanie wyłączone
+Checking for updates	Sprawdzanie zmian
+Saved count	Zapisana liczba
+Up to date	Aktualne
+Could not refresh	Błąd odświeżania
+Could not save update	Błąd zapisu
+{count} unread	Nieprzeczytane {count}
+Last update {time}	Aktualizacja {time}
+A sleeping reader needs secure access to its session. This build keeps the key off the reader and refreshes chats when you unlock.	Czuwanie wymaga bezpiecznego dostępu do sesji. Klucz jest poza czytnikiem. Czaty odświeżą się po odblokowaniu.
+Check lock screen	Sprawdź ekran blokady
+Could not clear the saved count. Check storage and try again.	Nie usunięto liczby. Sprawdź pamięć i spróbuj ponownie.
+
+Checking Telegram…	Test Telegrama…
+Contacting Telegram over Wi-Fi. No account or messages are needed.	Łączenie z Telegramem przez Wi-Fi. Konto i wiadomości nie są potrzebne.
+Telegram responded	Telegram odpowiada
+This reader reached Telegram directly and received a matching response. No login was attempted.	Prawidłowa odpowiedź bezpośrednio z Telegrama. Nie próbowano się logować.
+Check the clock	Sprawdź zegar
+Set the reader’s date and time and try again.	Ustaw datę i czas na czytniku i spróbuj ponownie.
+Could not connect	Błąd połączenia
+Check your saved Wi-Fi network and try again.	Sprawdź zapisaną sieć Wi-Fi i spróbuj ponownie.
+Check the date and time on your reader.	Sprawdź datę i czas na czytniku.
+No connection	Brak połączenia
+Retry	Ponów
+Reconnect to Wi-Fi and try again.	Połącz się ponownie z Wi-Fi i spróbuj jeszcze raz.
+New messages	Nowe wiadomości
+
+Session expired	Sesja wygasła
+Remove the local session, then link this reader again.	Usuń lokalną sesję i połącz czytnik ponownie.
+The development reader needs a new transport key for data center {dc}.	Czytnik testowy wymaga nowego klucza transportowego dla centrum danych {dc}.
+The private development file is missing from this reader.	Brak prywatnego pliku programisty na czytniku.
+Telegram could not confirm the sign-in. Try again.	Telegram nie potwierdził logowania. Spróbuj ponownie.
+Check the unlock code and try again. A damaged file also prevents access.	Sprawdź kod i spróbuj ponownie. Uszkodzony plik też blokuje dostęp.
+Could not link	Błąd powiązania
+Check Wi-Fi and try again. If you already scanned a code, check Devices in Telegram.	Sprawdź Wi-Fi i spróbuj ponownie. Po zeskanowaniu kodu sprawdź Urządzenia w Telegramie.
+Requesting a fresh code…	Pobieranie nowego kodu…
+Finish on your computer	Dokończ na komputerze
+Run tools/confirm on your computer for data center {dc}. Then choose Continue.	Uruchom na komputerze tools/confirm dla centrum danych {dc}. Potem wybierz Dalej.
+Continue	Dalej
+Finish setup	Zakończ konfigurację
+On your phone, open Telegram.\nGo to Settings, then Devices.\nChoose Link Desktop Device and scan.	Otwórz Telegram na telefonie.\nUstawienia → Urządzenia.\nPołącz komputer i zeskanuj kod.
+
+Session not saved	Nie zapisano sesji
+Revoke the new session under Telegram’s Settings and Devices. Remove any remaining development file.	Zakończ nową sesję w Telegramie w sekcji Ustawienia → Urządzenia. Usuń pozostałe pliki programisty.
+Remove development file	Usuń plik programisty
+Delete leafgram.dev from this reader before opening the saved session.	Przed otwarciem zapisanej sesji usuń leafgram.dev z czytnika.
+Could not remove session	Błąd usuwania sesji
+Check reader storage and try again.	Sprawdź pamięć czytnika i spróbuj ponownie.
+Session removed	Usunięto sesję
+Revoke this reader in Telegram under Settings and Devices.	Usuń czytnik w Telegramie w sekcji Ustawienia → Urządzenia.
+Forget this reader?	Zapomnieć czytnik?
+Delete the encrypted session and unread count from this reader. To revoke access on Telegram, remove this device in Telegram’s Devices menu too.	Usuniesz z czytnika zaszyfrowaną sesję i licznik nieprzeczytanych. Aby odebrać dostęp, usuń też czytnik w sekcji Urządzenia w Telegramie.
+Remove local session	Usuń lokalną sesję
+
+Weekend walks	Weekendowe spacery
+The reading room	Czytelnia
+I saved your place in the book. Look for the pressed leaf on page 47.	Miejsce zaznaczone. Poszukaj zasuszonego liścia na stronie 47.
+Did I leave my bookmark at your place?	Czy moja zakładka została u ciebie?
+The jacarandas are flowering again.	Jakarandy znowu kwitną.
+Under the trees by the gate?	Pod drzewami przy bramie?
+How about the garden this time?	Może tym razem w ogrodzie?
+Where shall we meet?	Gdzie się spotkamy?
+I have your book. I’ll bring it this afternoon.	Mam twoją książkę. Przyniosę ją po południu.
+Meet at the trailhead at six? We should catch the sunrise over Windhoek.	O szóstej na początku szlaku? Zdążymy na wschód słońca nad Windhukiem.
+The ridge trail is open.	Szlak granią jest otwarty.
+I’ll bring coffee for everyone.	Przyniosę kawę dla wszystkich.
+This week’s question\n\nWhich book felt completely different the second time you read it?	Pytanie tygodnia\n\nKtóra książka przy drugim czytaniu wydała się zupełnie inna?
+Our next meeting is at the library on Saturday at ten.	Spotykamy się w sobotę o dziesiątej w bibliotece.
+Found the map! I’ll bring it tomorrow.	Mapa się znalazła! Przyniosę ją jutro.
+Do you still have that old trail map?	Masz jeszcze tę starą mapę szlaku?
+Packing list\n\nWater, hat, binoculars, coffee and a spare mug.	Co zabrać\n\nWodę, kapelusz, lornetkę, kawę i zapasowy kubek.
+Unknown preview chat	Nieznany czat próbny

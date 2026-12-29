@@ -131,7 +131,32 @@ t = start()
 t.reply(nil, "SESSION_PASSWORD_NEEDED")
 assert(t.value == "password_required" and not t.reply)
 
--- The host can own the Auth interface and supply the SRP proof separately.
+-- A computer handoff requires proof of the signed-in user on the reader.
+t = start({computer = true})
+t.reply(migrate)
+t.reply(nil, "SESSION_PASSWORD_NEEDED")
+assert(t.status == "password" and t.requested == 4 and not t.timer and not t.polled and not t.reply)
+t.value:resume()
+assert(t.query._ == "users.getUsers" and t.query.id[1]._ == "inputUserSelf")
+t.flow:resume() -- duplicated press cannot trigger another request
+t.reply(nil, "AUTH_KEY_UNREGISTERED")
+assert(t.status == "password")
+t.flow:resume()
+t.reply({auth.user})
+assert(t.status == "authorized" and t.value.dc == 4)
+
+t = start({computer = true})
+t.reply(nil, "SESSION_PASSWORD_NEEDED")
+t.flow:resume()
+t.reply({{ _ = "user", id = tl.long("12") }})
+assert(t.status == "error")
+t = start({computer = true})
+t.reply(nil, "SESSION_PASSWORD_NEEDED")
+t.flow:cancel()
+t.flow:resume()
+assert(not t.reply)
+
+-- A native host can instead supply a verified SRP implementation.
 t = start({ api_hash = false, auth = function(c) return c:auth(hash) end,
     proof = function(p)
         return { _ = "inputCheckPasswordSRP", srp_id = p.srp_id, A = "fixture", M1 = "fixture" }

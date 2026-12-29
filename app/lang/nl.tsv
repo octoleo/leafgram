@@ -1,0 +1,153 @@
+Back	Terug
+Back to cancel	Terug om te annuleren
+Cancel	Annuleren
+Your chats, on paper.	Je chats op papier.
+Telegram for Xteink	Telegram voor Xteink
+Open preview	Demo openen
+Preview	Demo
+Exit preview	Sluiten
+Link with Telegram	Telegram koppelen
+Unlock chats	Chats ontgrendelen
+Unlock code	Toegangscode
+Settings	Instellingen
+Back to chats	Terug naar chats
+Scrolling · Normal	Normaal scrollen
+Scrolling · Reversed	Omgekeerd scrollen
+Turn off standby	Stand-by uit
+Enable standby	Stand-by aan
+Forget this reader	E-reader vergeten
+Lock LeafGram	LeafGram vergrendelen
+Test connection	Verbinding testen
+LeafGram uses the Telegram API.	LeafGram gebruikt de Telegram-API.
+Down shows older messages.	Omlaag voor oudere berichten.
+Up shows older messages.	Omhoog voor oudere berichten.
+Preview replies stay here until you exit.	Je antwoorden verdwijnen als je de demo sluit.
+Standby checks the unread count every ten minutes when enabled.	In stand-by wordt het aantal ongelezen berichten elke 10 minuten opgehaald.
+
+Private chat	Privéchat
+Group	Groep
+Channel	Kanaal
+Saved Messages	Opgeslagen berichten
+Chat	Chat
+Personal notes	Eigen notities
+You	Jij
+{days}d	{days}d
+Disappearing message	Verdwijnend bericht
+Could not load	Laden mislukt
+Check Wi-Fi and try again. If your session expired, link this reader again.	Controleer wifi en probeer opnieuw. Koppel de e-reader opnieuw als de sessie verlopen is.
+QR unavailable	Geen QR-code
+Open the chat on your phone.	Open de chat op je telefoon.
+Open in Telegram	Open in Telegram
+Scan to open this message.	Scan om het bericht te openen.
+Scan to open this chat.	Scan om de chat te openen.
+Read status unconfirmed	Leesstatus onbevestigd
+Broadcast channel	Uitzendkanaal
+Open this channel in Telegram. Channel support is in development.	Open dit kanaal in Telegram. Ondersteuning voor kanalen is nog in ontwikkeling.
+Opening chat…	Chat openen…
+More	Meer
+First	Begin
+Refresh	Vernieuw
+Chats	Chats
+No chats on this page.	Geen chats op deze pagina.
+Refreshing chats…	Chats vernieuwen…
+
+Write a message	Schrijf een bericht
+Message limit is 256 bytes.	Maximaal 256 bytes.
+Invalid text.	Ongeldige tekst.
+Message…	Bericht…
+Write a reply…	Antwoord…
+Loading…	Laden…
+Could not refresh this chat	Chat niet vernieuwd
+Keyboard unavailable	Toetsenbord niet beschikbaar
+Check your message	Controleer je bericht
+Sending…	Verzenden…
+Unconfirmed · check before resending	Controleer voor je opnieuw verstuurt
+Replying to {name}	Antwoord aan {name}
+Replying to yourself	Antwoord aan jezelf
+OK to send   ·   Right to edit	OK verstuur · Rechts bewerk
+Up / Down to scroll   ·   OK to write	Omhoog / omlaag · OK schrijf
+No messages yet	Nog geen berichten
+Read-only channel	Alleen-lezenkanaal
+photo	foto
+voice	spraakbericht
+video	video
+audio	audio
+sticker	sticker
+file	bestand
+poll	peiling
+link	link
+service	systeem
+text	tekst
+message	bericht
+
+Standby is off	Stand-by uit
+Checking for updates	Controleren op updates
+Saved count	Opgeslagen aantal
+Up to date	Bijgewerkt
+Could not refresh	Vernieuwen mislukt
+Could not save update	Opslaan mislukt
+{count} unread	{count} ongelezen
+Last update {time}	Bijgewerkt om {time}
+A sleeping reader needs secure access to its session. This build keeps the key off the reader and refreshes chats when you unlock.	Stand-by vereist veilige sessietoegang. De sleutel staat niet op de e-reader. Chats worden ververst bij het ontgrendelen.
+Check lock screen	Controleer vergrendeling
+Could not clear the saved count. Check storage and try again.	Aantal niet gewist. Controleer de opslag en probeer opnieuw.
+
+Checking Telegram…	Telegram testen…
+Contacting Telegram over Wi-Fi. No account or messages are needed.	Contact met Telegram via wifi. Geen account of berichten nodig.
+Telegram responded	Telegram reageert
+This reader reached Telegram directly and received a matching response. No login was attempted.	De e-reader kreeg het verwachte antwoord rechtstreeks van Telegram. Er is geen aanmeldpoging gedaan.
+Check the clock	Controleer de klok
+Set the reader’s date and time and try again.	Stel datum en tijd in op de e-reader en probeer opnieuw.
+Could not connect	Verbinding mislukt
+Check your saved Wi-Fi network and try again.	Controleer het opgeslagen wifinetwerk en probeer opnieuw.
+Check the date and time on your reader.	Controleer datum en tijd op je e-reader.
+No connection	Geen verbinding
+Retry	Opnieuw
+Reconnect to Wi-Fi and try again.	Verbind opnieuw met wifi en probeer het nog eens.
+New messages	Nieuwe berichten
+
+Session expired	Sessie verlopen
+Remove the local session, then link this reader again.	Verwijder de lokale sessie en koppel de e-reader opnieuw.
+The development reader needs a new transport key for data center {dc}.	De testlezer heeft een nieuwe transportsleutel nodig voor datacentrum {dc}.
+The private development file is missing from this reader.	Het privébestand voor ontwikkeling ontbreekt op de e-reader.
+Telegram could not confirm the sign-in. Try again.	Telegram kon de aanmelding niet bevestigen. Probeer opnieuw.
+Check the unlock code and try again. A damaged file also prevents access.	Controleer de code en probeer opnieuw. Een beschadigd bestand kan de toegang ook blokkeren.
+Could not link	Koppelen mislukt
+Check Wi-Fi and try again. If you already scanned a code, check Devices in Telegram.	Controleer wifi en probeer opnieuw. Code al gescand? Kijk bij Apparaten in Telegram.
+Requesting a fresh code…	Nieuwe code aanvragen…
+Finish on your computer	Voltooi op je pc
+Run tools/confirm on your computer for data center {dc}. Then choose Continue.	Voer op je computer tools/confirm uit voor datacentrum {dc}. Kies dan Doorgaan.
+Continue	Doorgaan
+Finish setup	Instellen afronden
+On your phone, open Telegram.\nGo to Settings, then Devices.\nChoose Link Desktop Device and scan.	Open Telegram op je telefoon.\nInstellingen → Apparaten.\nKoppel een computer en scan.
+
+Session not saved	Sessie niet opgeslagen
+Revoke the new session under Telegram’s Settings and Devices. Remove any remaining development file.	Beëindig de nieuwe sessie in Telegram via Instellingen → Apparaten. Wis overgebleven ontwikkelbestanden.
+Remove development file	Testbestand wissen
+Delete leafgram.dev from this reader before opening the saved session.	Wis leafgram.dev op de e-reader voordat je de opgeslagen sessie opent.
+Could not remove session	Sessie niet gewist
+Check reader storage and try again.	Controleer de opslag en probeer opnieuw.
+Session removed	Sessie gewist
+Revoke this reader in Telegram under Settings and Devices.	Verwijder de e-reader in Telegram via Instellingen → Apparaten.
+Forget this reader?	E-reader vergeten?
+Delete the encrypted session and unread count from this reader. To revoke access on Telegram, remove this device in Telegram’s Devices menu too.	De versleutelde sessie en teller worden hier gewist. Verwijder de e-reader ook bij Apparaten in Telegram om de toegang in te trekken.
+Remove local session	Lokale sessie wissen
+
+Weekend walks	Weekendwandelingen
+The reading room	De leeszaal
+I saved your place in the book. Look for the pressed leaf on page 47.	Ik heb gemarkeerd waar je was. Op bladzijde 47 ligt een gedroogd blaadje.
+Did I leave my bookmark at your place?	Ligt mijn boekenlegger nog bij jou?
+The jacarandas are flowering again.	De jacaranda’s bloeien weer.
+Under the trees by the gate?	Onder de bomen bij de poort?
+How about the garden this time?	Deze keer in de tuin?
+Where shall we meet?	Waar spreken we af?
+I have your book. I’ll bring it this afternoon.	Ik heb je boek. Ik neem het vanmiddag mee.
+Meet at the trailhead at six? We should catch the sunrise over Windhoek.	Om zes uur aan het begin van het pad? Dan zien we de zon opkomen boven Windhoek.
+The ridge trail is open.	Het pad over de bergkam is open.
+I’ll bring coffee for everyone.	Ik neem koffie mee voor iedereen.
+This week’s question\n\nWhich book felt completely different the second time you read it?	Vraag van de week\n\nWelk boek voelde bij het herlezen heel anders?
+Our next meeting is at the library on Saturday at ten.	We zien elkaar zaterdag om tien uur in de bibliotheek.
+Found the map! I’ll bring it tomorrow.	Kaart gevonden! Ik neem hem morgen mee.
+Do you still have that old trail map?	Heb je die oude wandelkaart nog?
+Packing list\n\nWater, hat, binoculars, coffee and a spare mug.	Paklijst\n\nWater, hoed, verrekijker, koffie en een extra mok.
+Unknown preview chat	Onbekende demochat

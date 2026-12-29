@@ -1,5 +1,6 @@
 -- The host counts code points in a docked editor and bytes in a modal one.
 -- Keep the same byte limit on both readers, including on the final callback.
+local tr = require("i18n").tr
 local M = {}
 local limit = 256
 
@@ -10,7 +11,7 @@ local function validate(text)
 end
 
 local function caption(title)
-    if type(title) ~= "string" or not utf8.len(title) then return "Write a message" end
+    if type(title) ~= "string" or not utf8.len(title) then return tr("Write a message") end
     title = title:gsub("%c", " ")
     if #title <= 64 then return title end
     return title:sub(1, utf8.offset(title, 0, 62) - 1) .. "…"
@@ -26,7 +27,7 @@ function M.start(ctx, initial, changed, finished, title, rect)
     local function checked(text)
         local value, reason = validate(text)
         if not value and ctx.dialog and ctx.dialog.toast then
-            ctx.dialog:toast(reason == "limit_exceeded" and "Message limit is 256 bytes." or "Invalid text.")
+            ctx.dialog:toast(reason == "limit_exceeded" and tr("Message limit is 256 bytes.") or tr("Invalid text."))
         end
         return value, reason
     end
@@ -48,11 +49,13 @@ function M.start(ctx, initial, changed, finished, title, rect)
         return finished(checked(text))
     end
 
-    if ctx.input.pointer and ctx.input.edit then
+    -- A caller passes false on a reader whose keyboard would obscure the
+    -- conversation. A full-screen picker can still carry the reply excerpt.
+    if ctx.input.pointer and ctx.input.edit and rect ~= false then
         -- Let XTApp handle the cursor, touch positioning and scrolling within
         -- the field. The conversation and Send button remain app-owned.
         native, err = ctx.input:edit({
-            rect = rect, placeholder = "Message…",
+            rect = rect, placeholder = tr("Message…"),
             text = draft, max_chars = limit, multiline = true, enter = "done",
             on_change = function(_, text)
                 if closed then return end

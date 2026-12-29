@@ -1,38 +1,39 @@
 -- Each visit gets a fresh inbox. No sample message is saved in the module,
 -- on disk or in the reader's persistent state.
+local tr = require("i18n").tr
 local M = {}
 
 function M.new(now)
     local anna = {kind = "user", id = "1", title = "Anna"}
     local sam = {kind = "user", id = "2", title = "Sam"}
-    local hikers = {kind = "chat", id = "3", title = "Weekend walks"}
-    local books = {kind = "channel", id = "4", title = "The reading room", broadcast = true}
+    local hikers = {kind = "chat", id = "3", title = tr("Weekend walks")}
+    local books = {kind = "channel", id = "4", title = tr("The reading room"), broadcast = true}
     local notes = {kind = "user", id = "5", self = true}
     local chats = {
         {peer = anna, unread = 1, messages = {
-            {id = 7, kind = "text", text = "I saved your place in the book. Look for the pressed leaf on page 47."},
-            {id = 6, kind = "text", outgoing = true, text = "Did I leave my bookmark at your place?"},
-            {id = 5, kind = "photo", text = "The jacarandas are flowering again."},
-            {id = 4, kind = "text", text = "Under the trees by the gate?"},
-            {id = 3, kind = "text", outgoing = true, text = "How about the garden this time?"},
-            {id = 2, kind = "text", text = "Where shall we meet?"},
-            {id = 1, kind = "text", outgoing = true, text = "I have your book. I’ll bring it this afternoon."},
+            {id = 7, kind = "text", text = tr("I saved your place in the book. Look for the pressed leaf on page 47.")},
+            {id = 6, kind = "text", outgoing = true, text = tr("Did I leave my bookmark at your place?")},
+            {id = 5, kind = "photo", text = tr("The jacarandas are flowering again.")},
+            {id = 4, kind = "text", text = tr("Under the trees by the gate?")},
+            {id = 3, kind = "text", outgoing = true, text = tr("How about the garden this time?")},
+            {id = 2, kind = "text", text = tr("Where shall we meet?")},
+            {id = 1, kind = "text", outgoing = true, text = tr("I have your book. I’ll bring it this afternoon.")},
         }},
         {peer = hikers, unread = 2, messages = {
-            {id = 3, kind = "text", from = anna, text = "Meet at the trailhead at six? We should catch the sunrise over Windhoek."},
-            {id = 2, kind = "voice", from = sam, text = "The ridge trail is open."},
-            {id = 1, kind = "text", outgoing = true, text = "I’ll bring coffee for everyone."},
+            {id = 3, kind = "text", from = anna, text = tr("Meet at the trailhead at six? We should catch the sunrise over Windhoek.")},
+            {id = 2, kind = "voice", from = sam, text = tr("The ridge trail is open.")},
+            {id = 1, kind = "text", outgoing = true, text = tr("I’ll bring coffee for everyone.")},
         }},
         {peer = books, unread = 1, messages = {
-            {id = 2, kind = "text", text = "This week’s question\n\nWhich book felt completely different the second time you read it?"},
-            {id = 1, kind = "text", text = "Our next meeting is at the library on Saturday at ten."},
+            {id = 2, kind = "text", text = tr("This week’s question\n\nWhich book felt completely different the second time you read it?")},
+            {id = 1, kind = "text", text = tr("Our next meeting is at the library on Saturday at ten.")},
         }},
         {peer = sam, messages = {
-            {id = 2, kind = "text", text = "Found the map! I’ll bring it tomorrow."},
-            {id = 1, kind = "text", outgoing = true, text = "Do you still have that old trail map?"},
+            {id = 2, kind = "text", text = tr("Found the map! I’ll bring it tomorrow.")},
+            {id = 1, kind = "text", outgoing = true, text = tr("Do you still have that old trail map?")},
         }},
         {peer = notes, messages = {
-            {id = 1, kind = "text", outgoing = true, text = "Packing list\n\nWater, hat, binoculars, coffee and a spare mug."},
+            {id = 1, kind = "text", outgoing = true, text = tr("Packing list\n\nWater, hat, binoculars, coffee and a spare mug.")},
         }},
     }
     -- Anchor the sample conversation to the reader's local clock when valid.
