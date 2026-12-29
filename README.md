@@ -1,16 +1,22 @@
-<p align="center"><img src="artwork/leafgram.png" alt="A folded white leaf taking flight" width="144"></p>
+<p align="center"><img src="artwork/leafgram.png" alt="A folded paper plane on blue" width="144"></p>
 
 # LeafGram
 
-**Your chats, on paper.** An unofficial Telegram client for the Xteink X4 Classic and Pro. LeafGram uses the Telegram API through [LuaGram](https://github.com/octoleo/luagram/releases/tag/v0.1.0). The reader talks directly to Telegram over HTTPS. There is no messaging relay.
+**Your chats, on paper.** Telegram for Xteink X4 Classic and Pro. LeafGram uses the Telegram API through [LuaGram](https://github.com/octoleo/luagram/releases/tag/v0.1.0). The private development build talks directly to Telegram over HTTPS. LeafGram is independent of Telegram and Xteink.
 
 ## Try the preview
 
-The public preview works without an account. Select **Explore sample chats** to read messages and compose a sample reply. On Classic, move with the directional keys, select with OK and return with Back. On Pro, tap a row. Sample replies stay on the reader and disappear when you leave the preview.
+Choose **Open preview**, then open Anna’s conversation. The newest chat comes first. Each row shows a time, a short excerpt and any unread count. Open **Weekend walks**, send a reply and go back to see it move to the top. The preview runs offline and clears the sample conversation changes when you exit.
 
-**Test connection** asks a Telegram data center for a response containing a fresh random value. It uses saved Wi-Fi and requires a valid clock. A match checks connectivity only. The check never authenticates or fetches messages.
+![LeafGram welcome screen, newest-first chats, conversation and sent reply](docs/preview.png)
 
-**Link with Telegram** shows the current login status. The public build cannot yet sign in. The [engineering notes](docs/reader.md) describe what works in a private test, why secure session access during sleep is still open and what needs physical validation.
+*Layout preview drawn from the app’s Lua rendering calls with substitute fonts. Line breaks and sizes can vary on the readers.*
+
+- **X4 Pro** — Tap a chat. Swipe down for older messages and up for newer ones, or tap the arrows. Tap **Message…** to type above the keyboard with the conversation in view. Tap a text bubble to reply to that message. The send arrow sends the draft.
+- **X4 Classic** — Choose a chat with the directional keys and OK. Use Up and Down to read. Left selects the message at the bottom for a reply. OK opens the system text picker with a short message excerpt in its title. Confirm the text, then press OK to send or Right to edit it.
+- **Settings** — Reverse scrolling from the inbox. This changes the swipe and key directions inside a conversation. The on-screen arrows keep their original direction.
+
+The public build contains no credentials and cannot sign in. The private build opens **Chats** after a successful link or unlock. See the [engineering notes](docs/reader.md) for login, encrypted sessions, standby and the remaining hardware tests.
 
 ## Build the Studio project
 

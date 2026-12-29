@@ -3,12 +3,12 @@ local vault = require("vault")
 local standby = require("standby")
 local xtapp = require("luagram.xtapp")
 local ctx, ui, flow, testing, confirming
-local home, settings
+local home, settings, resumeInbox
 
 local function cancel()
     if flow then flow:cancel() end
     if testing then testing:cancel() end
-    flow, testing, confirming = nil, nil, nil
+    flow, testing, confirming, resumeInbox = nil, nil, nil, nil
 end
 
 local function info(title, body, back)
@@ -17,7 +17,7 @@ local function info(title, body, back)
 end
 
 local function sample()
-    require("chats").open(ctx, ui, nil, home)
+    require("chats").open(ctx, ui, nil, home, settings)
 end
 
 local function network()
@@ -27,11 +27,11 @@ local function network()
         if not ui:active(page) then return end
         testing = nil
         if ok then
-            info("Telegram responded", "This reader reached Telegram directly and received a matching response. No login was attempted.")
+            info("Telegram responded", "This reader reached Telegram directly and received a matching response. No login was attempted.", settings)
         elseif err == "invalid_clock" then
-            info("Check the clock", "Set the reader’s date and time and try again.")
+            info("Check the clock", "Set the reader’s date and time and try again.", settings)
         else
-            info("Could not connect", "Check your saved Wi-Fi network and try again.")
+            info("Could not connect", "Check your saved Wi-Fi network and try again.", settings)
         end
     end
     local job = require("probe")(ctx, complete)
@@ -45,7 +45,7 @@ local function open(session)
     local client = require("luagram.client").new(io, session, {
         device = "LeafGram / " .. ctx.device.model, system = "XTApp", version = "0.1.0",
     })
-    require("chats").open(ctx, ui, client, home)
+    require("chats").open(ctx, ui, client, home, settings)
 end
 
 local function login_error(err, dc)
@@ -57,11 +57,6 @@ local function login_error(err, dc)
         locked = "Check the unlock code and try again. A damaged file also prevents access.",
     }
     if err == "cancelled" then return home() end
-    if err == "setup_required" then
-        return ui:show({title = "Link with Telegram", label = "LEAFGRAM  /  PREVIEW", back = home,
-            body = "Reader login is in development. This preview can check your connection and show sample chats.\n\nWhen available, scan the code here from Telegram’s Devices menu on your phone.",
-            actions = {{text = "Explore sample chats", run = sample}, {text = "Back", run = home}}})
-    end
     info("Could not link", messages[err] or "Check Wi-Fi and try again. If you already scanned a code, check Devices in Telegram.")
 end
 
@@ -136,26 +131,42 @@ local function forget()
         actions = {{text = "Cancel", run = settings}, {text = "Remove local session", run = remove}}})
 end
 
-function settings()
+local function inbox()
+    local return_to = resumeInbox or home
+    resumeInbox = nil
+    return_to()
+end
+
+function settings(resume)
+    if resume then resumeInbox = resume end
     local actions, active = {}, standby.enabled(ctx)
-    if vault.exists(ctx) then
-        actions[1] = {text = active and "Turn off standby" or "Enable standby", run = active and disable or enable}
-        actions[2] = {text = "Forget this reader", run = forget}
+    local function add(text, fn)
+        actions[#actions + 1] = {text = text, run = fn}
     end
-    actions[#actions + 1] = {text = "Back", run = home}
-    ui:show({title = "Session and standby", actions = actions, back = home,
-        body = (active and "Standby is on." or "Standby is off.") ..
-            "\n\nWith permission and a secure key, LeafGram can check the unread count every ten minutes on the lock screen. No chat text appears there.\n\nWi-Fi wakes use battery. The reader may skip a check to save power."})
+    local function reverse()
+        ctx.state.reverseScroll = not ctx.state.reverseScroll
+        settings()
+    end
+    add(ctx.state.reverseScroll and "Scrolling · Reversed" or "Scrolling · Normal", reverse)
+    if vault.exists(ctx) and not provider.preview then
+        add(active and "Turn off standby" or "Enable standby", active and disable or enable)
+        add("Forget this reader", forget)
+        add("Lock LeafGram", home)
+    end
+    if provider.development then add("Test connection", network) end
+    add("Back to chats", inbox)
+    ui:show({title = "Settings", actions = actions, back = inbox,
+        body = "LeafGram uses the Telegram API.\n\n" ..
+            (ctx.state.reverseScroll and "Down shows older messages." or "Up shows older messages.") ..
+            (provider.preview and " Preview replies stay here until you exit." or
+             " Standby checks the unread count every ten minutes when enabled.")})
 end
 
 function home()
     cancel()
-    ui:show({welcome = true, actions = {
-        {text = vault.exists(ctx) and "Unlock chats" or "Link with Telegram", icon = "private", run = link},
-        {text = "Explore sample chats", icon = "text", run = sample},
-        {text = "Test connection", icon = "link", run = network},
-        {text = "Session and standby", icon = "unread", run = settings},
-    }})
+    local action = {text = vault.exists(ctx) and "Unlock chats" or "Link with Telegram", run = link}
+    if provider.preview then action = {text = "Open preview", run = sample} end
+    ui:show({welcome = true, actions = {action}})
 end
 
 function on_load(context)
