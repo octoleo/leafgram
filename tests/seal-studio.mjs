@@ -28,7 +28,7 @@ function open(data, pair = device) {
   });
   const secret = diffieHellman({ privateKey: pair.privateKey, publicKey });
   const parties = Buffer.concat([sender, rawPublic(pair)]);
-  const label = Buffer.from('Papergram Studio v1');
+  const label = Buffer.from('Papergram distribution v1');
   const key = hkdfSync('sha256', secret, label, parties, 32);
   const decipher = createDecipheriv('aes-256-gcm', key, data.subarray(32, 44));
   decipher.setAAD(Buffer.concat([label, parties]));
@@ -40,15 +40,14 @@ function open(data, pair = device) {
 
 const dir = mkdtempSync(join(tmpdir(), 'papergram-seal-'));
 let counter = 0;
-function run(changes = {}, failure = '', output = join(dir, String(++counter)), readerOutput) {
+function run(changes = {}, failure = '', output = join(dir, String(++counter)), mode = '--sealed') {
   const env = { ...input, ...changes };
-  const args = [cli, output];
-  if (readerOutput) args.push(readerOutput);
+  const args = [cli, mode, output];
   const result = spawnSync(process.execPath, args, { env, encoding: 'utf8' });
   assert.equal(result.status, failure ? 1 : 0);
   assert.equal(result.stdout, '');
   if (failure) {
-    assert.match(result.stderr, /^Could not seal Papergram configuration\.[^\n]+\n$/);
+    assert.match(result.stderr, /^Could not build Papergram\.[^\n]+\n$/);
     assert.ok(result.stderr.includes(failure));
     for (const value of Object.values(env)) {
       if (value?.length > 6) assert.ok(!result.stderr.includes(value));
@@ -56,7 +55,7 @@ function run(changes = {}, failure = '', output = join(dir, String(++counter)), 
     return output;
   }
   assert.equal(result.stderr, '');
-  return readEnvelope(output);
+  return mode === '--sealed' ? readEnvelope(output) : readFileSync(output, 'utf8');
 }
 
 function readEnvelope(output) {
@@ -67,17 +66,17 @@ function readEnvelope(output) {
 }
 
 try {
-  const expected = 'PAPERGRAM_API_ID=1234567\nPAPERGRAM_API_HASH=' + 'abcd'.repeat(8) +
-    '\nPAPERGRAM_VAULT_KEY=';
+  const expected = 'return {api_id = 1234567, api_hash = "' + 'abcd'.repeat(8) + '", dc = 2}\n';
   const data = run();
-  assert.equal(open(data), expected + 'f2'.repeat(32) + '\n');
-  assert.equal(open(run({ PAPERGRAM_VAULT_KEY: undefined })), expected + '\n');
-  assert.equal(open(run({ PAPERGRAM_VAULT_KEY: '' })), expected + '\n');
+  assert.equal(open(data), expected);
+  const direct = run({ PAPERGRAM_STUDIO_PUBLIC_KEY: undefined }, '', undefined, '--release');
+  assert.equal(direct, expected);
+  assert.equal(open(run({ PAPERGRAM_VAULT_KEY: undefined })), direct);
   assert.equal(open(run({
     PAPERGRAM_API_ID: '  "1234567"\r\n',
     PAPERGRAM_API_HASH: "PAPERGRAM_API_HASH='" + input.PAPERGRAM_API_HASH + "'\n",
-    PAPERGRAM_VAULT_KEY: input.PAPERGRAM_VAULT_KEY + '\r\n',
-  })), expected + 'f2'.repeat(32) + '\n');
+    PAPERGRAM_VAULT_KEY: 'irrelevant',
+  })), direct);
   const second = run();
   assert.notDeepEqual(second.subarray(0, 32), data.subarray(0, 32));
   assert.notDeepEqual(second.subarray(32, 44), data.subarray(32, 44));
@@ -90,7 +89,6 @@ try {
   for (const [name, invalid] of Object.entries({
     PAPERGRAM_API_ID: [undefined, '0', '001', '-1', '2147483648', '1\n2'],
     PAPERGRAM_API_HASH: [undefined, 'a'.repeat(31), 'G'.repeat(32), 'a'.repeat(16) + '\n' + 'b'.repeat(16)],
-    PAPERGRAM_VAULT_KEY: ['a'.repeat(63), '0'.repeat(64), 'g'.repeat(64), '   ', '""'],
     PAPERGRAM_STUDIO_PUBLIC_KEY: [undefined, 'A'.repeat(64), 'a'.repeat(62), '0'.repeat(64)],
   })) {
     for (const value of invalid) {
@@ -102,46 +100,8 @@ try {
   run({}, 'output file', first);
   assert.equal(readFileSync(first, 'utf8'), data.toString('hex'));
 
-  // The workflow always passes both output paths. Only enrollment should
-  // create the second file. Studio retains its original recovery key.
-  const unused = join(dir, 'unused');
-  run({ PAPERGRAM_READER_PUBLIC_KEY: '' }, '', undefined, unused);
-  assert.ok(!existsSync(unused));
-  const reader = generateKeyPairSync('x25519');
-  const dual = { PAPERGRAM_READER_PUBLIC_KEY: rawPublic(reader).toString('hex') };
-  const hardwareKey = Buffer.from(hkdfSync('sha256', Buffer.from(input.PAPERGRAM_VAULT_KEY, 'hex'),
-    rawPublic(reader), 'Papergram reader vault v1', 32)).toString('hex');
-  assert.notEqual(hardwareKey, input.PAPERGRAM_VAULT_KEY.toLowerCase());
-  function buildFor(pair, name) {
-    const path = join(dir, name);
-    const studioBytes = run({ PAPERGRAM_READER_PUBLIC_KEY: rawPublic(pair).toString('hex') }, '', undefined, path);
-    const readerBytes = readEnvelope(path);
-    assert.equal(open(studioBytes), open(data));
-    assert.throws(() => open(studioBytes, pair));
-    assert.throws(() => open(readerBytes, device));
-    return readerBytes;
-  }
-  const one = buildFor(reader, 'reader');
-  const two = buildFor(reader, 'update');
-  assert.notDeepEqual(one, two);
-  assert.equal(open(one, reader), expected + hardwareKey + '\n');
-  assert.equal(open(two, reader), open(one, reader));
-  const another = generateKeyPairSync('x25519');
-  assert.notEqual(open(buildFor(another, 'another'), another), open(one, reader));
-  for (const value of [input.PAPERGRAM_STUDIO_PUBLIC_KEY, 'A'.repeat(64), 'a'.repeat(63),
-    '0'.repeat(64), 'f'.repeat(64), 'invalid']) {
-    const path = run({ PAPERGRAM_READER_PUBLIC_KEY: value }, 'PAPERGRAM_READER_PUBLIC_KEY', undefined, unused);
-    assert.ok(!existsSync(path) && !existsSync(unused));
-  }
-  for (const value of [undefined, '', '0'.repeat(64), 'not-a-key']) {
-    const path = run({ ...dual, PAPERGRAM_VAULT_KEY: value }, 'PAPERGRAM_VAULT_KEY', undefined, unused);
-    assert.ok(!existsSync(path) && !existsSync(unused));
-  }
-  assert.ok(!existsSync(run(dual, 'output argument')));
-  assert.ok(!existsSync(run(dual, 'output argument', unused, unused)));
-  assert.ok(!existsSync(run(dual, 'output file', undefined, first)));
-  assert.equal(readFileSync(first, 'utf8'), data.toString('hex'));
-  console.log('Studio and reader enrollment, vault separation and authenticated decryption passed');
+  assert.ok(!existsSync(run({}, 'Expected', undefined, '--unknown')));
+  console.log('Release matches the encrypted transport byte-for-byte. No user or vault data included.');
 } finally {
   rmSync(dir, { recursive: true, force: true });
 }

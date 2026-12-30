@@ -6,7 +6,7 @@ local function valid_dc(dc)
     return math.type(dc) == "integer" and dc >= 1 and dc <= 5
 end
 
-local function configured(p)
+function M.configured(p)
     return type(p) == "table" and valid_dc(p.dc)
         and math.type(p.api_id) == "integer" and p.api_id > 0 and p.api_id <= 0x7fffffff
         and type(p.api_hash) == "string" and #p.api_hash == 32 and p.api_hash:match("^%x+$")
@@ -42,7 +42,7 @@ function M.start(ctx, registration, notify)
         notify("error", reason, dc)
     end
 
-    if not configured(registration) or ctx.lock then
+    if not M.configured(registration) or ctx.lock then
         fail("setup_required")
         return flow
     end

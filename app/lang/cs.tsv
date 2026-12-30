@@ -129,7 +129,6 @@ Forget this reader?	Zapomenout čtečku?
 Delete the encrypted session and unread count from this reader. To revoke access on Telegram, remove this device in Telegram’s Devices menu too.	Smaže se šifrovaná relace a počet nepřečtených zpráv. Pro zrušení přístupu odeberte čtečku také v nabídce Zařízení v Telegramu.
 Remove local session	Smazat místní relaci
 Checking password…	Ověřování hesla…
-Session only · sign in again after closing	Jen tato relace · po zavření se přihlaste znovu
 Reactions	Reakce
 Reaction unavailable	Reakce není dostupná
 Select again to remove	Opětovným výběrem reakci odeberete
@@ -232,8 +231,6 @@ Set a PIN?	Nastavit PIN?
 A PIN protects chats on this reader only. It is separate from your Telegram password.	PIN chrání chaty jen v této čtečce. Je nezávislý na hesle k Telegramu.
 No, exit without a PIN	Ne, zavřít bez PINu
 Exit	Zavřít
-Reader activation	Aktivace čtečky
-Scan this public key with your phone camera and send it to the publisher of this private build.	Naskenujte tento veřejný klíč fotoaparátem telefonu a pošlete ho vydavateli této neveřejné verze.
 Open Papergram	Otevřít Papergram
 Latest message	Poslední zpráva
 Widget previews	Náhledy ve widgetu

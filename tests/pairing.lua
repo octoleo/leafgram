@@ -1,4 +1,4 @@
--- Drive the packaged UI with a private preview registration in memory.
+-- Drive the packaged UI and provider with a test registration in memory.
 -- Simulate only the device, Telegram and the async crypto job boundaries.
 local tl = require("luagram.tl")
 local list, add = dofile("tests/support/dialogs.lua")
@@ -17,9 +17,7 @@ local function parameters(id)
 end
 
 local pending, active
-local fill = dofile("tests/support/registration.lua")
-local registration = fill("123", hash, ("4b"):rep(32))
-package.loaded["provider"] = registration
+package.loaded.app_registration = {api_id = 123, api_hash = hash, dc = 2}
 package.loaded["luagram.authorize"] = {
     create = function(adapter, dc, id, ready)
         assert((dc == 2 or dc == 4) and id == 123 and adapter.now() == 100)
@@ -94,14 +92,33 @@ local function reader()
         timer:cancel()
         timer.fn(self)
     end
-    function t.random:bytes(n) return ("r"):rep(n) end
-    function t.storage:exists() return self.saved ~= nil end
-    function t.storage:write(_, data)
+    function t.random:bytes(n) return n == 32 and key or ("r"):rep(n) end
+    function t.storage:exists(path)
+        if path == "session.key" then return self.key ~= nil end
+        assert(path == "session.lgs")
+        return self.saved ~= nil
+    end
+    function t.storage:write(path, data)
         if self.full then return nil, "io_error" end
+        if path == "session.key" then
+            assert(not self.key and data == key)
+            self.key = data
+            return true
+        end
+        assert(path == "session.lgs")
         self.saved = data
         return true
     end
-    function t.storage:read() t.reads = (t.reads or 0) + 1; return self.saved end
+    function t.storage:read(path)
+        if path == "session.key" then
+            if self.key then return self.key end
+            return nil, "not_found"
+        end
+        assert(path == "session.lgs")
+        t.reads = (t.reads or 0) + 1
+        if self.saved then return self.saved end
+        return nil, "not_found"
+    end
     function t.crypto:aes_gcm_encrypt(k, _, data, aad)
         assert(k == key and not data:find(password, 1, true))
         assert(not data:find(hash, 1, true), "API hash persisted")
@@ -141,9 +158,8 @@ local function reader()
     return t
 end
 
-local function scan(session_only)
+local function scan()
     local t = reader()
-    t.session_only = session_only
     on_load(t)
     t:see("Sign in")
     assert(not pending and t.keys == 0 and t.transports == 0)
@@ -152,7 +168,7 @@ local function scan(session_only)
     assert(t.awake == 300000)
     answer("auth.exportLoginToken", { _ = "auth.loginToken", expires = 125, token = "abc" }, nil, 2)
     t:see("Link with Telegram")
-    if t.session_only then t:see("Session only · sign in again after closing") end
+    assert(t.storage.key == key and not t.storage.saved)
     t:tick(1000)
     t.scan()
     assert(t.released)
@@ -242,6 +258,7 @@ local function protected_restart()
         return data:rep(8)
     end
     function t:save_state() return true end
+    assert(t.storage:write("session.key", key))
     assert(vault.seal(t, {api_id=123, dc=2, auth_key=("A"):rep(256)}, key))
     local enable = assert(vault.authorize_pin(t, key))
     assert(enable("1111"))
@@ -348,18 +365,5 @@ t.storage.full = true
 answer("auth.exportLoginToken", success, nil, 2)
 t:see("Session not saved")
 assert(not t.storage.saved and not pending)
-on_leave(t)
--- The optional vault key never defaults to a shared secret. Without it,
--- the reader shows the session lifetime before the QR is accepted.
-registration.open = fill("123", hash).open
-t = scan(true)
-answer("auth.exportLoginToken", success, nil, 2)
-answer("messages.getDialogs", list(), nil, 2)
-answer("users.getUsers", {{_ = "user", self = true, id = tl.long("42"), first_name = "Reader"}}, nil, 2)
-t:see("Reader")
-assert(not t.verified and not t.storage.saved and not next(t.state))
-on_leave(t)
-on_load(t)
-t:see("Sign in")
 on_leave(t)
 print("Offline reader QR and password flow, identity checks, restart, refresh, revocation and full storage passed")

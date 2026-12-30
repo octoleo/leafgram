@@ -75,7 +75,7 @@ local drawn
 function g:text_box(x, y, w, h, value)
     assert(x >= 0 and y >= 0 and x + w <= 480 and y + h <= 800)
     for _, banned in ipairs({"Phone number", "Waiting for setup", "computer", "tools/", "papergram.dev",
-            "Unlock code", "Open preview", "PRIVATE_ERROR"}) do
+            "Unlock code", "Open preview", "PRIVATE_ERROR", "Reader activation", "public key"}) do
         assert(not value:find(banned, 1, true), "Unexpected text on sign-in screen")
     end
     drawn[value] = true
@@ -136,16 +136,13 @@ for _, version in ipairs({"LGS1", "LGS2", "LGP1", "LGP2"}) do
         return version .. ("e"):rep(294 + (protected and 48 or 0))
     end
     on_load(ctx)
-    if version == "LGS1" then
-        assert(legacy_prompt == "Open")
-        see("Refreshing chats…")
-    elseif protected then
+    if protected then
         see("Unlock")
-    elseif version == "LGS2" then
+    else
         see("Could not link", "Try again", "Forget this reader")
     end
     assert(not drawn["Open"] and not drawn["App PIN"] and not drawn["Sign in"])
-    if version ~= "LGS1" then assert(not legacy_prompt) end
+    assert(not legacy_prompt)
     on_leave(ctx)
 end
 print("Single-action sign-in, Classic keys, Pro taps and Telegram probe outcomes passed")

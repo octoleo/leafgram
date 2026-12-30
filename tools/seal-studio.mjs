@@ -1,15 +1,13 @@
-// Seal the publisher registration for Studio and optionally a separate reader.
-// Run in a protected environment. Only the envelopes are suitable for transfer.
+// Build one Telegram application module. GitHub wraps the module for
+// transport to the publisher, never for a particular reader.
 import {
   createCipheriv, createPublicKey, diffieHellman, generateKeyPairSync, hkdfSync, randomBytes,
 } from 'node:crypto';
-import { rmSync, writeFileSync } from 'node:fs';
+import { writeFileSync } from 'node:fs';
 
-const context = Buffer.from('Papergram Studio v1', 'ascii');
-const readerDomain = Buffer.from('Papergram reader vault v1', 'ascii');
+const context = Buffer.from('Papergram distribution v1', 'ascii');
 
-// Accept the value, or the matching line from papergram.txt. Never evaluate
-// assignments or strip characters from inside a credential.
+// Allow a copied NAME=value line without evaluating shell syntax.
 function setting(env, name) {
   let value = (env[name] ?? '').trim();
   if (value.startsWith(name + '=')) value = value.slice(name.length + 1).trim();
@@ -21,38 +19,16 @@ function setting(env, name) {
 
 class ConfigurationError extends Error {}
 
-// Bind the local session key to this recipient, independently of the fresh
-// key pair and nonce used for each delivery of the publisher registration.
-function readerVault(root, recipient) {
-  const master = Buffer.from(root, 'hex');
-  let derived;
-  try {
-    derived = Buffer.from(hkdfSync('sha256', master, Buffer.from(recipient, 'hex'), readerDomain, 32));
-    return derived.toString('hex');
-  } finally {
-    master.fill(0);
-    derived?.fill(0);
-  }
-}
-
-function registration(env, reader) {
+function build(env) {
   const id = setting(env, 'PAPERGRAM_API_ID');
   const hash = setting(env, 'PAPERGRAM_API_HASH');
-  const vault = setting(env, 'PAPERGRAM_VAULT_KEY');
-  const issues = [];
   if (!/^[1-9][0-9]{0,9}$/.test(id) || Number(id) > 0x7fffffff)
-    issues.push('PAPERGRAM_API_ID must be a positive decimal Telegram app ID.');
+    throw new ConfigurationError('Expected a positive PAPERGRAM_API_ID.');
   if (!/^[0-9a-f]{32}$/i.test(hash))
-    issues.push('PAPERGRAM_API_HASH must be 32 hexadecimal characters.');
-  if ((reader || env.PAPERGRAM_VAULT_KEY) && (!/^[0-9a-f]{64}$/i.test(vault) || /^0+$/.test(vault)))
-    issues.push('PAPERGRAM_VAULT_KEY must be 64 random hexadecimal characters.');
-  if (issues.length) throw new ConfigurationError(issues.join(' '));
-  return Buffer.from([
-    'PAPERGRAM_API_ID=' + id,
-    'PAPERGRAM_API_HASH=' + hash.toLowerCase(),
-    'PAPERGRAM_VAULT_KEY=' + (reader ? readerVault(vault, reader) : vault.toLowerCase()),
-    '',
-  ].join('\n'), 'ascii');
+    throw new ConfigurationError('Expected a 32-digit hexadecimal PAPERGRAM_API_HASH.');
+  // The client needs both values to call auth.exportLoginToken. Neither
+  // value protects account data. Users of the package can recover both.
+  return Buffer.from('return {api_id = ' + id + ', api_hash = "' + hash.toLowerCase() + '", dc = 2}\n');
 }
 
 function seal(recipientHex, plaintext) {
@@ -82,42 +58,20 @@ function seal(recipientHex, plaintext) {
   }
 }
 
-let plaintext, readerPlaintext;
+let moduleBytes;
 let stage = 'Check the output argument.';
 try {
-  const [output, readerOutput] = process.argv.slice(2);
-  const studio = process.env.PAPERGRAM_STUDIO_PUBLIC_KEY;
-  const reader = process.env.PAPERGRAM_READER_PUBLIC_KEY;
-  if (!output || process.argv.length > 4 || (reader && (!readerOutput || output === readerOutput)))
-    throw new Error('Expected separate output filenames');
-  if (reader && (!/^[0-9a-f]{62}[0-7][0-9a-f]$/.test(reader) || reader === studio))
-    throw new ConfigurationError('PAPERGRAM_READER_PUBLIC_KEY must be a distinct X25519 public key.');
-  stage = 'Check the publisher settings.';
-  plaintext = registration(process.env);
+  const [mode, output] = process.argv.slice(2);
+  if (process.argv.length !== 4 || !output || !['--sealed', '--release'].includes(mode))
+    throw new ConfigurationError('Expected --sealed or --release and a new output file.');
+  moduleBytes = build(process.env);
   stage = 'Check PAPERGRAM_STUDIO_PUBLIC_KEY and the X25519 runtime.';
-  const envelope = seal(studio, plaintext);
-  let readerEnvelope;
-  if (reader) {
-    stage = 'Check PAPERGRAM_READER_PUBLIC_KEY and the X25519 runtime.';
-    readerPlaintext = registration(process.env, reader);
-    readerEnvelope = seal(reader, readerPlaintext);
-  }
+  const data = mode === '--sealed' ? seal(process.env.PAPERGRAM_STUDIO_PUBLIC_KEY, moduleBytes) : moduleBytes;
   stage = 'Cannot create a new output file. Check runner permissions and filename conflicts.';
-  const options = { flag: 'wx', mode: 0o600 };
-  writeFileSync(output, envelope, options);
-  if (readerEnvelope) {
-    try {
-      writeFileSync(readerOutput, readerEnvelope, options);
-    } catch (error) {
-      rmSync(output);
-      throw error;
-    }
-  }
+  writeFileSync(output, data, {flag: 'wx', mode: 0o600});
 } catch (error) {
-  // Only developer-authored messages are safe to emit in a public job.
-  console.error('Could not seal Papergram configuration.', error instanceof ConfigurationError ? error.message : stage);
+  console.error('Could not build Papergram.', error instanceof ConfigurationError ? error.message : stage);
   process.exitCode = 1;
 } finally {
-  plaintext?.fill(0);
-  readerPlaintext?.fill(0);
+  moduleBytes?.fill(0);
 }

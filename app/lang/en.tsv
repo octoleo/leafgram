@@ -129,7 +129,6 @@ Forget this reader?	Forget this reader?
 Delete the encrypted session and unread count from this reader. To revoke access on Telegram, remove this device in Telegram’s Devices menu too.	Delete the encrypted session and unread count from this reader. To revoke access on Telegram, remove this device in Telegram’s Devices menu too.
 Remove local session	Remove local session
 Checking password…	Checking password…
-Session only · sign in again after closing	Session only · sign in again after closing
 Reactions	Reactions
 Reaction unavailable	Reaction unavailable
 Select again to remove	Select again to remove
@@ -232,8 +231,6 @@ Set a PIN?	Set a PIN?
 A PIN protects chats on this reader only. It is separate from your Telegram password.	A PIN protects chats on this reader only. It is separate from your Telegram password.
 No, exit without a PIN	No, exit without a PIN
 Exit	Exit
-Reader activation	Reader activation
-Scan this public key with your phone camera and send it to the publisher of this private build.	Scan this public key with your phone camera and send it to the publisher of this private build.
 Open Papergram	Open Papergram
 Latest message	Latest message
 Widget previews	Widget previews

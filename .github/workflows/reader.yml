@@ -42,79 +42,54 @@ jobs:
           "$RUNNER_TEMP/lua" -e 'assert(math.maxinteger == 2147483647 and string.packsize("n") == 4)'
       - name: Test the Papergram reader package
         run: LUA="$RUNNER_TEMP/lua" LUAGRAM_ROOT=.tools/luagram bash tools/check
-      - name: Test encrypted Studio provisioning without credentials
+      - name: Test single-package delivery with synthetic credentials
         run: |
           node tests/seal-studio.mjs
-          LUA="$RUNNER_TEMP/lua" LUAGRAM_ROOT=.tools/luagram bash tests/private-preview.sh
-      - name: Upload public Studio source
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: papergram-studio-source
-          path: dist/papergram/
-          if-no-files-found: error
+          LUA="$RUNNER_TEMP/lua" LUAGRAM_ROOT=.tools/luagram bash tests/distribution.sh
 
-  preview:
-    name: Encrypt the private publisher build for Studio
+  distribution:
+    name: Build Papergram for Studio and all readers
     needs: reader
     if: github.repository == 'octoleo/papergram' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     environment: papergram-studio
     steps:
-      - name: Check for an enrolled preview
-        id: recipient
-        env:
-          PUBLIC_KEY: ${{ vars.PAPERGRAM_STUDIO_PUBLIC_KEY }}
-          READER_KEY: ${{ vars.PAPERGRAM_READER_PUBLIC_KEY }}
-        run: |
-          if [[ -z $PUBLIC_KEY && -z $READER_KEY && $GITHUB_EVENT_NAME == push ]]; then
-            echo "Private preview skipped. Set PAPERGRAM_STUDIO_PUBLIC_KEY in papergram-studio." >> "$GITHUB_STEP_SUMMARY"
-            exit 0
-          fi
-          [[ $PUBLIC_KEY =~ ^[a-f0-9]{64}$ ]] || { echo "Set PAPERGRAM_STUDIO_PUBLIC_KEY in papergram-studio."; exit 1; }
-          echo "enrolled=true" >> "$GITHUB_OUTPUT"
-          if [[ -n $READER_KEY ]]; then echo "reader=true" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        if: steps.recipient.outputs.enrolled == 'true'
         with:
           persist-credentials: false
-      - name: Fetch the tested LuaGram checkout
-        if: steps.recipient.outputs.enrolled == 'true'
+      - name: Fetch pinned LuaGram with native authorization
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: octoleo/luagram
           ref: a169c0ef6f69f310e1260d11f75656117d81afe0
           path: .tools/luagram
           persist-credentials: false
-      - name: Encrypt only the publisher registration and optional preview key
-        if: steps.recipient.outputs.enrolled == 'true'
-        env:
-          PAPERGRAM_STUDIO_PUBLIC_KEY: ${{ vars.PAPERGRAM_STUDIO_PUBLIC_KEY }}
-          PAPERGRAM_READER_PUBLIC_KEY: ${{ vars.PAPERGRAM_READER_PUBLIC_KEY }}
-          PAPERGRAM_API_ID: ${{ secrets.PAPERGRAM_API_ID }}
-          PAPERGRAM_API_HASH: ${{ secrets.PAPERGRAM_API_HASH }}
-          PAPERGRAM_VAULT_KEY: ${{ secrets.PAPERGRAM_VAULT_KEY }}
-        run: |
-          ulimit -c 0
-          node tools/seal-studio.mjs "$RUNNER_TEMP/papergram.sealed" "$RUNNER_TEMP/papergram-reader.sealed"
-      - name: Stage and validate the encrypted preview
-        if: steps.recipient.outputs.enrolled == 'true'
+      - name: Stage the tested app without credentials
         run: |
           sudo apt-get update
           sudo apt-get install -y lua5.4
-          if [[ "${{ steps.recipient.outputs.reader }}" == true ]]; then
-            export PAPERGRAM_READER_SEALED_FILE="$RUNNER_TEMP/papergram-reader.sealed"
-          fi
-          PAPERGRAM_STUDIO_INPUT=1 PAPERGRAM_SEALED_FILE="$RUNNER_TEMP/papergram.sealed" \
-            LUA=lua5.4 LUAGRAM_ROOT=.tools/luagram bash tools/bundle
-          test ! -e dist/papergram/docs/studio.configuration.json
-          lua5.4 -e 'assert(loadfile("dist/papergram/provider.lua", "t"))'
-          sha256sum dist/papergram/provider.lua >> "$GITHUB_STEP_SUMMARY"
-      - name: Keep only the encrypted Studio source for one day
-        if: steps.recipient.outputs.enrolled == 'true'
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+          LUA=lua5.4 LUAGRAM_ROOT=.tools/luagram bash tools/bundle --test
+          mv dist/test dist/distribution
+          rm dist/distribution/app_registration.lua
+      - name: Build the shared app module and encrypt it for delivery
+        env:
+          PAPERGRAM_STUDIO_PUBLIC_KEY: ${{ vars.PAPERGRAM_STUDIO_PUBLIC_KEY }}
+          PAPERGRAM_API_ID: ${{ secrets.PAPERGRAM_API_ID }}
+          PAPERGRAM_API_HASH: ${{ secrets.PAPERGRAM_API_HASH }}
+        run: |
+          ulimit -c 0
+          node tools/seal-studio.mjs --sealed dist/distribution/app_registration.lua.sealed
+      - name: Check the shipping tree
+        run: |
+          test -s dist/distribution/app_registration.lua.sealed
+          test ! -e dist/distribution/app_registration.lua
+          test ! -e dist/distribution/studio_key.lua
+          test ! -e dist/distribution/docs/studio.configuration.json
+          sha256sum dist/distribution/app_registration.lua.sealed >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: papergram-studio-encrypted
-          path: dist/papergram/
+          name: papergram-distribution
+          path: dist/distribution/
           retention-days: 1
           if-no-files-found: error

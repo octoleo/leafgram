@@ -1,6 +1,6 @@
 local fixture = dofile("tests/support/reader.lua")
 local chats = require("chats")
-assert(not package.searchpath("sample", "dist/papergram/?.lua"), "Sample chats were packaged")
+assert(not package.searchpath("sample", "dist/test/?.lua"), "Sample chats were packaged")
 assert(not pcall(chats.open, {}, {}, nil), "Inbox opened without a client")
 
 -- A failed Telegram request must leave the reader on the error page.

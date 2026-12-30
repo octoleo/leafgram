@@ -129,7 +129,6 @@ Forget this reader?	Lupakan perangkat ini?
 Delete the encrypted session and unread count from this reader. To revoke access on Telegram, remove this device in Telegram’s Devices menu too.	Hapus sesi terenkripsi dan jumlah pesan belum dibaca dari perangkat. Untuk mencabut akses, hapus juga perangkat dari menu Perangkat di Telegram.
 Remove local session	Hapus sesi lokal
 Checking password…	Memeriksa kata sandi…
-Session only · sign in again after closing	Hanya sesi ini · masuk lagi setelah ditutup
 Reactions	Reaksi
 Reaction unavailable	Reaksi tidak tersedia
 Select again to remove	Pilih lagi untuk menghapus
@@ -232,8 +231,6 @@ Set a PIN?	Atur PIN?
 A PIN protects chats on this reader only. It is separate from your Telegram password.	PIN hanya melindungi obrolan di perangkat ini. PIN terpisah dari kata sandi Telegram Anda.
 No, exit without a PIN	Tidak, keluar tanpa PIN
 Exit	Keluar
-Reader activation	Aktivasi perangkat
-Scan this public key with your phone camera and send it to the publisher of this private build.	Pindai kunci publik ini dengan kamera ponsel dan kirimkan ke penerbit versi privat ini.
 Open Papergram	Buka Papergram
 Latest message	Pesan terbaru
 Widget previews	Pratinjau widget

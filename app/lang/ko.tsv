@@ -129,7 +129,6 @@ Forget this reader?	이 기기를 삭제할까요?
 Delete the encrypted session and unread count from this reader. To revoke access on Telegram, remove this device in Telegram’s Devices menu too.	이 기기의 암호화된 세션과 안 읽은 개수를 삭제합니다. 접근 권한을 취소하려면 Telegram의 기기 목록에서도 삭제하세요.
 Remove local session	로컬 세션 삭제
 Checking password…	비밀번호 확인 중…
-Session only · sign in again after closing	이번에만 로그인 · 종료하면 다시 로그인해야 합니다
 Reactions	반응
 Reaction unavailable	사용할 수 없는 반응입니다
 Select again to remove	다시 선택하면 취소됩니다
@@ -232,8 +231,6 @@ Set a PIN?	PIN을 설정할까요?
 A PIN protects chats on this reader only. It is separate from your Telegram password.	PIN은 이 기기의 대화만 보호합니다. Telegram 비밀번호와는 별개입니다.
 No, exit without a PIN	PIN 없이 닫기
 Exit	닫기
-Reader activation	리더기 활성화
-Scan this public key with your phone camera and send it to the publisher of this private build.	휴대폰 카메라로 이 공개 키를 스캔한 뒤 이 비공개 버전의 배포자에게 보내세요.
 Open Papergram	Papergram 열기
 Latest message	최근 메시지
 Widget previews	위젯 미리보기

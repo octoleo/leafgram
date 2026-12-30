@@ -1,54 +1,73 @@
-local fill = dofile("tests/support/registration.lua")
+-- A missing registration must be detected before starting authorization.
+-- Simulated storage and entropy are the only inputs besides the app build.
+local provider = require("provider")
+local function new(seed)
+    local t = {storage = {}, random = {}, state = {}, writes = 0}
+    function t.storage:exists(name)
+        assert(name == "session.lgs")
+        if t.fault == "exists" then return nil, "io_error" end
+        return t.saved == true
+    end
+    function t.storage:read(name)
+        assert(name == "session.key")
+        if t.fault == "read" then return nil, "io_error" end
+        if not t.key then return nil, "not_found" end
+        return t.key
+    end
+    function t.storage:write(name, bytes)
+        assert(name == "session.key" and not t.key)
+        t.writes = t.writes + 1
+        if t.fault == "write" then return nil, "io_error" end
+        if t.fault ~= "lost" then t.key = bytes end
+        return true
+    end
+    function t.random:bytes(n)
+        assert(n == 32)
+        if t.fault == "entropy" then return nil end
+        return seed:rep(n)
+    end
+    function t:open(saved, expected)
+        local called, access
+        provider.open(self, saved, function(value, err)
+            assert(not called and err == expected)
+            called, access = true, value
+        end)
+        assert(called and not next(self.state))
+        return access
+    end
+    return t
+end
+
+local a, b = new("a"), new("b")
 local hash = ("a2"):rep(16)
-local key = ("00ff"):rep(16)
-local ctx = { state = {} }
-local function open(provider, saved, expected)
-    local called, access
-    provider.open(ctx, saved, function(value, err)
-        assert(not called and err == expected)
-        called, access = true, value
-    end)
-    assert(called and not next(ctx.state))
-    return access
+for _, registration in ipairs({{}, {api_id = -1, api_hash = hash, dc = 2},
+    {api_id = 1, api_hash = "invalid", dc = 2}, {api_id = 1, api_hash = hash, dc = 0}}) do
+    package.loaded.app_registration = registration
+    assert(not a:open(false, "setup_required") and a.writes == 0)
 end
-
--- Missing credentials always allow a public connectivity check. An
--- unconfigured build never opens a Telegram account or asks for an API ID.
-open(require("provider"), false, "setup_required")
-open(fill(), false, "setup_required")
-for _, invalid in ipairs({"-3", "0", " 1", "1e5", "512.6", "2147483648"}) do
-    open(fill(invalid, hash), false, "setup_required")
+package.loaded.app_registration = {api_id = 123, api_hash = hash, dc = 2}
+local first, second = a:open(false), b:open(false)
+assert(first.login == second.login and first.login.api_id == 123 and first.login.api_hash == hash)
+assert(first.key ~= second.key and a:open(false).key == first.key and a.writes == 1)
+a.saved = true
+local restored = a:open(true)
+assert(restored.key == first.key and not restored.login)
+a.lock = {}
+assert(not a:open(true, "inactive") and not a:open(false, "inactive"))
+assert(provider.unlock_key(a) == first.key)
+local missing = new("x")
+missing.saved = true
+assert(not missing:open(true, "locked") and not provider.unlock_key(missing))
+assert(not missing:open(false, "invalid_key") and missing.writes == 0)
+for _, fault in ipairs({"exists", "read", "write", "lost", "entropy"}) do
+    local t = new("x")
+    t.fault = fault
+    assert(not t:open(false, "invalid_key") and not t.key)
 end
-open(fill("123", "invalid"), false, "setup_required")
-open(fill("123", hash, "short"), false, "invalid_key")
-open(fill("123", hash, ("0"):rep(64)), false, "invalid_key")
-
-local temporary = open(fill("123", hash:upper()), false)
-assert(temporary.login.api_id == 123 and temporary.login.api_hash == hash)
-assert(not temporary.key and temporary.login.dc == 2)
-local persistent = open(fill("123", hash, key), false)
-assert(persistent.key == ("\0\xff"):rep(16))
-local restored = open(fill("", "", key), true)
-assert(restored.key == persistent.key and not restored.login)
-local private = fill("123", hash, key)
-assert(not private.unlock_key(ctx))
-ctx.lock = {}
-open(private, false, "inactive")
-open(private, true, "inactive")
-ctx.lock = nil
-
--- Older encrypted sessions retain their existing local unlock flow.
-local stored = "LGS2" .. ("b"):rep(294)
-ctx.storage = {read = function() return stored end}
-open(fill(), true, "locked")
-stored = "LGS1" .. stored:sub(5)
-ctx.input = {text = function(_, opts, done)
-    assert(opts.secret and opts.title == "Open")
-    done(ctx, ("a"):rep(26))
-end}
-ctx.hash = {sha256 = function(_, data)
-    assert(data == "Papergram unlock v1:" .. ("a"):rep(26))
-    return ("z"):rep(32)
-end}
-assert(open(fill(), true).key == ("z"):rep(32))
-print("Private preview registration, optional vault key and legacy unlock passed")
+for _, damaged in ipairs({"", "short", ("\0"):rep(32), ("X"):rep(33)}) do
+    local t = new("x")
+    t.key = damaged
+    assert(not t:open(false, "invalid_key") and not provider.unlock_key(t) and t.writes == 0)
+end
+assert(not new("\0"):open(false, "invalid_key"))
+print("One app registration, separate durable session keys, storage failures and standby passed")

@@ -1,6 +1,6 @@
 -- Check what Studio will package, not just the source catalogs.
 local i18n = require("i18n")
-local root = "dist/papergram/"
+local root = "dist/test/"
 local locales = {
     "en", "zh", "zh-TW", "ja", "ko", "ru", "de", "es", "fr",
     "it", "nl", "pl", "cs", "sv", "pt", "th", "id", "vi",
