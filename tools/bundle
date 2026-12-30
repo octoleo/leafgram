@@ -35,7 +35,7 @@ copy_file() {
 }
 
 modules=(
-    index screen inbox account chats thread compose dialogs layout bubbles glyphs i18n
+    index screen inbox account chats contacts thread compose dialogs layout bubbles glyphs i18n
     pin pin_guard keypad about dashboard
     avatars photos jpeg luma raster stripped tones emoji emoji_map reactions reaction_picker
     deletion service sponsored identity login vault probe network

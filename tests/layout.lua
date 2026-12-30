@@ -34,6 +34,9 @@ local function check_menu(profile)
     end
     assert(t.page == chats and t:draw():find("Person 1"))
     assert(t.page.targets[1].w >= right - left - 30)
+    local compose = t.page.targets[6]
+    assert(compose.y + compose.h < chats.targets[1].y and compose.x + compose.w <= right)
+    assert(chats.actions[6].text == "New chat")
     local settings = t.page.targets[#t.page.targets]
     assert(settings.y + settings.h <= bottom and settings.y > t.page.targets[5].y + t.page.targets[5].h)
 

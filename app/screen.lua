@@ -139,7 +139,7 @@ function M.new(ctx)
                 if (action.key or action.text) == (selected.key or selected.text) then focus = i break end
             end
         end
-        assert(#page.actions <= (page.list and 9 or 8), "too many actions")
+        assert(#page.actions <= (page.list and 10 or 8), "too many actions")
         page.targets = targets(page, layout.new(ctx))
         if page.list == "chats" and not avatars then avatars = require("avatars").new(ctx) end
         if avatars then avatars:bind(page) end
