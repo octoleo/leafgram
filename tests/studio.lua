@@ -3,17 +3,17 @@ local prompt = dofile("tools/studio-input.lua")
 local file, error_code, truncated, busy, removed, result, reason
 local ctx = {files={}, state={}, fonts={small={},medium={},large={}}, input={pointer=true}}
 function ctx.files:size(name)
-    assert(name=="leafgram.txt")
+    assert(name=="papergram.txt")
     if error_code then return nil,error_code end
     if not file then return nil,"not_found" end
     return #file
 end
 function ctx.files:read(name, offset, size)
-    assert(name=="leafgram.txt" and offset==0 and size==#file and size<=1024)
+    assert(name=="papergram.txt" and offset==0 and size==#file and size<=1024)
     return truncated and file:sub(2) or file
 end
 function ctx.files:remove(name)
-    assert(name=="leafgram.txt" and file)
+    assert(name=="papergram.txt" and file)
     if busy then return nil,"io_error" end
     file,removed = nil,true
     return true
@@ -33,10 +33,10 @@ local function check(text, saved, expected)
 end
 
 local hash, key = ("aB"):rep(16), ("bC"):rep(32)
-local basic = "LEAFGRAM_API_ID=123\nLEAFGRAM_API_HASH="..hash.."\nLEAFGRAM_VAULT_KEY="
+local basic = "PAPERGRAM_API_ID=123\nPAPERGRAM_API_HASH="..hash.."\nPAPERGRAM_VAULT_KEY="
 check(nil,false,"preview_missing")
 check(nil,true,"preview_unlock")
-for _,invalid in ipairs({"", "LEAFGRAM_API_ID=1", ("z"):rep(1025),basic.."\nLEAFGRAM_API_ID=2",
+for _,invalid in ipairs({"", "PAPERGRAM_API_ID=1", ("z"):rep(1025),basic.."\nPAPERGRAM_API_ID=2",
     basic.."\nother=1", (basic:gsub("123","0")), (basic:gsub("123","2147483648")),
     (basic:gsub(hash,"123")), (basic:gsub(hash,("g"):rep(32)))}) do
     check(invalid,false,"preview_format")

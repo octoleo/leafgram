@@ -4,12 +4,12 @@
 set -euo pipefail
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.."
 
-output=dist/leafgram
+output=dist/papergram
 verify=0
 if [[ $# == 1 && $1 == --verify-studio ]]; then
     verify=1
-    export LEAFGRAM_STUDIO_INPUT=1
-    unset LEAFGRAM_SEALED_FILE
+    export PAPERGRAM_STUDIO_INPUT=1
+    unset PAPERGRAM_SEALED_FILE
 elif (( $# )); then
     echo "Usage: tools/bundle [--verify-studio]" >&2
     exit 2
@@ -22,7 +22,7 @@ fi
 
 mkdir -p dist
 [[ ! -L dist ]] || { echo "Refusing a symlinked dist directory." >&2; exit 1; }
-stage=$(mktemp -d dist/.leafgram.XXXXXXXX)
+stage=$(mktemp -d dist/.papergram.XXXXXXXX)
 trap 'rm -rf -- "$stage"' EXIT
 mkdir "$stage"/{assets,data,luagram,lang,docs}
 
@@ -36,6 +36,7 @@ copy_file() {
 
 modules=(
     index screen inbox account chats thread compose dialogs layout bubbles glyphs i18n
+    pin pin_guard keypad
     avatars photos jpeg luma raster stripped tones emoji emoji_map reactions reaction_picker
     deletion service sponsored identity login vault test_connection probe network
     socket wire transport stream lock standby provider receive
@@ -50,26 +51,26 @@ copy_file app/manifest.json manifest.json
 version=$(sed -n 's/^ *"version": *"\([0-9][0-9.]*\)",* *$/\1/p' "$stage/manifest.json")
 [[ $version =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Invalid app version" >&2; exit 1; }
 printf 'return "%s"\n' "$version" > "$stage/app_version.lua"
-if [[ ${LEAFGRAM_STUDIO_INPUT:-0} == 1 ]]; then
+if [[ ${PAPERGRAM_STUDIO_INPUT:-0} == 1 ]]; then
     # Omitting the declaration file clears Studio's old modal on sync.
     copy_file tools/studio-input.lua provider.lua
     copy_file tools/studio-key.lua studio_key.lua
-    if [[ -n ${LEAFGRAM_SEALED_FILE:-} ]]; then
-        [[ -f $LEAFGRAM_SEALED_FILE && ! -L $LEAFGRAM_SEALED_FILE ]]
-        size=$(stat -c %s "$LEAFGRAM_SEALED_FILE")
+    if [[ -n ${PAPERGRAM_SEALED_FILE:-} ]]; then
+        [[ -f $PAPERGRAM_SEALED_FILE && ! -L $PAPERGRAM_SEALED_FILE ]]
+        size=$(stat -c %s "$PAPERGRAM_SEALED_FILE")
         (( size >= 120 && size <= 8192 && size % 2 == 0 ))
-        envelope=$(<"$LEAFGRAM_SEALED_FILE")
+        envelope=$(<"$PAPERGRAM_SEALED_FILE")
         [[ ${#envelope} == "$size" && $envelope =~ ^[0-9a-f]+$ ]]
         sed -i "s/^local envelope = \"\"$/local envelope = \"$envelope\"/" "$stage/provider.lua"
         grep -qxF "local envelope = \"$envelope\"" "$stage/provider.lua"
     fi
 else
-    [[ -z ${LEAFGRAM_SEALED_FILE:-} ]] || { echo "Select the private preview build." >&2; exit 2; }
+    [[ -z ${PAPERGRAM_SEALED_FILE:-} ]] || { echo "Select the private preview build." >&2; exit 2; }
     copy_file docs/studio.configuration.json docs/studio.configuration.json
 fi
 copy_file app/assets/app_icon_s.png assets/app_icon_s.png
 copy_file app/assets/app_icon_l.png assets/app_icon_l.png
-copy_file app/assets/leaf.png assets/leaf.png
+copy_file app/assets/plane.png assets/plane.png
 for sheet in 0 1 2 3; do
     copy_file "app/assets/emoji_$sheet.png" "assets/emoji_$sheet.png"
 done

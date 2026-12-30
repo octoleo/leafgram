@@ -1,7 +1,7 @@
 Back	戻る
 Back to cancel	戻るでキャンセル
 Cancel	キャンセル
-Your chats, on paper.	紙の上で、チャットを。
+Your chat on paper.	紙の上で、チャットを。
 Telegram for Xteink	Xteink 用 Telegram
 Link with Telegram	Telegram と連携
 Unlock chats	ロックを解除
@@ -11,9 +11,8 @@ Scrolling · Normal	スクロール・通常
 Scrolling · Reversed	スクロール・反転
 Standby	待機中の同期
 Forget this reader	この端末を削除
-Lock LeafGram	LeafGram をロック
+Lock Papergram	Papergram をロック
 Test connection	接続テスト
-LeafGram uses the Telegram API.	LeafGram は Telegram API を使用します。
 Down shows older messages.	下で古いメッセージを表示。
 Up shows older messages.	上で古いメッセージを表示。
 Standby checks the unread count every ten minutes when enabled.	待機中は10分ごとに未読数を確認します。
@@ -109,7 +108,7 @@ Telegram password	Telegram のパスワード
 Enter your two-step verification password.	2段階認証のパスワードを入力してください。
 Incorrect password. Try again.	パスワードが違います。もう一度お試しください。
 Sign-in unavailable	ログインできません
-LeafGram could not start a secure Telegram connection.	LeafGram は Telegram との安全な接続を確立できませんでした。
+Papergram could not start a secure Telegram connection.	Papergram は Telegram との安全な接続を確立できませんでした。
 Try again	再試行
 This build is missing its Telegram app credentials.	このバージョンには Telegram 用のアプリ認証情報がありません。
 This reader cannot complete Telegram sign-in.	この端末では Telegram へのログインを完了できません。
@@ -198,3 +197,27 @@ Chat background changed	チャットの背景を変更しました
 Auto-delete enabled	自動削除を有効にしました
 Auto-delete disabled	自動削除を無効にしました
 Screenshot taken	スクリーンショットを撮りました
+App PIN	アプリの PIN
+Set PIN	PIN を設定
+Enter PIN	PIN を入力
+Confirm PIN	PIN を確認
+Current PIN	現在の PIN
+New PIN	新しい PIN
+Change PIN	PIN を変更
+Remove PIN	PIN を削除
+Remove PIN?	PIN を削除しますか？
+You will no longer need a PIN to open chats.	PIN なしでチャットを開けるようになります。
+Use 4 to 12 digits.	4～12 桁の数字を入力してください。
+Enter the same PIN again.	同じ PIN をもう一度入力してください。
+PINs do not match. Try again.	PIN が一致しません。再入力してください。
+Incorrect PIN. Try again.	PIN が違います。再入力してください。
+Try again in {seconds} s.	{seconds} 秒後に再試行してください。
+PIN unavailable	PIN を使用できません
+Unlock	ロック解除
+Save	保存
+PIN enabled	PIN を有効にしました
+PIN changed	PIN を変更しました
+PIN removed	PIN を削除しました
+Enter your PIN to open chats.	チャットを開くには PIN を入力してください。
+Enter your current PIN.	現在の PIN を入力してください。
+PIN required	PIN が必要です

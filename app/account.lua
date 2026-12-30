@@ -19,9 +19,9 @@ end
 
 function M.title(peer)
     local name = peer and (peer.title or peer.username)
-    if not name or not utf8.len(name) then return "LeafGram" end
+    if not name or not utf8.len(name) then return "Papergram" end
     name = name:gsub("%c", " "):match("^%s*(.-)%s*$")
-    if name == "" then return "LeafGram" end
+    if name == "" then return "Papergram" end
     return name:sub(1, (utf8.offset(name, 129) or #name + 1) - 1)
 end
 

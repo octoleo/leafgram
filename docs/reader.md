@@ -1,4 +1,4 @@
-# LeafGram on Xteink
+# Papergram on Xteink
 
 ## Private publisher preview
 
@@ -10,9 +10,9 @@ Use the [private GitHub workflow](development.md#encrypted-github-build) to prov
 
 ### Developer file import
 
-1. Download [LeafGram-Setup.html](../tools/LeafGram-Setup.html) and open it locally in your browser. It runs offline. Paste the publisher’s Telegram API ID and API hash and choose **Download leafgram.txt**. Leave **Include a new session key** checked for encrypted session restore. Each download with that option checked generates a new random key.
-2. Keep the original file private. In Studio, choose the gear next to **Running**, then **Card folder → Add files**. Select the file named exactly `leafgram.txt`. If the browser added a number to the filename, rename it first.
-3. Press **Sign in** on the reader. LeafGram validates the file and removes the imported copy from the simulated card before contacting Telegram. It keeps the registration in memory for retries until authorization, a rejected registration or exit. Replace or remove invalid files yourself.
+1. Download [Papergram-Setup.html](../tools/Papergram-Setup.html) and open it locally in your browser. It runs offline. Paste the publisher’s Telegram API ID and API hash and choose **Download papergram.txt**. Leave **Include a new session key** checked for encrypted session restore. Each download with that option checked generates a new random key.
+2. Keep the original file private. In Studio, choose the gear next to **Running**, then **Card folder → Add files**. Select the file named exactly `papergram.txt`. If the browser added a number to the filename, rename it first.
+3. Press **Sign in** on the reader. Papergram validates the file and removes the imported copy from the simulated card before contacting Telegram. It keeps the registration in memory for retries until authorization, a rejected registration or exit. Replace or remove invalid files yourself.
 4. To resume after closing, add the **same file** again and choose **Unlock chats**. Only the session key is needed for unlocking. A blank key makes the session temporary.
 
 The file contains plaintext secrets. The simulated card is accessible to an authorized Studio connection. Use a private browser session with trusted access only. Never put this file in the editor, project assets, a Git checkout, chat or a public package. Never include a Telegram password or session. Losing the key requires revoking the reader in Telegram and signing in again.
@@ -20,9 +20,9 @@ The file contains plaintext secrets. The simulated card is accessible to an auth
 Alternatively save this as UTF-8 plain text, with the values after the equals signs and no quotation marks.
 
 ```ini
-LEAFGRAM_API_ID=
-LEAFGRAM_API_HASH=
-LEAFGRAM_VAULT_KEY=
+PAPERGRAM_API_ID=
+PAPERGRAM_API_HASH=
+PAPERGRAM_VAULT_KEY=
 ```
 
 Use a positive decimal ID, a 32-character hexadecimal hash, and optionally a separate random key of 64 hexadecimal characters.
@@ -39,10 +39,10 @@ This is a private development build. A release needs a publisher registration st
 
 ## Connecting to production
 
-[Telegram specifies](https://core.telegram.org/mtproto/transports#tls-uri-format) a hostname for HTTPS and secure WebSocket connections on port 443. The raw TCP address published for DC 2 is `149.154.167.50:443`. XTApp exposes HTTPS and WebSockets, so LeafGram uses Telegram’s `venus.web.telegram.org` endpoint. DNS can return a different address. Data center selection follows the Telegram hostname mapping. The app uses production paths only.
+[Telegram specifies](https://core.telegram.org/mtproto/transports#tls-uri-format) a hostname for HTTPS and secure WebSocket connections on port 443. The raw TCP address published for DC 2 is `149.154.167.50:443`. XTApp exposes HTTPS and WebSockets, so Papergram uses Telegram’s `venus.web.telegram.org` endpoint. DNS can return a different address. Data center selection follows the Telegram hostname mapping. The app uses production paths only.
 
 1. Send the public `req_pq_multi` packet over HTTPS. A valid response selects HTTPS for that data center.
-2. On an HTTP 403 or 404, timeout, I/O error or invalid frame, try a new public challenge through Telegram’s secure binary WebSocket at `/apiws`. Both addresses belong to Telegram. LeafGram adds no proxy. XTApp Studio can forward requests through its own infrastructure.
+2. On an HTTP 403 or 404, timeout, I/O error or invalid frame, try a new public challenge through Telegram’s secure binary WebSocket at `/apiws`. Both addresses belong to Telegram. Papergram adds no proxy. XTApp Studio can forward requests through its own infrastructure.
 3. For both transports, require a matching nonce and a correctly framed list that includes the production key identifier `d09d1d85de64fd85`. The public key in the test fixture matches [TDLib’s production key](https://github.com/tdlib/td/blob/master/td/telegram/net/PublicRsaKeySharedMain.cpp). This selects a known public key. It does not prove possession of its private counterpart or create a session.
 4. LuaGram creates a fresh key on the selected connection, verifies Telegram’s nonces, server parameters and final confirmation, and binds the encrypted stream to the key ID. The dedicated connection check then verifies an encrypted pong. It discards the key without signing in.
 5. The foreground adapter selects a route with the public request before sending an encrypted operation. Never replay a private request on another transport after an ambiguous failure. Changing DC discards the old route.
@@ -51,9 +51,19 @@ Studio returned HTTP 404 to a binary POST. Two independent echo checks using an 
 
 ## Session storage and standby
 
-The saved session uses AES-256-GCM with a fresh nonce for each write. The private build opens the publisher envelope with its enrolled simulator key. A network wake reopens the vault through that same path. The app keeps chats, drafts and photo previews in memory and stores only the encrypted session, the simulator identity, preferences and unread-count metadata. Someone with access to the enrolled simulator or its private storage may be able to use that session. **Lock LeafGram** closes the view and discards the active connection. There is no additional PIN check.
+The saved session uses AES-256-GCM with a fresh nonce for each write. The private build opens the publisher envelope with its enrolled simulator key. The app keeps chats, drafts and photo previews in memory. Keep the enrolled simulator and its private storage secure. Anyone who controls the simulator or its code could use the session.
 
-On a timer-capable reader with a sealed session, the inbox requests the system lock-screen confirmation once. Accept it to start standby. Declining or switching **Settings → Standby** off preserves the choice across restarts. To enable it later, use that switch and approve the system prompt. If another app becomes the lock screen, LeafGram does not reclaim it automatically. Sessions held only in memory, manual card imports and public template builds lack unattended key access.
+### App PIN
+
+In a saved session, open **Settings → App PIN**, choose 4 to 12 digits and enter them twice. Leading zeros count. The eye shows or hides the current entry. **Settings → Lock Papergram** closes the inbox and disconnects. After locking or reopening Papergram, select **Unlock chats** and enter the PIN. Changing or removing it requires the current PIN.
+
+The PIN protects the foreground interface. The vault stores a salted verifier inside the encrypted session. Telegram two-step verification and the session encryption key remain independent. The third incorrect attempt starts a five-second delay. Further failures double it up to five minutes. The delay survives reopening the app. A forgotten PIN requires clearing the app’s private data, re-enrolling the simulator and signing in again. Revoke the previous session in Telegram’s **Settings → Devices**.
+
+### Standby
+
+The separate lock-screen process can still open the encrypted session to refresh the unread count while the app is locked. The lock screen only displays counts and times.
+
+On a timer-capable reader with a sealed session, the inbox requests the system lock-screen confirmation once. Accept it to start standby. Declining or switching **Settings → Standby** off preserves the choice across restarts. To enable it later, use that switch and approve the system prompt. If another app becomes the lock screen, Papergram does not reclaim it automatically. Sessions held only in memory, manual card imports and public template builds lack unattended key access.
 
 On eligible wakes the scheduler requests a count over HTTPS at most once per ten minutes. Network errors increase the delay. The host may skip a wake when Wi-Fi or power is unavailable. See the [XTApp contract](https://github.com/linchuanXu/xtapp-studio-mcp-intl/blob/main/knowledge/index.json), sections 9, 15 and 26.
 

@@ -22,9 +22,9 @@ function on_draw(ctx, g)
         g:text(x, y + offset, text, { font = font, align = "center", valign = "middle" })
     end
     g:clear()
-    local icon = ctx.package:image("leaf")
+    local icon = ctx.package:image("plane")
     if icon then g:image(icon, x - icon.width // 2, y - 132 - icon.height) end
-    line(-100, "LeafGram", ctx.fonts.large)
+    line(-100, "Papergram", ctx.fonts.large)
     g:line(x - 56, y - 58, x + 56, y - 58)
     if view.count then
         line(0, tr("{count} unread", {count = view.count}), ctx.fonts.large)

@@ -1,21 +1,21 @@
 {
   "configurationFields": [
     {
-      "key": "LEAFGRAM_API_ID",
+      "key": "PAPERGRAM_API_ID",
       "label": "Telegram app ID",
       "type": "secret",
       "required": true,
       "help": "Publisher only. Enter the numeric ID for your Telegram application."
     },
     {
-      "key": "LEAFGRAM_API_HASH",
+      "key": "PAPERGRAM_API_HASH",
       "label": "Telegram app hash",
       "type": "secret",
       "required": true,
       "help": "Private preview. Paste 32 hex characters. Do not share this screen or filled package."
     },
     {
-      "key": "LEAFGRAM_VAULT_KEY",
+      "key": "PAPERGRAM_VAULT_KEY",
       "label": "Session encryption key (optional)",
       "type": "secret",
       "required": false,
@@ -24,19 +24,19 @@
   ],
   "configurationInjections": [
     {
-      "key": "LEAFGRAM_API_ID",
+      "key": "PAPERGRAM_API_ID",
       "file": "provider.lua",
-      "marker": "__APP_CONFIG_LEAFGRAM_API_ID__"
+      "marker": "__APP_CONFIG_PAPERGRAM_API_ID__"
     },
     {
-      "key": "LEAFGRAM_API_HASH",
+      "key": "PAPERGRAM_API_HASH",
       "file": "provider.lua",
-      "marker": "__APP_CONFIG_LEAFGRAM_API_HASH__"
+      "marker": "__APP_CONFIG_PAPERGRAM_API_HASH__"
     },
     {
-      "key": "LEAFGRAM_VAULT_KEY",
+      "key": "PAPERGRAM_VAULT_KEY",
       "file": "provider.lua",
-      "marker": "__APP_CONFIG_LEAFGRAM_VAULT_KEY__"
+      "marker": "__APP_CONFIG_PAPERGRAM_VAULT_KEY__"
     }
   ]
 }

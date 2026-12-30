@@ -1,8 +1,8 @@
-<p align="center"><img src="artwork/leafgram.png" alt="A folded paper plane on blue" width="144"></p>
+<p align="center"><img src="artwork/papergram.png" alt="A folded paper plane on blue" width="144"></p>
 
-# LeafGram
+# Papergram
 
-**Your chats, on paper.** Telegram for Xteink, built with [LuaGram](https://github.com/octoleo/luagram/tree/a169c0ef6f69f310e1260d11f75656117d81afe0).
+**Your chat on paper.** Telegram for Xteink, built with [LuaGram](https://github.com/octoleo/luagram/tree/a169c0ef6f69f310e1260d11f75656117d81afe0).
 
 ## Private Studio preview
 
@@ -12,16 +12,18 @@ Choose **Sign in** on the reader and scan the QR code from **Telegram → Settin
 
 The inbox shows your Telegram name and photo above the six most recent conversations. Read channels, reply to individual messages, react, or check a photo in a larger view. The private X4 Pro simulator has been tested with a real account, including session restore, photos and a reversible channel reaction. Hardware and unattended network wakes still need testing.
 
-The sealed preview offers standby after sign-in. Accept the system lock-screen prompt for a ten-minute unread-count check over Wi-Fi. Disable it in **Settings → Standby**. The lock screen only displays counts and times. Access to the enrolled simulator is sufficient to reopen the test account, so keep that project private.
+To protect a saved session, choose **Settings → App PIN** and enter 4 to 12 digits twice. Use the eye to check your entry. **Lock Papergram** closes the inbox immediately. The next time you open chats, enter your PIN.
+
+The sealed preview offers standby after sign-in. Accept the system lock-screen prompt for a ten-minute unread-count check over Wi-Fi. Disable it in **Settings → Standby**. The lock screen only displays counts and times. Keep the Studio project private even with an app PIN.
 
 ## Device and language targets
 
-LeafGram targets X4 Pro, X4 Classic, X4 Neo, X6 and Ultra with XTApp API 2.40 or later. The layout uses the reported screen area, keyboard and available controls. Hardware qualification is pending.
+Papergram targets X4 Pro, X4 Classic, X4 Neo, X6 and Ultra with XTApp API 2.40 or later. The layout uses the reported screen area, keyboard and available controls. Hardware qualification is pending.
 
 The interface includes Simplified Chinese, Traditional Chinese, English, Japanese, Korean, Russian, German, Spanish, French, Italian, Dutch, Polish, Czech, Swedish, Portuguese, Thai, Indonesian and Vietnamese. English is the fallback. Chat names and messages stay in their original language.
 
 ## Development
 
-Follow the [build and test guide](docs/development.md) to prepare `dist/leafgram/` for Studio. The [reader notes](docs/reader.md) explain the sign-in requirements, interaction design and remaining release checks.
+Follow the [build and test guide](docs/development.md) to prepare `dist/papergram/` for Studio. The [reader notes](docs/reader.md) explain the sign-in requirements, interaction design and remaining release checks.
 
-[Apache License 2.0](LICENSE) · [Original icon](artwork/leafgram.svg)
+[Apache License 2.0](LICENSE) · [Original icon](artwork/papergram.svg)

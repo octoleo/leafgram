@@ -24,7 +24,9 @@ end
 function M.enable(ctx)
     if not ctx.lockscreen or not ctx.device.lock_timer then return nil, "unsupported" end
     local session, err = unlock(ctx)
-    if not session then return nil, err end
+    -- A protected vault has already authenticated the provider key here.
+    -- Only the actual lock-screen wake can read it without a foreground PIN.
+    if not session and err ~= "pin_required" then return nil, err end
     local old = ctx.state.standbyOptOut
     ctx.state.standbyOptOut = nil
     local ok, reason = standby.enable(ctx, interval)

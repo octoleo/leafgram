@@ -5,11 +5,11 @@ cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.."
 bash tools/bundle
 lua=${LUA:-lua}
 unset LUA_PATH_5_5 LUA_PATH_5_4 LUA_PATH_5_3
-export LUA_PATH='dist/leafgram/?.lua;;'
+export LUA_PATH='dist/papergram/?.lua;;'
 
-"$lua" /dev/stdin dist/leafgram/*.lua dist/leafgram/luagram/*.lua <<'LUA'
+"$lua" /dev/stdin dist/papergram/*.lua dist/papergram/luagram/*.lua <<'LUA'
 for _, file in ipairs(arg) do assert(loadfile(file, "t")) end
-assert(not io.open("dist/leafgram/pair.lua") and not io.open("dist/leafgram/sample.lua"))
+assert(not io.open("dist/papergram/pair.lua") and not io.open("dist/papergram/sample.lua"))
 LUA
 
 LUA="$lua" bash tests/fingerprint.bash

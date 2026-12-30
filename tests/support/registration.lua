@@ -7,7 +7,7 @@ file:close()
 return function(id, hash, key)
     local copy = source
     local function inject(name, value)
-        local marker = "__APP_CONFIG_LEAFGRAM_" .. name .. "__"
+        local marker = "__APP_CONFIG_PAPERGRAM_" .. name .. "__"
         local count
         copy, count = copy:gsub(marker, function() return value or "" end)
         assert(count == 1, "expected one " .. marker)

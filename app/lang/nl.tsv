@@ -1,7 +1,7 @@
 Back	Terug
 Back to cancel	Terug om te annuleren
 Cancel	Annuleren
-Your chats, on paper.	Je chats op papier.
+Your chat on paper.	Je chat op papier.
 Telegram for Xteink	Telegram voor Xteink
 Link with Telegram	Telegram koppelen
 Unlock chats	Chats ontgrendelen
@@ -11,9 +11,8 @@ Scrolling · Normal	Normaal scrollen
 Scrolling · Reversed	Omgekeerd scrollen
 Standby	Stand-by
 Forget this reader	E-reader vergeten
-Lock LeafGram	LeafGram vergrendelen
+Lock Papergram	Papergram vergrendelen
 Test connection	Verbinding testen
-LeafGram uses the Telegram API.	LeafGram gebruikt de Telegram-API.
 Down shows older messages.	Omlaag voor oudere berichten.
 Up shows older messages.	Omhoog voor oudere berichten.
 Standby checks the unread count every ten minutes when enabled.	In stand-by wordt het aantal ongelezen berichten elke 10 minuten opgehaald.
@@ -109,7 +108,7 @@ Telegram password	Telegram-wachtwoord
 Enter your two-step verification password.	Voer je wachtwoord voor tweestapsverificatie in.
 Incorrect password. Try again.	Onjuist wachtwoord. Probeer het opnieuw.
 Sign-in unavailable	Inloggen niet beschikbaar
-LeafGram could not start a secure Telegram connection.	LeafGram kon geen beveiligde verbinding met Telegram maken.
+Papergram could not start a secure Telegram connection.	Papergram kon geen beveiligde verbinding met Telegram maken.
 Try again	Opnieuw proberen
 This build is missing its Telegram app credentials.	De appgegevens voor toegang tot de Telegram-API ontbreken in deze versie.
 This reader cannot complete Telegram sign-in.	Op deze e-reader kun je het inloggen bij Telegram niet voltooien.
@@ -198,3 +197,27 @@ Chat background changed	Chatachtergrond gewijzigd
 Auto-delete enabled	Automatisch verwijderen aan
 Auto-delete disabled	Automatisch verwijderen uit
 Screenshot taken	Schermafbeelding gemaakt
+App PIN	Pincode voor de app
+Set PIN	Pincode instellen
+Enter PIN	Pincode invoeren
+Confirm PIN	Pincode bevestigen
+Current PIN	Huidige pincode
+New PIN	Nieuwe pincode
+Change PIN	Pincode wijzigen
+Remove PIN	Pincode verwijderen
+Remove PIN?	Pincode verwijderen?
+You will no longer need a PIN to open chats.	Je kunt chats dan zonder pincode openen.
+Use 4 to 12 digits.	Gebruik 4 tot 12 cijfers.
+Enter the same PIN again.	Voer dezelfde pincode opnieuw in.
+PINs do not match. Try again.	Pincodes verschillen. Probeer het opnieuw.
+Incorrect PIN. Try again.	Onjuiste pincode. Probeer het opnieuw.
+Try again in {seconds} s.	Probeer het over {seconds} s opnieuw.
+PIN unavailable	Pincode niet beschikbaar
+Unlock	Ontgrendelen
+Save	Opslaan
+PIN enabled	Pincode ingeschakeld
+PIN changed	Pincode gewijzigd
+PIN removed	Pincode verwijderd
+Enter your PIN to open chats.	Voer je pincode in om chats te openen.
+Enter your current PIN.	Voer je huidige pincode in.
+PIN required	Pincode vereist

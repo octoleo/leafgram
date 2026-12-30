@@ -5,8 +5,10 @@ local standby = require("standby")
 local xtapp = require("luagram.xtapp")
 local ctx, ui, flow, testing, confirming, receiver, connection
 local home, settings, resumeInbox, forget
+local sessionKey
 
 local function cancel()
+    sessionKey = nil
     if ui and ui.release_thread then ui:release_thread() end
     if flow then flow:cancel() end
     if testing then testing:cancel() end
@@ -94,7 +96,7 @@ local function login_error(err)
     if err == "cancelled" then return home() end
     if err == "setup_required" then return unavailable(tr("This build is missing its Telegram app credentials.")) end
     if err == "invalid_key" then return unavailable(tr("This reader cannot protect a saved session.")) end
-    if err == "key_unavailable" then return unavailable(tr("LeafGram could not start a secure Telegram connection.")) end
+    if err == "key_unavailable" then return unavailable(tr("Papergram could not start a secure Telegram connection.")) end
     if err == "network_error" then return unavailable(tr("Telegram request failed")) end
     if err == "locked" then
         return ui:show({title = tr("Could not link"), back = home, actions = {
@@ -118,8 +120,15 @@ local function link()
         testing = nil
         if not access then return login_error(reason) end
         if saved then
-            local session = vault.load(ctx, access.key)
+            local session, err = vault.load(ctx, access.key)
+            if err == "pin_required" then
+                return require("pin").unlock(ctx, ui, access.key, home, function(unlocked)
+                    sessionKey = access.key
+                    open(unlocked)
+                end)
+            end
             if not session then return login_error("locked") end
+            sessionKey = access.key
             return open(session)
         end
 
@@ -170,6 +179,7 @@ local function link()
                 detail.io.close()
                 return info(tr("Session not saved"), tr("Check Telegram Devices and remove this sign-in."))
             end
+            sessionKey = access.key
             open(saved_session, detail)
         end
         local pending = require("login").start(ctx, access.login, notify)
@@ -228,8 +238,13 @@ function settings(resume)
     add(ctx.state.reverseScroll and tr("Scrolling · Reversed") or tr("Scrolling · Normal"), "scroll", reverse, not not ctx.state.reverseScroll)
     if vault.exists(ctx) then
         add(tr("Standby"), "standby", active and disable or enable, not not active)
+        if sessionKey then
+            add(tr("App PIN"), "pin", function()
+                require("pin").settings(ctx, ui, sessionKey, settings)
+            end)
+        end
         add(tr("Forget this reader"), "forget", forget)
-        add(tr("Lock LeafGram"), "lock", home)
+        add(tr("Lock Papergram"), "lock", home)
     end
     add(tr("Test connection"), "network", network)
     add(tr("Back to chats"), "back", inbox)
@@ -241,7 +256,7 @@ end
 function home()
     cancel()
     local label = vault.exists(ctx) and tr("Unlock chats") or tr("Sign in")
-    ui:show({welcome = true, intro = not vault.exists(ctx), actions = {{text = label, run = link}}})
+    ui:show({welcome = true, actions = {{text = label, run = link}}})
 end
 
 function on_load(context)
@@ -259,6 +274,10 @@ end
 
 function on_input(_, ev)
     return ui:input(ev)
+end
+
+function on_pause()
+    ui:mask()
 end
 
 function on_resume()

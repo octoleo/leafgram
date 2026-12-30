@@ -1,7 +1,7 @@
 Back	Quay lại
 Back to cancel	Quay lại để hủy
 Cancel	Hủy
-Your chats, on paper.	Trò chuyện trên trang giấy.
+Your chat on paper.	Trò chuyện trên trang giấy.
 Telegram for Xteink	Telegram cho Xteink
 Link with Telegram	Liên kết Telegram
 Unlock chats	Mở khóa trò chuyện
@@ -11,9 +11,8 @@ Scrolling · Normal	Cuộn bình thường
 Scrolling · Reversed	Cuộn ngược
 Standby	Chế độ chờ
 Forget this reader	Quên máy đọc này
-Lock LeafGram	Khóa LeafGram
+Lock Papergram	Khóa Papergram
 Test connection	Kiểm tra kết nối
-LeafGram uses the Telegram API.	LeafGram dùng API Telegram.
 Down shows older messages.	Nhấn xuống để xem tin cũ.
 Up shows older messages.	Nhấn lên để xem tin cũ.
 Standby checks the unread count every ten minutes when enabled.	Khi ở chế độ chờ, máy kiểm tra số tin chưa đọc mỗi 10 phút.
@@ -109,7 +108,7 @@ Telegram password	Mật khẩu Telegram
 Enter your two-step verification password.	Nhập mật khẩu xác minh hai bước của bạn.
 Incorrect password. Try again.	Mật khẩu không đúng. Vui lòng thử lại.
 Sign-in unavailable	Không thể đăng nhập
-LeafGram could not start a secure Telegram connection.	LeafGram không thể thiết lập kết nối bảo mật với Telegram.
+Papergram could not start a secure Telegram connection.	Papergram không thể thiết lập kết nối bảo mật với Telegram.
 Try again	Thử lại
 This build is missing its Telegram app credentials.	Phiên bản này thiếu thông tin xác thực của ứng dụng để kết nối với Telegram.
 This reader cannot complete Telegram sign-in.	Máy đọc này không thể hoàn tất đăng nhập Telegram.
@@ -198,3 +197,27 @@ Chat background changed	Đã đổi hình nền trò chuyện
 Auto-delete enabled	Đã bật tự động xóa
 Auto-delete disabled	Đã tắt tự động xóa
 Screenshot taken	Đã chụp màn hình
+App PIN	Mã PIN ứng dụng
+Set PIN	Đặt mã PIN
+Enter PIN	Nhập mã PIN
+Confirm PIN	Xác nhận mã PIN
+Current PIN	Mã PIN hiện tại
+New PIN	Mã PIN mới
+Change PIN	Đổi mã PIN
+Remove PIN	Xóa mã PIN
+Remove PIN?	Xóa mã PIN?
+You will no longer need a PIN to open chats.	Bạn sẽ không cần mã PIN để mở cuộc trò chuyện.
+Use 4 to 12 digits.	Dùng từ 4 đến 12 chữ số.
+Enter the same PIN again.	Nhập lại cùng mã PIN.
+PINs do not match. Try again.	Mã PIN không khớp. Vui lòng thử lại.
+Incorrect PIN. Try again.	Sai mã PIN. Vui lòng thử lại.
+Try again in {seconds} s.	Thử lại sau {seconds} giây.
+PIN unavailable	Không thể dùng mã PIN
+Unlock	Mở khóa
+Save	Lưu
+PIN enabled	Đã bật mã PIN
+PIN changed	Đã đổi mã PIN
+PIN removed	Đã xóa mã PIN
+Enter your PIN to open chats.	Nhập mã PIN để mở cuộc trò chuyện.
+Enter your current PIN.	Nhập mã PIN hiện tại.
+PIN required	Cần mã PIN

@@ -1,6 +1,6 @@
 -- Studio synthesizes a monogram when either device icon is missing.
 local function read(path, size)
-    local file = assert(io.open("dist/leafgram/" .. path, "rb"))
+    local file = assert(io.open("dist/papergram/" .. path, "rb"))
     local contents = file:read(size)
     file:close()
     return contents

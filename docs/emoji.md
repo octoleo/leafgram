@@ -1,6 +1,6 @@
 # Monochrome emoji
 
-LeafGram draws emoji on the reader with the same packaged images on every
+Papergram draws emoji on the reader with the same packaged images on every
 device. The four transparent PNGs in `app/assets/` have 24 columns and 20
 rows of 24-pixel tiles. Studio converts them to XIC. `app/emoji.lua` draws
 a source rectangle from one sheet for each symbol. Text outside the symbol

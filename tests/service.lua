@@ -34,11 +34,11 @@ assert(notice("TopicEdit", {hidden = false}) == nil)
 assert(notice("SetMessagesTTL", {period = 0}) == "Auto-delete disabled")
 assert(notice("ChatJoinedByLink", {}, channel) == "Joined the channel")
 local keys = {}
-local src = assert(io.open("dist/leafgram/service.lua")):read("a")
+local src = assert(io.open("dist/papergram/service.lua")):read("a")
 for k in src:gmatch('tr%("([^"]+)"%)') do keys[k] = true end
 for lang in ("en zh zh-TW ja ko ru de es fr it nl pl cs sv pt th id vi"):gmatch("%S+") do
     local seen = {}
-    for row in io.lines("dist/leafgram/lang/" .. lang .. ".tsv") do
+    for row in io.lines("dist/papergram/lang/" .. lang .. ".tsv") do
         local key, value = row:match("^([^\t]+)\t([^\t]+)$")
         if keys[key] then
             assert(utf8.len(value) and not seen[key] and (lang ~= "en" or key == value))

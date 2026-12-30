@@ -1,6 +1,6 @@
 -- Check what Studio will package, not just the source catalogs.
 local i18n = require("i18n")
-local root = "dist/leafgram/"
+local root = "dist/papergram/"
 local locales = {
     "en", "zh", "zh-TW", "ja", "ko", "ru", "de", "es", "fr",
     "it", "nl", "pl", "cs", "sv", "pt", "th", "id", "vi",
@@ -44,7 +44,7 @@ end
 
 -- Literal tr("...") calls use English text as the lookup key. Lock status,
 -- chat categories and media labels can also select an entry at runtime.
-for _, module in ipairs({"index", "login", "provider", "network", "lock", "screen", "compose", "chats", "thread", "receive"}) do
+for _, module in ipairs({"index", "login", "provider", "network", "lock", "screen", "compose", "chats", "thread", "receive", "pin", "keypad"}) do
     local source = read(module .. ".lua")
     for key in source:gmatch('%f[%a]tr%s*%(%s*"([^"]+)"') do
         assert(english[key], module .. " missing key " .. key)
@@ -76,7 +76,7 @@ for _, locale in ipairs(locales) do
     assert(i18n.tr("{count} unread", {count = 17}):find("17"))
     assert(i18n.tr("HTTP status {status}", {status = 403}):find("403"))
     for _, key in ipairs({
-        "Your chats, on paper.", "Sign in", "Link with Telegram", "Telegram password",
+        "Your chat on paper.", "Sign in", "Link with Telegram", "Telegram password",
         "Enter your two-step verification password.", "Incorrect password. Try again.",
         "Sign-in unavailable", "Check connection", "Try again", "Session not saved",
     }) do

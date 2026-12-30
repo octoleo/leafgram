@@ -1,7 +1,7 @@
 Back	Back
 Back to cancel	Back to cancel
 Cancel	Cancel
-Your chats, on paper.	Your chats, on paper.
+Your chat on paper.	Your chat on paper.
 Telegram for Xteink	Telegram for Xteink
 Link with Telegram	Link with Telegram
 Unlock chats	Unlock chats
@@ -11,9 +11,8 @@ Scrolling · Normal	Scrolling · Normal
 Scrolling · Reversed	Scrolling · Reversed
 Standby	Standby
 Forget this reader	Forget this reader
-Lock LeafGram	Lock LeafGram
+Lock Papergram	Lock Papergram
 Test connection	Test connection
-LeafGram uses the Telegram API.	LeafGram uses the Telegram API.
 Down shows older messages.	Down shows older messages.
 Up shows older messages.	Up shows older messages.
 Standby checks the unread count every ten minutes when enabled.	Standby checks the unread count every ten minutes when enabled.
@@ -109,7 +108,7 @@ Telegram password	Telegram password
 Enter your two-step verification password.	Enter your two-step verification password.
 Incorrect password. Try again.	Incorrect password. Try again.
 Sign-in unavailable	Sign-in unavailable
-LeafGram could not start a secure Telegram connection.	LeafGram could not start a secure Telegram connection.
+Papergram could not start a secure Telegram connection.	Papergram could not start a secure Telegram connection.
 Try again	Try again
 This build is missing its Telegram app credentials.	This build is missing its Telegram app credentials.
 This reader cannot complete Telegram sign-in.	This reader cannot complete Telegram sign-in.
@@ -198,3 +197,27 @@ Chat background changed	Chat background changed
 Auto-delete enabled	Auto-delete enabled
 Auto-delete disabled	Auto-delete disabled
 Screenshot taken	Screenshot taken
+App PIN	App PIN
+Set PIN	Set PIN
+Enter PIN	Enter PIN
+Confirm PIN	Confirm PIN
+Current PIN	Current PIN
+New PIN	New PIN
+Change PIN	Change PIN
+Remove PIN	Remove PIN
+Remove PIN?	Remove PIN?
+You will no longer need a PIN to open chats.	You will no longer need a PIN to open chats.
+Use 4 to 12 digits.	Use 4 to 12 digits.
+Enter the same PIN again.	Enter the same PIN again.
+PINs do not match. Try again.	PINs do not match. Try again.
+Incorrect PIN. Try again.	Incorrect PIN. Try again.
+Try again in {seconds} s.	Try again in {seconds} s.
+PIN unavailable	PIN unavailable
+Unlock	Unlock
+Save	Save
+PIN enabled	PIN enabled
+PIN changed	PIN changed
+PIN removed	PIN removed
+Enter your PIN to open chats.	Enter your PIN to open chats.
+Enter your current PIN.	Enter your current PIN.
+PIN required	PIN required

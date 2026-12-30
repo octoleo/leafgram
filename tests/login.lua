@@ -12,7 +12,7 @@ package.loaded["luagram.mtproto"] = { new = function(host, key)
             assert(not t.reply and not t.polled, "overlapping request")
             local q = tl.decode(raw)
             if q._ == "invokeWithLayer" then
-                assert(q.query.device_model == "LeafGram Xteink" and q.query.api_id == 123)
+                assert(q.query.device_model == "Papergram Xteink" and q.query.api_id == 123)
                 q = q.query.query
             end
             t.query = q

@@ -1,5 +1,5 @@
 --[[
-The LeafGram monochrome glyph sheets emoji_0 through emoji_3 were rendered
+The Papergram monochrome glyph sheets emoji_0 through emoji_3 were rendered
 from Noto Emoji 2.001, Copyright 2013, 2022 Google Inc. All Rights Reserved.
 The following license applies to these glyphs.
 

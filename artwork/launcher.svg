@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="200" height="150" viewBox="0 0 200 150" role="img" aria-labelledby="title">
+  <title id="title">Papergram reader launcher</title>
+  <rect width="200" height="150" fill="white"/>
+  <image xlink:href="reader.svg" x="37" y="-8" width="126" height="126"/>
+  <!-- Native pixel outlines keep the wordmark reproducible without installed fonts. -->
+  <g transform="translate(22 106)" fill="black" fill-rule="evenodd" aria-label="Papergram">
+    <path id="P" d="M0 0H8.5Q17 0 17 7.5T8.5 15H4.5V22H0Z
+      M4.5 4V11H8.5Q12.5 11 12.5 7.5T8.5 4Z"/>
+    <path id="a" transform="translate(18)" d="M.5 10Q1.5 5 8 5Q15 5 15 11V22H11V20
+      Q9.5 22.5 5.5 22.5Q0 22.5 0 17.5Q0 13 6 12.5L11 12V11Q11 8.5 8 8.5Q5 8.5 4.5 10.5Z
+      M11 15L7 15.5Q4 16 4 17.5Q4 19.5 6.5 19.5Q11 19.5 11 15Z"/>
+    <path id="p" transform="translate(36)" d="M0 5.5H4V8Q6 5 9.5 5Q16.5 5 16.5 13.5
+      Q16.5 22.5 9.5 22.5Q6 22.5 4.5 20V28H0Z
+      M4.5 13.5Q4.5 8.5 8.5 8.5Q12 8.5 12 13.5Q12 19 8.5 19Q4.5 19 4.5 13.5Z"/>
+    <path id="e" transform="translate(54)" d="M16 15H4.5Q4.5 19 8.5 19Q11 19 12 17L16 18
+      Q14 22.5 8.5 22.5Q0 22.5 0 14Q0 5 8 5Q16 5 16 13Z
+      M4.5 12H12Q11.5 8.5 8 8.5Q5 8.5 4.5 12Z"/>
+    <path id="r" transform="translate(73)" d="M0 5.5H4V8.5Q5.5 4.5 10 5.5V10
+      Q4.5 8.5 4.5 14V22H0Z"/>
+    <path id="g" transform="translate(84)" d="M12 5.5H16.5V21Q16.5 28.5 8 28.5
+      Q2 28.5 .5 24L4.5 23Q5.5 25 8 25Q12 25 12 21V19Q10 21.5 7 21.5Q0 21.5 0 13.5
+      Q0 5 7 5Q10.5 5 12 8Z M4.5 13.5Q4.5 8.5 8 8.5Q12 8.5 12 13.5Q12 18 8 18Q4.5 18 4.5 13.5Z"/>
+    <use xlink:href="#r" x="30"/>
+    <use xlink:href="#a" x="96"/>
+    <path id="m" transform="translate(132)" d="M0 5.5H4V8Q5.5 5 9 5Q12.5 5 13.5 8
+      Q15.5 5 19 5Q25 5 25 11.5V22H20.5V12Q20.5 8.5 17.5 8.5Q14.5 8.5 14.5 12.5V22H10.5V12
+      Q10.5 8.5 7.5 8.5Q4.5 8.5 4.5 12.5V22H0Z"/>
+  </g>
+</svg>

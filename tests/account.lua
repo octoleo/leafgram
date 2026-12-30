@@ -8,7 +8,7 @@ local me = {_="user", id=tl.long("3"), self=true, first_name="Reader", last_name
 assert(not account.find(peers.index({users={other}})))
 local peer = account.find(peers.index({users={other,me}}))
 assert(account.title(peer) == "Reader Account" and peer.avatar.id == me.photo.photo_id)
-assert(account.title() == "LeafGram" and account.title({title="\n"}) == "LeafGram")
+assert(account.title() == "Papergram" and account.title({title="\n"}) == "Papergram")
 assert(utf8.len(account.title({title=("名"):rep(300)})) == 128)
 local fixture = dofile("tests/support/reader.lua")
 for _, pointer in ipairs({true, false}) do

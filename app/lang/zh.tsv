@@ -1,7 +1,7 @@
 Back	返回
 Back to cancel	按返回取消
 Cancel	取消
-Your chats, on paper.	纸上畅聊。
+Your chat on paper.	纸上畅聊。
 Telegram for Xteink	适用于 Xteink 的 Telegram
 Link with Telegram	关联 Telegram
 Unlock chats	解锁聊天
@@ -11,9 +11,8 @@ Scrolling · Normal	滚动 · 正常
 Scrolling · Reversed	滚动 · 反向
 Standby	待机同步
 Forget this reader	忘记此阅读器
-Lock LeafGram	锁定 LeafGram
+Lock Papergram	锁定 Papergram
 Test connection	测试连接
-LeafGram uses the Telegram API.	LeafGram 使用 Telegram API。
 Down shows older messages.	按下键查看较早的消息。
 Up shows older messages.	按上键查看较早的消息。
 Standby checks the unread count every ten minutes when enabled.	开启待机同步后，每十分钟检查一次未读数。
@@ -109,7 +108,7 @@ Telegram password	Telegram 密码
 Enter your two-step verification password.	请输入两步验证密码。
 Incorrect password. Try again.	密码错误，请重试。
 Sign-in unavailable	无法登录
-LeafGram could not start a secure Telegram connection.	LeafGram 无法与 Telegram 建立安全连接。
+Papergram could not start a secure Telegram connection.	Papergram 无法与 Telegram 建立安全连接。
 Try again	重试
 This build is missing its Telegram app credentials.	此版本缺少应用所需的 Telegram API 凭据。
 This reader cannot complete Telegram sign-in.	此阅读器无法完成 Telegram 登录。
@@ -198,3 +197,27 @@ Chat background changed	已更改聊天背景
 Auto-delete enabled	已开启自动删除
 Auto-delete disabled	已关闭自动删除
 Screenshot taken	已截屏
+App PIN	应用 PIN 码
+Set PIN	设置 PIN 码
+Enter PIN	输入 PIN 码
+Confirm PIN	确认 PIN 码
+Current PIN	当前 PIN 码
+New PIN	新 PIN 码
+Change PIN	更改 PIN 码
+Remove PIN	移除 PIN 码
+Remove PIN?	移除 PIN 码？
+You will no longer need a PIN to open chats.	以后打开聊天无需输入 PIN 码。
+Use 4 to 12 digits.	请输入 4 至 12 位数字。
+Enter the same PIN again.	请再次输入相同的 PIN 码。
+PINs do not match. Try again.	两次输入的 PIN 码不一致，请重试。
+Incorrect PIN. Try again.	PIN 码错误，请重试。
+Try again in {seconds} s.	请在 {seconds} 秒后重试。
+PIN unavailable	PIN 码不可用
+Unlock	解锁
+Save	保存
+PIN enabled	已启用 PIN 码
+PIN changed	已更改 PIN 码
+PIN removed	已移除 PIN 码
+Enter your PIN to open chats.	请输入 PIN 码以打开聊天。
+Enter your current PIN.	请输入当前 PIN 码。
+PIN required	需要 PIN 码

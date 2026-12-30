@@ -1,7 +1,7 @@
 Back	Wstecz
 Back to cancel	Wstecz, aby anulować
 Cancel	Anuluj
-Your chats, on paper.	Twoje czaty na papierze.
+Your chat on paper.	Twój czat na papierze.
 Telegram for Xteink	Telegram dla Xteink
 Link with Telegram	Połącz z Telegramem
 Unlock chats	Odblokuj czaty
@@ -11,9 +11,8 @@ Scrolling · Normal	Przewijanie zwykłe
 Scrolling · Reversed	Przewijanie odwrotne
 Standby	Tryb czuwania
 Forget this reader	Zapomnij czytnik
-Lock LeafGram	Zablokuj LeafGram
+Lock Papergram	Zablokuj Papergram
 Test connection	Test połączenia
-LeafGram uses the Telegram API.	LeafGram korzysta z API Telegrama.
 Down shows older messages.	W dół do starszych wiadomości.
 Up shows older messages.	W górę do starszych wiadomości.
 Standby checks the unread count every ten minutes when enabled.	W trybie czuwania liczba nieprzeczytanych wiadomości jest sprawdzana co 10 minut.
@@ -109,7 +108,7 @@ Telegram password	Hasło Telegramu
 Enter your two-step verification password.	Wpisz hasło do weryfikacji dwuetapowej.
 Incorrect password. Try again.	Nieprawidłowe hasło. Spróbuj ponownie.
 Sign-in unavailable	Logowanie niedostępne
-LeafGram could not start a secure Telegram connection.	LeafGram nie mógł nawiązać bezpiecznego połączenia z Telegramem.
+Papergram could not start a secure Telegram connection.	Papergram nie mógł nawiązać bezpiecznego połączenia z Telegramem.
 Try again	Spróbuj ponownie
 This build is missing its Telegram app credentials.	W tej wersji brakuje danych uwierzytelniających aplikacji dla Telegramu.
 This reader cannot complete Telegram sign-in.	Na tym czytniku nie można dokończyć logowania do Telegramu.
@@ -198,3 +197,27 @@ Chat background changed	Zmieniono tło czatu
 Auto-delete enabled	Włączono automatyczne usuwanie
 Auto-delete disabled	Wyłączono automatyczne usuwanie
 Screenshot taken	Wykonano zrzut ekranu
+App PIN	PIN aplikacji
+Set PIN	Ustaw PIN
+Enter PIN	Wpisz PIN
+Confirm PIN	Potwierdź PIN
+Current PIN	Obecny PIN
+New PIN	Nowy PIN
+Change PIN	Zmień PIN
+Remove PIN	Usuń PIN
+Remove PIN?	Usunąć PIN?
+You will no longer need a PIN to open chats.	Do otwierania czatów nie będzie już potrzebny PIN.
+Use 4 to 12 digits.	Użyj od 4 do 12 cyfr.
+Enter the same PIN again.	Wpisz ponownie ten sam PIN.
+PINs do not match. Try again.	Kody PIN różnią się. Spróbuj ponownie.
+Incorrect PIN. Try again.	Błędny PIN. Spróbuj ponownie.
+Try again in {seconds} s.	Spróbuj ponownie za {seconds} s.
+PIN unavailable	PIN niedostępny
+Unlock	Odblokuj
+Save	Zapisz
+PIN enabled	PIN włączony
+PIN changed	PIN zmieniony
+PIN removed	PIN usunięty
+Enter your PIN to open chats.	Wpisz PIN, aby otworzyć czaty.
+Enter your current PIN.	Wpisz obecny PIN.
+PIN required	Wymagany PIN

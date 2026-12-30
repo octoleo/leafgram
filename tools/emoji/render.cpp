@@ -1,6 +1,6 @@
 // Shape one UTF-8 cluster per line. Emit one unpacked 24 × 24 bit mask,
 // or an empty line for a missing glyph. Only the maintenance tool uses
-// these libraries. LeafGram on the reader draws packaged image tiles.
+// these libraries. Papergram on the reader draws packaged image tiles.
 #include <cairo-ft.h>
 #include <ft2build.h>
 #include FT_FREETYPE_H

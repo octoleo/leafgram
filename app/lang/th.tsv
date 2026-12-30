@@ -1,7 +1,7 @@
 Back	กลับ
 Back to cancel	กดย้อนกลับเพื่อยกเลิก
 Cancel	ยกเลิก
-Your chats, on paper.	แชตของคุณบนกระดาษ
+Your chat on paper.	แชตของคุณบนกระดาษ
 Telegram for Xteink	Telegram สำหรับ Xteink
 Link with Telegram	เชื่อมต่อ Telegram
 Unlock chats	ปลดล็อกแชต
@@ -11,9 +11,8 @@ Scrolling · Normal	เลื่อนแบบปกติ
 Scrolling · Reversed	เลื่อนแบบกลับทิศ
 Standby	โหมดสแตนด์บาย
 Forget this reader	ลืมเครื่องอ่านนี้
-Lock LeafGram	ล็อก LeafGram
+Lock Papergram	ล็อก Papergram
 Test connection	ทดสอบการเชื่อมต่อ
-LeafGram uses the Telegram API.	LeafGram ใช้ API ของ Telegram
 Down shows older messages.	กดลงเพื่อดูข้อความเก่า
 Up shows older messages.	กดขึ้นเพื่อดูข้อความเก่า
 Standby checks the unread count every ten minutes when enabled.	โหมดสแตนด์บายตรวจจำนวนข้อความที่ยังไม่อ่านทุก 10 นาที
@@ -109,7 +108,7 @@ Telegram password	รหัสผ่าน Telegram
 Enter your two-step verification password.	ป้อนรหัสผ่านสำหรับการยืนยันแบบสองขั้นตอน
 Incorrect password. Try again.	รหัสผ่านไม่ถูกต้อง โปรดลองอีกครั้ง
 Sign-in unavailable	ไม่สามารถเข้าสู่ระบบได้
-LeafGram could not start a secure Telegram connection.	LeafGram ไม่สามารถเชื่อมต่อกับ Telegram ได้อย่างปลอดภัย
+Papergram could not start a secure Telegram connection.	Papergram ไม่สามารถเชื่อมต่อกับ Telegram ได้อย่างปลอดภัย
 Try again	ลองอีกครั้ง
 This build is missing its Telegram app credentials.	เวอร์ชันนี้ไม่มีข้อมูลยืนยันตัวตนของแอปสำหรับ Telegram
 This reader cannot complete Telegram sign-in.	เครื่องอ่านนี้ไม่สามารถเข้าสู่ระบบ Telegram ให้เสร็จสมบูรณ์ได้
@@ -198,3 +197,27 @@ Chat background changed	เปลี่ยนพื้นหลังแชท�
 Auto-delete enabled	เปิดการลบอัตโนมัติแล้ว
 Auto-delete disabled	ปิดการลบอัตโนมัติแล้ว
 Screenshot taken	บันทึกภาพหน้าจอแล้ว
+App PIN	PIN ของแอป
+Set PIN	ตั้ง PIN
+Enter PIN	ป้อน PIN
+Confirm PIN	ยืนยัน PIN
+Current PIN	PIN ปัจจุบัน
+New PIN	PIN ใหม่
+Change PIN	เปลี่ยน PIN
+Remove PIN	ลบ PIN
+Remove PIN?	ลบ PIN หรือไม่
+You will no longer need a PIN to open chats.	คุณจะเปิดแชตได้โดยไม่ต้องป้อน PIN
+Use 4 to 12 digits.	ใช้ตัวเลข 4 ถึง 12 หลัก
+Enter the same PIN again.	ป้อน PIN เดิมอีกครั้ง
+PINs do not match. Try again.	PIN ไม่ตรงกัน โปรดลองอีกครั้ง
+Incorrect PIN. Try again.	PIN ไม่ถูกต้อง โปรดลองอีกครั้ง
+Try again in {seconds} s.	ลองอีกครั้งใน {seconds} วินาที
+PIN unavailable	ใช้ PIN ไม่ได้
+Unlock	ปลดล็อก
+Save	บันทึก
+PIN enabled	เปิดใช้ PIN แล้ว
+PIN changed	เปลี่ยน PIN แล้ว
+PIN removed	ลบ PIN แล้ว
+Enter your PIN to open chats.	ป้อน PIN เพื่อเปิดแชต
+Enter your current PIN.	ป้อน PIN ปัจจุบัน
+PIN required	ต้องใช้ PIN

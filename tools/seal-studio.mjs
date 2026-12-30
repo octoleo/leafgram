@@ -5,9 +5,9 @@ import {
 } from 'node:crypto';
 import { writeFileSync } from 'node:fs';
 
-const context = Buffer.from('LeafGram Studio v1', 'ascii');
+const context = Buffer.from('Papergram Studio v1', 'ascii');
 
-// Accept the value, or the matching line from leafgram.txt. Never evaluate
+// Accept the value, or the matching line from papergram.txt. Never evaluate
 // assignments or strip characters from inside a credential.
 function setting(env, name) {
   let value = (env[name] ?? '').trim();
@@ -21,21 +21,21 @@ function setting(env, name) {
 class ConfigurationError extends Error {}
 
 function registration(env) {
-  const id = setting(env, 'LEAFGRAM_API_ID');
-  const hash = setting(env, 'LEAFGRAM_API_HASH');
-  const vault = setting(env, 'LEAFGRAM_VAULT_KEY');
+  const id = setting(env, 'PAPERGRAM_API_ID');
+  const hash = setting(env, 'PAPERGRAM_API_HASH');
+  const vault = setting(env, 'PAPERGRAM_VAULT_KEY');
   const issues = [];
   if (!/^[1-9][0-9]{0,9}$/.test(id) || Number(id) > 0x7fffffff)
-    issues.push('LEAFGRAM_API_ID must be a positive decimal Telegram app ID.');
+    issues.push('PAPERGRAM_API_ID must be a positive decimal Telegram app ID.');
   if (!/^[0-9a-f]{32}$/i.test(hash))
-    issues.push('LEAFGRAM_API_HASH must be 32 hexadecimal characters.');
-  if (env.LEAFGRAM_VAULT_KEY && (!/^[0-9a-f]{64}$/i.test(vault) || /^0+$/.test(vault)))
-    issues.push('LEAFGRAM_VAULT_KEY must be 64 random hexadecimal characters.');
+    issues.push('PAPERGRAM_API_HASH must be 32 hexadecimal characters.');
+  if (env.PAPERGRAM_VAULT_KEY && (!/^[0-9a-f]{64}$/i.test(vault) || /^0+$/.test(vault)))
+    issues.push('PAPERGRAM_VAULT_KEY must be 64 random hexadecimal characters.');
   if (issues.length) throw new ConfigurationError(issues.join(' '));
   return Buffer.from([
-    'LEAFGRAM_API_ID=' + id,
-    'LEAFGRAM_API_HASH=' + hash.toLowerCase(),
-    'LEAFGRAM_VAULT_KEY=' + vault.toLowerCase(),
+    'PAPERGRAM_API_ID=' + id,
+    'PAPERGRAM_API_HASH=' + hash.toLowerCase(),
+    'PAPERGRAM_VAULT_KEY=' + vault.toLowerCase(),
     '',
   ].join('\n'), 'ascii');
 }
@@ -73,13 +73,13 @@ try {
   if (process.argv.length !== 3) throw new Error('Expected a new output filename');
   stage = 'Check the publisher settings.';
   plaintext = registration(process.env);
-  stage = 'Check LEAFGRAM_STUDIO_PUBLIC_KEY and the X25519 runtime.';
-  const envelope = seal(process.env.LEAFGRAM_STUDIO_PUBLIC_KEY, plaintext);
+  stage = 'Check PAPERGRAM_STUDIO_PUBLIC_KEY and the X25519 runtime.';
+  const envelope = seal(process.env.PAPERGRAM_STUDIO_PUBLIC_KEY, plaintext);
   stage = 'Cannot create a new output file. Check runner permissions and filename conflicts.';
   writeFileSync(process.argv[2], envelope, { flag: 'wx', mode: 0o600 });
 } catch (error) {
   // Only developer-authored messages are safe to emit in a public job.
-  console.error('Could not seal LeafGram configuration.', error instanceof ConfigurationError ? error.message : stage);
+  console.error('Could not seal Papergram configuration.', error instanceof ConfigurationError ? error.message : stage);
   process.exitCode = 1;
 } finally {
   plaintext?.fill(0);
