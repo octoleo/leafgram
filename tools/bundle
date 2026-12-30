@@ -71,12 +71,12 @@ while read -r digest module; do
     copy_file "$source_root/$module" "$module"
 done < tools/luagram.sha256
 (cd "$stage" && sha256sum --strict --quiet --check ../../tools/luagram.sha256)
-# Keep Papergram projections and the optional request deadline reviewable.
 # Apply only to the verified staging copy of the pinned release.
-for module in messages peers xtapp; do
+for module in messages peers xtapp tl; do
     patch --quiet --batch --forward --fuzz=0 -d "$stage" -p1 < "tools/patches/$module.patch"
 done
 "${LUA:-lua}" tools/package-schema.lua "$stage"
+"${LUA:-lua}" tools/package-loop.lua "$stage"
 
 # The credential-free test tree cannot be mistaken for an installable build.
 # Only the transport wrapping differs between local and GitHub builds.

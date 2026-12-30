@@ -1,0 +1,28 @@
+--- a/luagram/tl.lua
++++ b/luagram/tl.lua
+@@ -2,4 +2,9 @@
+ -- bytes in objects. Converting it via tonumber loses precision on XTApp.
+-local schema = require('luagram.schema')
+-local tl = {layer = schema.layer}
++local login = require('luagram.schema_login')
++local tl = {layer = login.layer}
++local function schema()
++    local rows = require('luagram.schema')
++    assert(rows.layer == tl.layer, 'mismatched Telegram layers')
++    return rows
++end
+ local function other_methods()
+@@ -86,1 +91,3 @@
++for _, line in ipairs(login) do descriptor(line) end
++
+ local function lookup_id(id)
+@@ -90,3 +97,3 @@
+     local pattern = '\n(' .. hex .. ' [^\n]+)'
+-    local row = schema[d // 4]:match(pattern) or other_methods()[d // 4]:match(pattern)
++    local row = schema()[d // 4]:match(pattern) or other_methods()[d // 4]:match(pattern)
+     assert(row, 'unknown TL constructor 0x' .. hex)
+@@ -109,3 +116,3 @@
+     assert(type(name) == 'string' and name:match('^[%w_.]+$'), 'missing TL constructor name')
+-    return find_name(schema, name) or find_name(other_methods(), name)
++    return find_name(schema(), name) or find_name(other_methods(), name)
+         or error('unsupported TL constructor ' .. name)

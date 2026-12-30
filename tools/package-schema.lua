@@ -12,10 +12,32 @@ local function write(path, content)
     assert(file:close())
 end
 
+-- Prime the existing TL descriptor cache for the first QR exchange. Keep
+-- the same rows in the full schema for ordinary lookups after cache eviction.
+local function login_rows(schema)
+    local wanted = {
+        invokeWithLayer = true, initConnection = true,
+        ["auth.exportLoginToken"] = true, ["auth.loginToken"] = true,
+    }
+    local rows = {("return {layer = %d,\n"):format(schema.layer)}
+    for i = 0, 63 do
+        for line in schema[i]:gmatch("[^\n]+") do
+            local name = line:match("^%x+ ([%w_.]+) ")
+            if wanted[name] then
+                rows[#rows + 1] = ("    %q,\n"):format(line)
+                wanted[name] = nil
+            end
+        end
+    end
+    assert(not next(wanted), "missing login declaration in pinned schema")
+    write(root .. "/luagram/schema_login.lua", table.concat(rows) .. "}\n")
+end
+
 local function split(name)
     local module = "luagram." .. name
     local path = root .. "/luagram/" .. name
     local schema = assert(loadfile(path .. ".lua", "t", {}))()
+    if name == "schema" then login_rows(schema) end
     local index = {
         "-- Generated from the pinned LuaGram schema by tools/package-schema.lua.\n",
         ("local rows = {layer = %d}\n"):format(schema.layer),

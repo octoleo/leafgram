@@ -125,7 +125,7 @@ on_leave(ctx)
 -- XTApp wakes saved Wi-Fi on the first request, even with the radio off.
 -- Exercise the real entry point through to ctx.net without waiting for a tap.
 package.loaded.app_registration = {dc = 2, api_id = 123, api_hash = ("a"):rep(32)}
-function ctx.device:radios() return {wifi_on = false, wifi_connected = false} end
+function ctx.device:radios() error("Wi-Fi wake must use the first request") end
 ctx.net.websocket = function() error("WebSocket before HTTPS completed") end
 on_load(ctx)
 see("Sign in")
