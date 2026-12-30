@@ -18,6 +18,20 @@ function M.targets(page, f)
         local y = top + span * (i-1) // capacity
         targets[i] = {x = f.x + 8, y = y, w = f.w - 16, h = top + span * i // capacity - y}
     end
+    local compose = page.actions[rows + 1]
+    if compose and compose.icon == "new_chat" then
+        -- The empty inbox defaults to a large, centered primary action.
+        -- With conversations, the header owns a separate hit target so
+        -- paging and settings keep their usual footer widths on Classic.
+        rows = rows + 1
+        if page.rows == 0 then
+            local width = f.w * 3 // 4
+            targets[rows] = {x=f.x + (f.w-width)//2, y=f.y + f.h//2 - header//2, w=width, h=header}
+        else
+            local width = math.min(176*scale//100, f.w*2//5)
+            targets[rows] = {x=f.right-width-12, y=f.y+7, w=width, h=header-14}
+        end
+    end
     local count = #page.actions - rows
     for i = 1, count do
         local width = (f.w - 16) // count
@@ -78,8 +92,11 @@ function M.draw(ctx, g, page, focus, f, line)
     local mid, radius = f.y + page.bar // 2, page.account_size // 2
     face(ctx, g, page.account_avatar, f.x + 20 + radius, mid, radius, "private")
     local x = f.x + 36 + 2 * radius
-    line(g, ctx.fonts.medium, x, f.y, f.right - x - 64, page.bar, page.title, {bold = true})
-    glyph(g, "plane", f.right - 34, mid, 30)
+    local compose = page.actions[page.rows + 1]
+    local header_action = page.rows > 0 and compose and compose.icon == "new_chat"
+    local right = header_action and page.targets[page.rows+1].x - 6 or f.right - 64
+    line(g, ctx.fonts.medium, x, f.y, right - x, page.bar, page.title, {bold = true})
+    if not header_action then glyph(g, "plane", f.right - 34, mid, 30) end
     g:line(f.x + 16, f.y + page.bar, f.right - 16, f.y + page.bar, {line_width = 2})
     g:line(f.x + 16, page.footer, f.right - 16, page.footer, {line_width = 2})
     if page.body then line(g, ctx.fonts.medium, f.x + 18, mid + 74, f.w - 36, 50, page.body, {align="center"}) end
@@ -87,6 +104,12 @@ function M.draw(ctx, g, page, focus, f, line)
         local r = page.targets[i]
         if i <= page.rows then
             row(ctx, g, page, r, item, i == focus, line, i < page.rows)
+        elseif item.icon == "new_chat" then
+            local active = focus == i or (page.rows == 0 and focus == 0)
+            if not active then
+                g:rect(r.x+4, r.y+6, r.w-8, r.h-12, {radius=12, line_width=2})
+            end
+            navigation(ctx, g, r, item, active, line)
         else
             navigation(ctx, g, r, item, i == focus, line)
         end

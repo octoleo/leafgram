@@ -190,10 +190,19 @@ function M.open(ctx, ui, client, home, settings, receiver, on_ready, dashboard)
             end
             if dashboard and not cursor then dashboard:update(page.items, actions, page.next_page) end
             local rows = #actions
+            -- Keep contacts off the launch path. Closing the picker restores
+            -- this exact inbox page, including its scroll and refresh target.
+            local visible
+            local function new_chat()
+                local function back() ui:show(visible) end
+                local function select(peer) history({peer = peer, read_id = 0}) end
+                require("contacts").open(ctx, ui, client, read_page, back, select)
+            end
+            add(actions, tr("New chat"), new_chat, "new_chat")
             if page.next_page then add(actions, tr("More"), function() inbox(page.next_page) end, "more") end
             add(actions, cursor and tr("First") or tr("Refresh"), function() inbox() end, cursor and "first" or "refresh")
             if settings then add(actions, tr("Settings"), function() settings(function() inbox(cursor) end) end, "settings") end
-            local visible = ui:show({label = label, title = profile.title(account), account = account,
+            visible = ui:show({label = label, title = profile.title(account), account = account,
                 actions = actions, back = home,
                 list = "chats", rows = rows, more = page.next_page and function() inbox(page.next_page) end,
                 dc = client.dc, avatar = function(target, peer, done)

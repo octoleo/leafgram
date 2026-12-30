@@ -239,3 +239,17 @@ Latest message	最新のメッセージ
 Widget previews	ウィジェットのプレビュー
 Show the latest message on the dashboard? Xteink saves this text outside Papergram.	ダッシュボードに最新のメッセージを表示しますか？ Xteink はこのテキストを Papergram の外に保存します。
 Enable previews	プレビューを有効にする
+New chat	新規チャット
+Loading contacts…	連絡先を読み込み中…
+Search contacts	連絡先を検索
+Name or @username	名前または @username
+No Telegram contacts yet.	Telegram の連絡先はまだありません。
+No matching contacts.	一致する連絡先がありません。
+All contacts	すべての連絡先
+Previous	前へ
+Next	次へ
+Could not load contacts.	連絡先を読み込めませんでした。
+Lookup @username	@username で検索
+Enter a Telegram username.	Telegram のユーザー名を入力してください。
+No available user found.	チャットできるユーザーが見つかりません。
+Open chat	チャットを開く

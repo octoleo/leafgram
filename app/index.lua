@@ -265,7 +265,7 @@ function settings(resume)
     add(tr("Back to chats"), "back", inbox)
     ui:show({title = tr("Settings"), actions = actions, back = inbox, menu = true, settings = true,
         body = (ctx.state.reverseScroll and tr("Down shows older messages.") or tr("Up shows older messages.")) ..
-            " " .. tr("Standby checks the unread count every ten minutes when enabled.")})
+            (#actions < 8 and " " .. tr("Standby checks the unread count every ten minutes when enabled.") or "")})
 end
 
 function home()
