@@ -1,43 +1,40 @@
 # LeafGram on Xteink
 
-## One login for the reader
+## What blocks a fresh sign-in
 
-The same package runs offline when empty and switches to Telegram when paired. The maintainer registers one application and uses [the private setup tool](development.md) to prepare fresh, signed-out keys for a trusted reader. These keys are independent of the account. A QR on the reader authorizes the account. Reader users do not register their own Telegram applications.
+**Sign in** and **Check connection** each send Telegram's public `req_pq_multi` request and check the reply type, length, random nonce and production RSA fingerprint. This is the first exchange in [MTProto authorization key creation](https://core.telegram.org/mtproto/auth_key). LeafGram stops there. The remaining exchange must establish and verify a fresh key on the reader for each required Telegram data center.
 
-1. **Application credentials** are required for [auth.exportLoginToken](https://core.telegram.org/method/auth.exportLoginToken). The local tool encrypts them in the transfer. Embedding secrets in a package, including through a Studio secret input, would expose them to someone who could inspect the package.
-2. **Transport setup** uses an in-memory Telethon session per data center on the computer. The reader can handle a [QR migration](https://core.telegram.org/api/qr-login) without transferring a second file. A standard LGD2 transfer holds five unique connection keys. Legacy LGD1 files carry one key and cannot follow a redirection to another data center.
-3. **Account authorization** is [associated with the transport key](https://core.telegram.org/api/auth). A successful scan can grant it immediately. On `SESSION_PASSWORD_NEEDED`, the reader pauses all requests and records the pending data center with the transfer's public nonce. The local helper uses Telethon's [SRP implementation](https://core.telegram.org/api/srp) on the selected key and disconnects. The reader then requires Telegram to return exactly one valid self user before sealing and reading back the vault. The app removes the unchanged transfer from the card only after this succeeds. Delete the computer copy too. A QR or local button press alone never establishes authorization.
+A [Telegram login QR](https://core.telegram.org/api/qr-login) needs that key and the app's Telegram registration. The intended flow starts with **Sign in**, displays a short-lived code and lets the user approve the reader in Telegram on their phone. If Telegram requests [two-step verification](https://core.telegram.org/api/srp), the reader must complete it before opening **Chats**. The public build has no embedded credentials. Native sign-in with and without a password remains unverified.
 
-This pairing method still requires a computer. Consumer distribution needs a trusted way to create transport keys, protect the application credentials and perform two-step verification without directing a reader owner to a terminal. Both Telegram verification branches require a live test. The checked-in tests use simulated Telegram replies.
+## Connecting to production
 
-## On the device
+[Telegram specifies](https://core.telegram.org/mtproto/transports#tls-uri-format) a hostname for HTTPS and secure WebSocket connections on port 443. The raw TCP address published for DC 2 is `149.154.167.50:443`. XTApp exposes HTTPS and WebSockets, so LeafGram uses Telegram’s `venus.web.telegram.org` endpoint. DNS can return a different address. Data center selection follows the Telegram hostname mapping. The app uses production paths only.
 
-After login or unlock, the reader opens **Chats**. It sorts dialogs by the last message date, merging pinned chats by date too. It takes the last message preview from the existing dialogs response. It skips previews for protected chats, expiring content and live broadcasts. Each request uses the LuaGram XTApp adapter with a 64 KiB request limit and a 128 KiB response limit. The adapter checks the clock, HTTP status and incomplete replies.
+1. Send the public `req_pq_multi` packet over HTTPS. A valid response selects HTTPS for that data center.
+2. On an HTTP 403 or 404, timeout, I/O error or invalid frame, try a new public challenge through Telegram’s secure binary WebSocket at `/apiws`. Both addresses belong to Telegram. LeafGram adds no proxy. XTApp Studio can forward requests through its own infrastructure.
+3. For both transports, require a matching nonce and a correctly framed list that includes the production key identifier `d09d1d85de64fd85`. The public key in the test fixture matches [TDLib’s production key](https://github.com/tdlib/td/blob/master/td/telegram/net/PublicRsaKeySharedMain.cpp). This selects a known public key. It does not prove possession of its private counterpart or create a session.
+4. The foreground adapter selects a route with the public request before sending an encrypted operation. Never replay a private request on another transport after an ambiguous failure. Changing DC discards the old route.
 
-The inbox shows five chats at a time. **More** or a swipe up loads the next page. **First** returns to the newest page. Conversations open on the newest message and fetch history five messages at a time. The reader keeps up to 256 page offsets in memory so it can return to newer messages without caching whole conversations. Beyond that window, the final step forward jumps to the latest page. The device font determines line breaks and how much fits. Drawing the last part of an incoming message schedules a read receipt. Telegram may mark earlier messages in that chat as read too.
+Studio returned HTTP 404 to a binary POST. Two independent echo checks using an unrelated fixed 40-byte pattern each reported 80 bytes. A WSS request from Studio returned a valid production response. The echo result describes the tested simulator route only. It does not establish how physical readers send binary requests or where the simulator forwards them.
 
-Private chats and groups have a message field fixed below the conversation. On the Pro, the keyboard docks below it. The Classic uses a full-screen system picker with a short excerpt of the selected message in its title. The limit is 256 UTF-8 bytes. Confirming text saves a draft on the current screen. Only the send arrow or a separate OK sends it. Leaving the chat discards the draft. An unconfirmed send is never retried automatically. Check the conversation before sending again.
+## Session storage and standby
 
-For supported media, select the message to show a QR link to Telegram. Protected and disappearing media have no links. Grayscale photo previews, live broadcast channel reading, typing updates and durable update reconciliation are future work. [Telegram's terms](https://core.telegram.org/api/terms) require sponsored messages before enabling live channel content.
+The session format uses AES-256-GCM with a fresh nonce for each write. The vault requires a separate key. XTApp isolates private files from other apps, but its documented API leaves key storage to the app. Saving the key beside the session would expose both to anyone with a copy of the storage card. Secure unattended restore remains unresolved.
 
-The reader stores only an AES-256-GCM encrypted LuaGram session in private storage. Each write uses a new random 12-byte nonce. The unlock key stays outside the file. Saved sessions reopen without a new Telegram scan if still valid. **Forget this reader** erases local state only. Revoke the authorization separately from **Devices** on Telegram, especially after losing a reader.
+Standby needs a protected way to open the session during a network-enabled lock-screen wake. The scheduler targets one unread-count check every ten minutes on eligible devices. Standby stays off without secure session access. See the [XTApp contract](https://github.com/linchuanXu/xtapp-studio-mcp-intl/blob/main/knowledge/index.json), sections 9, 15 and 26.
 
-## Receiving messages
+## Chat behavior under test
 
-The active inbox and the newest conversation page request a fresh Telegram slice every 12 seconds when idle. Requests share one queue. An unchanged response does not repaint the screen. A draft, keyboard, quote or older page suspends automatic scrolling. Errors increase the delay up to a minute, with longer Telegram flood waits honored. Revocation stops polling and offers local session removal. This is foreground refresh, without a durable update history.
+The inbox orders chats by latest message date, including pinned chats. The inbox and conversations fetch five entries at a time. The newest page refreshes every 12 seconds when idle. Scrolling through older messages, quoting or drafting prevents automatic jumps. Drawing the last part of an incoming message schedules a read receipt.
 
-## Standby
+- **Touch controls** — Tap a chat and swipe down for older messages or up for newer ones. Tap the message field to compose, or select a text bubble to reply to it. The send arrow submits the draft.
+- **Classic controls** — Use the directional keys and OK to open a chat. Left selects the bottom message for a reply. OK opens the text picker. Confirm the draft, then press OK to send or Right to edit.
+- **Limits** — Text is limited to 256 UTF-8 bytes. An unconfirmed send is never retried automatically. Supported media can link to Telegram by QR. Broadcast channel history and grayscale photo previews remain unavailable.
 
-The app cannot run a permanent background process. A network-enabled lock screen starts with fresh memory on each eligible wake. After user consent, the design requests one unread count every ten minutes. The host reconnects saved Wi-Fi and powers down after drawing. Only the count, time and retry state are persisted in app state. A count can reveal activity. No message text appears on the lock screen.
+## Live checks before release
 
-The documented platform lacks a protected unattended key store. LeafGram therefore keeps standby off. The scheduler and consent paths run against simulated wakes in tests. Saving the key alongside the encrypted session would expose the account if the storage card were copied.
+1. Start with a clean install and verify the reader creates a new key, renews expired QR codes and handles a data center change. Use dedicated accounts with and without two-step verification. Confirm the correct account opens.
+2. Verify recent chats against a second Telegram client. Send and receive a reply, check read status, interrupt a send and reconnect. Confirm restart restores the session and revocation stops further access.
+3. Exercise each target device with its own controls. Measure memory use, response time and battery drain. Once secure standby is available, verify timer wakes, network recovery, backoff and opt-out on hardware.
 
-The host may suppress wakes below 20% battery off charge, after three consecutive connection failures or under a reading cover. The scheduler backs off after errors and respects Telegram flood waits. On unlock, opening the inbox fetches fresh dialogs. A count check cannot substitute for reconciling missed edits, reads and deletes.
-
-## Qualification before release
-
-- On Pro, Classic, Neo, X6 and Ultra with compatible Gancao firmware, verify the launcher, focus, touch, keyboard, clock and Wi-Fi recovery. Measure peak memory and elapsed time for a real dialogs page and a compressed response.
-- On a dedicated account, verify a scan, expired code, DC migration, two-step verification, restart, revocation and removal. Exercise text replies, read status and an interrupted send. Check that errors and logs disclose no private data.
-- After a secure wake provider exists, select the lock screen explicitly and observe two timed wakes, an unavailable network, backoff, low battery, opening the cover and opt-out. Measure battery drain on hardware.
-
-See the [XTApp API contract](https://github.com/linchuanXu/xtapp-studio-mcp-intl/blob/main/knowledge/index.json), sections 1–4, 9, 14–15, 26–29 and appendix D, and [LuaGram's XTApp adapter](https://github.com/octoleo/luagram/blob/v0.1.0/docs/xtapp.md). The [private developer procedure](development.md) is for controlled testing only.
+The [offline tests](development.md) cover these components in isolation. They cannot establish live account access or physical device behavior.

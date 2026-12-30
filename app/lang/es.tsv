@@ -3,12 +3,8 @@ Back to cancel	Volver para cancelar
 Cancel	Cancelar
 Your chats, on paper.	Tus chats, en papel.
 Telegram for Xteink	Telegram para Xteink
-Open preview	Ver demo
-Preview	Demo
-Exit preview	Salir
 Link with Telegram	Vincular Telegram
 Unlock chats	Desbloquear chats
-Unlock code	Código de acceso
 Settings	Ajustes
 Back to chats	Volver a chats
 Scrolling · Normal	Desplazamiento normal
@@ -21,7 +17,6 @@ Test connection	Probar conexión
 LeafGram uses the Telegram API.	LeafGram usa la API de Telegram.
 Down shows older messages.	Abajo para ver mensajes anteriores.
 Up shows older messages.	Arriba para ver mensajes anteriores.
-Preview replies stay here until you exit.	Las respuestas se borran al salir de la demo.
 Standby checks the unread count every ten minutes when enabled.	En reposo, se cuentan los mensajes sin leer cada 10 minutos.
 
 Private chat	Chat privado
@@ -34,7 +29,6 @@ You	Tú
 {days}d	{days}d
 Disappearing message	Mensaje temporal
 Could not load	Error al cargar
-Check Wi-Fi and try again. If your session expired, link this reader again.	Comprueba el wifi y vuelve a intentarlo. Si la sesión caducó, vincula de nuevo el lector.
 QR unavailable	QR no disponible
 Open the chat on your phone.	Abre el chat en el móvil.
 Open in Telegram	Abrir en Telegram
@@ -88,43 +82,54 @@ Could not refresh	Error al actualizar
 Could not save update	No se guardó el recuento
 {count} unread	Sin leer {count}
 Last update {time}	Actualizado a las {time}
-A sleeping reader needs secure access to its session. This build keeps the key off the reader and refreshes chats when you unlock.	En reposo se necesita acceso seguro a la sesión. La clave no se guarda en el lector. Los chats se actualizan al desbloquear.
+Standby needs secure access to the saved session.	El modo de espera necesita acceso seguro a la sesión guardada.
 Check lock screen	Revisa el bloqueo
 Could not clear the saved count. Check storage and try again.	No se eliminó el recuento. Revisa el almacenamiento y vuelve a intentarlo.
 
 Checking Telegram…	Comprobando Telegram…
 Contacting Telegram over Wi-Fi. No account or messages are needed.	Conectando con Telegram por wifi. No se necesitan cuenta ni mensajes.
 Telegram responded	Telegram respondió
-This reader reached Telegram directly and received a matching response. No login was attempted.	El lector recibió la respuesta esperada directamente de Telegram. No se intentó iniciar sesión.
+Telegram returned a matching response. No login was attempted.	Telegram devolvió la respuesta esperada. No se intentó iniciar sesión.
+Telegram replied. This build cannot finish the key exchange.	Telegram respondió. Esta versión no puede completar el intercambio de claves.
+Secure WebSocket request failed.	Falló la solicitud a través de la conexión WebSocket segura.
 Check the clock	Comprueba el reloj
 Set the reader’s date and time and try again.	Ajusta la fecha y hora del lector y vuelve a intentarlo.
 Could not connect	Error de conexión
-Check your saved Wi-Fi network and try again.	Comprueba la red wifi guardada y vuelve a intentarlo.
+Telegram request failed	Error en la solicitud a Telegram
+HTTP status {status}	Estado HTTP {status}
+The Telegram response was incomplete or invalid.	La respuesta de Telegram estaba incompleta o no era válida.
+The request timed out.	Se agotó el tiempo de espera de la solicitud.
+The reader reported no network.	El lector indica que no hay conexión de red.
+The reader is busy. Try again.	El lector está ocupado. Inténtalo de nuevo.
+The reader could not complete the HTTPS request.	El lector no pudo completar la solicitud HTTPS.
 Check the date and time on your reader.	Comprueba la fecha y hora del lector.
 No connection	Sin conexión
 Retry	Reintentar
-Reconnect to Wi-Fi and try again.	Vuelve a conectarte al wifi e inténtalo de nuevo.
 New messages	Mensajes nuevos
+
+Sign in	Iniciar sesión
+Telegram password	Contraseña de Telegram
+Enter your two-step verification password.	Introduce tu contraseña de verificación en dos pasos.
+Incorrect password. Try again.	Contraseña incorrecta. Inténtalo de nuevo.
+Sign-in unavailable	Inicio de sesión no disponible
+LeafGram could not start a secure Telegram connection.	LeafGram no pudo establecer una conexión segura con Telegram.
+Try again	Reintentar
+This build is missing its Telegram app credentials.	A esta versión le faltan las credenciales de la aplicación para Telegram.
+This reader cannot complete Telegram sign-in.	Este lector no puede completar el inicio de sesión en Telegram.
+This reader cannot protect a saved session.	Este lector no puede proteger una sesión guardada.
+Signed out	Sesión cerrada
+Check Telegram Devices and remove this sign-in.	Abre Dispositivos en Telegram y cierra esta sesión.
 
 Session expired	Sesión caducada
 Remove the local session, then link this reader again.	Borra la sesión local y vuelve a vincular el lector.
-The development reader needs a new transport key for data center {dc}.	El lector de prueba necesita otra clave de transporte para el centro de datos {dc}.
-The private development file is missing from this reader.	Falta el archivo privado de desarrollo en el lector.
 Telegram could not confirm the sign-in. Try again.	Telegram no pudo confirmar el acceso. Inténtalo de nuevo.
-Check the unlock code and try again. A damaged file also prevents access.	Comprueba el código y vuelve a intentarlo. Un archivo dañado también impide el acceso.
 Could not link	Error al vincular
-Check Wi-Fi and try again. If you already scanned a code, check Devices in Telegram.	Comprueba el wifi y vuelve a intentarlo. Si ya escaneaste el código, revisa Dispositivos en Telegram.
 Requesting a fresh code…	Solicitando otro código…
-Finish on your computer	Termina en el PC
-Run tools/confirm on your computer for data center {dc}. Then choose Continue.	Ejecuta tools/confirm en el ordenador para el centro de datos {dc}. Luego elige Continuar.
 Continue	Continuar
-Finish setup	Completar ajustes
+Check connection	Comprobar conexión
 On your phone, open Telegram.\nGo to Settings, then Devices.\nChoose Link Desktop Device and scan.	Abre Telegram en el móvil.\nAjustes → Dispositivos.\nVincula un equipo y escanea el código.
 
 Session not saved	Sesión no guardada
-Revoke the new session under Telegram’s Settings and Devices. Remove any remaining development file.	Cierra la nueva sesión en Telegram, en Ajustes → Dispositivos. Borra los archivos de desarrollo restantes.
-Remove development file	Borra el archivo de prueba
-Delete leafgram.dev from this reader before opening the saved session.	Borra leafgram.dev del lector antes de abrir la sesión guardada.
 Could not remove session	No se eliminó la sesión
 Check reader storage and try again.	Revisa el almacenamiento del lector e inténtalo de nuevo.
 Session removed	Sesión eliminada
@@ -132,22 +137,3 @@ Revoke this reader in Telegram under Settings and Devices.	Elimina el lector en 
 Forget this reader?	¿Olvidar este lector?
 Delete the encrypted session and unread count from this reader. To revoke access on Telegram, remove this device in Telegram’s Devices menu too.	Se borran la sesión cifrada y el recuento de no leídos del lector. Para quitar el acceso, elimina el lector también en Dispositivos de Telegram.
 Remove local session	Borrar sesión local
-
-Weekend walks	Paseos de fin de semana
-The reading room	La sala de lectura
-I saved your place in the book. Look for the pressed leaf on page 47.	Te marqué la página. Busca la hoja prensada en la página 47.
-Did I leave my bookmark at your place?	¿Dejé mi marcapáginas en tu casa?
-The jacarandas are flowering again.	Las jacarandas vuelven a florecer.
-Under the trees by the gate?	¿Bajo los árboles de la entrada?
-How about the garden this time?	¿Qué tal en el jardín esta vez?
-Where shall we meet?	¿Dónde quedamos?
-I have your book. I’ll bring it this afternoon.	Tengo tu libro. Te lo llevo esta tarde.
-Meet at the trailhead at six? We should catch the sunrise over Windhoek.	¿A las seis al inicio del sendero? Veremos amanecer sobre Windhoek.
-The ridge trail is open.	El sendero de la cresta está abierto.
-I’ll bring coffee for everyone.	Llevaré café para todos.
-This week’s question\n\nWhich book felt completely different the second time you read it?	Pregunta de la semana\n\n¿Qué libro te pareció otro al releerlo?
-Our next meeting is at the library on Saturday at ten.	Nos vemos el sábado a las diez en la biblioteca.
-Found the map! I’ll bring it tomorrow.	¡Encontré el mapa! Lo llevo mañana.
-Do you still have that old trail map?	¿Aún tienes el mapa viejo de senderos?
-Packing list\n\nWater, hat, binoculars, coffee and a spare mug.	Lista de equipaje\n\nAgua, gorra, prismáticos, café y una taza extra.
-Unknown preview chat	Chat de demo desconocido

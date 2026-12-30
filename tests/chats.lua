@@ -1,55 +1,83 @@
 local fixture = dofile("tests/support/reader.lua")
-local t = fixture(false, true)
-assert(t.page.label == "Preview" and t.page.rows == 5)
-assert(t.page.actions[1].detail == "1" and t.page.actions[1].subtitle:find("saved your place"))
+local chats = require("chats")
+assert(not package.searchpath("sample", "dist/leafgram/?.lua"), "Sample chats were packaged")
+assert(not pcall(chats.open, {}, {}, nil), "Inbox opened without a client")
+
+-- A failed Telegram request must leave the reader on the error page.
+local failed = fixture(true)
+failed:finish("request", nil)
+assert(failed:draw():find("Could not load") and not failed.page.rows and not failed.pending)
+failed:key("back")
+assert(failed.closed)
+
+-- Both readers exercise the same asynchronous dialog, history and send
+-- callbacks. No reply is shown until the server returns the new history.
+local alice = {kind = "user", title = "Alice", id = "1"}
+local group = {kind = "chat", title = "Group A", id = "2"}
+local news = {kind = "channel", broadcast = true, title = "News", id = "3"}
+local incoming = {id = 42, kind = "text", text = "See you at six?", from = alice}
+local outgoing = {id = 43, kind = "text", text = "Yes, thanks!", outgoing = true}
+local history = {items = {incoming, {id = 41, kind = "text", text = "Next meeting"}}}
+
+local t = fixture(true)
+assert(t.pending.method == "request" and t.pending[1]._ == "messages.getDialogs")
+t:finish("request", {items = {{peer = alice}, {peer = group, latest = incoming, unread = 1}, {peer = news}}})
+assert(t.page.label == "LeafGram" and t.page.rows == 3)
+assert(t.page.actions[2].detail == "1" and t.page.actions[2].subtitle == "Alice · See you at six?")
 t:tap("Settings")
 t.resume()
-t:tap("Weekend walks")
+t:tap("Group A")
+assert(t.pending[1] == group)
+t:finish("history", history)
 local rendered = t:draw()
-assert(rendered:find("trailhead") and rendered:find("coffee"))
+assert(rendered:find("See you") and rendered:find("Next meeting"))
 t:tick()
+t:finish("read", true)
 t:touch(120, 744)
-t:type("See you there!")
-rendered = t:draw()
-assert(rendered:find("trailhead") and t.draft == "See you there!")
+t:type(outgoing.text)
+assert(t:draw():find("See you") and t.draft == outgoing.text)
 t:touch(423, 402)
-assert(t:draw():find("See you there!") and not t.pending)
+assert(t.pending.method == "send" and t.pending[1] == group and t.pending[2] == outgoing.text)
+t:finish("send", true)
+t:finish("history", {items = {outgoing, incoming}})
+assert(t:draw():find(outgoing.text, 1, true) and not t.pending)
 t:touch(100, 230, "swipe_down")
-assert(not t:draw():find("See you there!"))
+assert(not t:draw():find(outgoing.text, 1, true))
 t:touch(100, 230, "swipe_up")
-assert(t:draw():find("See you there!"))
+assert(t:draw():find(outgoing.text, 1, true))
 t.state.reverseScroll = true
 t:key("down")
-assert(not t:draw():find("See you there!"))
+assert(not t:draw():find(outgoing.text, 1, true))
 t:key("up")
 t:key("back")
-assert(t.page.actions[1].text == "Weekend walks" and t.page.actions[1].subtitle == "You · See you there!")
-t:tap("The reading room")
-assert(t:draw():find("Read%-only channel"))
-t:touch(130, 740)
-assert(not t.options)
+t:finish("request", {items = {{peer = group, latest = outgoing}, {peer = alice}, {peer = news}}})
+assert(t.page.actions[1].text == "Group A" and t.page.actions[1].subtitle == "You · " .. outgoing.text)
+t:tap("News")
+assert(t:draw():find("Broadcast channel") and not t.pending)
 t:key("back")
-t:tap("Exit preview")
+t:finish("request", {items = {}})
+assert(t:draw():find("No chats on this page."))
+t:key("back")
 assert(t.closed)
 
 -- Classic can compose in one key press and sends only on explicit OK.
-t = fixture(false, false)
+t = fixture(false)
+t:finish("request", {items = {{peer = alice, read_id = incoming.id}}})
 t:key("ok")
+t:finish("history", history)
 t:draw()
 t:key("ok")
-assert(t.title:find("saved your place"))
-t.submit("I found it")
-assert(t:draw():find("OK to send"))
+assert(t.title == incoming.text)
+t.submit(outgoing.text)
+assert(t:draw():find("OK to send") and not t.pending)
 t:key("ok")
-assert(t:draw():find("I found it"))
+assert(t.pending[1] == alice and t.pending[2] == outgoing.text)
+t:finish("send", true)
+t:finish("history", {items = {outgoing, incoming}})
+assert(t:draw():find(outgoing.text, 1, true))
 t:key("back")
-assert(t.page.actions[1].subtitle == "You · I found it")
-local demo = require("sample").new(1700000000)
-local second = demo.dialogs().items[2].peer
-local sent = demo.send(second, "Hello", 2)
-assert(demo.dialogs().items[1].peer == second and sent.reply_to == 2)
-for i = 1, 25 do demo.send(second, tostring(i)) end
-assert(#demo.history(second).items == 20 and demo.history(second).items[1].text == "25")
+t:finish("request", {items = {{peer = alice, latest = outgoing}}})
+assert(t.page.actions[1].subtitle == "You · " .. outgoing.text)
 
 -- Network submissions are serialized with read receipts. Tapping a bubble
 -- targets a specific reply. Tapping the field alone sends a plain message.
@@ -60,7 +88,7 @@ local batch = {before = 5, items = {
     {id = 7, kind = "photo", text = "PRIVATE_ERROR", media = {ttl_seconds = 5}},
     {id = 5, kind = "text", text = "Earlier message"},
 }}
-t = fixture(true, true)
+t = fixture(true)
 t:finish("request", dialogs)
 t:tap("Alice")
 t:finish("history", batch)
@@ -98,7 +126,7 @@ t:key("back")
 t:finish("request", dialogs)
 assert(t.closed and not t.timer)
 
-t = fixture(true, false)
+t = fixture(false)
 t:finish("request", dialogs)
 t:key("ok")
 t:finish("history", {items = {{id = 12, kind = "text", text = ("語"):rep(400)}}})
@@ -109,7 +137,7 @@ assert(t.pending.method == "request" and not t.overlap)
 
 -- A foreground refresh is silent, redraws actual changes and never replaces
 -- the visible page while the user is scrolling, quoting or writing.
-t = fixture(true, true)
+t = fixture(true)
 t:finish("request", dialogs)
 t:tap("Alice")
 t:finish("history", batch)

@@ -3,12 +3,8 @@ Back to cancel	Tillbaka för att avbryta
 Cancel	Avbryt
 Your chats, on paper.	Dina chattar på papper.
 Telegram for Xteink	Telegram för Xteink
-Open preview	Visa förhandsvy
-Preview	Förhandsvy
-Exit preview	Avsluta
 Link with Telegram	Anslut Telegram
 Unlock chats	Lås upp chattar
-Unlock code	Upplåsningskod
 Settings	Val
 Back to chats	Till chattarna
 Scrolling · Normal	Normal rullning
@@ -21,7 +17,6 @@ Test connection	Testa anslutning
 LeafGram uses the Telegram API.	LeafGram använder Telegrams API.
 Down shows older messages.	Ned visar äldre meddelanden.
 Up shows older messages.	Upp visar äldre meddelanden.
-Preview replies stay here until you exit.	Svaren försvinner när du stänger förhandsvyn.
 Standby checks the unread count every ten minutes when enabled.	I viloläge kontrolleras antalet olästa var tionde minut.
 
 Private chat	Privat chatt
@@ -34,7 +29,6 @@ You	Du
 {days}d	{days}d
 Disappearing message	Självraderande meddelande
 Could not load	Kunde inte läsa in
-Check Wi-Fi and try again. If your session expired, link this reader again.	Kontrollera wifi och försök igen. Anslut läsplattan igen om sessionen gått ut.
 QR unavailable	QR-kod saknas
 Open the chat on your phone.	Öppna chatten på telefonen.
 Open in Telegram	Öppna i Telegram
@@ -88,43 +82,54 @@ Could not refresh	Kunde inte uppdatera
 Could not save update	Kunde inte spara
 {count} unread	{count} olästa
 Last update {time}	Uppdaterat {time}
-A sleeping reader needs secure access to its session. This build keeps the key off the reader and refreshes chats when you unlock.	Viloläge kräver säker åtkomst till sessionen. Nyckeln lagras inte på läsplattan. Chattar uppdateras vid upplåsning.
+Standby needs secure access to the saved session.	Viloläget kräver säker åtkomst till den sparade sessionen.
 Check lock screen	Kontrollera låsskärmen
 Could not clear the saved count. Check storage and try again.	Kunde inte rensa antalet. Kontrollera lagringen och försök igen.
 
 Checking Telegram…	Testar Telegram…
 Contacting Telegram over Wi-Fi. No account or messages are needed.	Kontaktar Telegram via wifi. Inget konto eller meddelande behövs.
 Telegram responded	Telegram svarade
-This reader reached Telegram directly and received a matching response. No login was attempted.	Läsplattan fick rätt svar direkt från Telegram. Inget inloggningsförsök gjordes.
+Telegram returned a matching response. No login was attempted.	Telegram gav det förväntade svaret. Inget inloggningsförsök gjordes.
+Telegram replied. This build cannot finish the key exchange.	Telegram svarade. Den här versionen kan inte slutföra nyckelutbytet.
+Secure WebSocket request failed.	Begäran via den säkra WebSocket-anslutningen misslyckades.
 Check the clock	Kontrollera klockan
 Set the reader’s date and time and try again.	Ställ in datum och tid på läsplattan och försök igen.
 Could not connect	Kunde inte ansluta
-Check your saved Wi-Fi network and try again.	Kontrollera sparat wifi och försök igen.
+Telegram request failed	Begäran till Telegram misslyckades
+HTTP status {status}	HTTP-status {status}
+The Telegram response was incomplete or invalid.	Svaret från Telegram var ofullständigt eller ogiltigt.
+The request timed out.	Tidsgränsen för begäran överskreds.
+The reader reported no network.	Läsplattan rapporterar att nätverk saknas.
+The reader is busy. Try again.	Läsplattan är upptagen. Försök igen.
+The reader could not complete the HTTPS request.	Läsplattan kunde inte slutföra HTTPS-begäran.
 Check the date and time on your reader.	Kontrollera datum och tid på läsplattan.
 No connection	Ingen anslutning
 Retry	Försök igen
-Reconnect to Wi-Fi and try again.	Anslut till wifi igen och försök på nytt.
 New messages	Nya meddelanden
+
+Sign in	Logga in
+Telegram password	Telegram-lösenord
+Enter your two-step verification password.	Ange lösenordet för tvåstegsverifiering.
+Incorrect password. Try again.	Fel lösenord. Försök igen.
+Sign-in unavailable	Inloggning ej tillgänglig
+LeafGram could not start a secure Telegram connection.	LeafGram kunde inte upprätta en säker anslutning till Telegram.
+Try again	Försök igen
+This build is missing its Telegram app credentials.	Den här versionen saknar appens behörighetsuppgifter för Telegram.
+This reader cannot complete Telegram sign-in.	Det går inte att slutföra inloggningen på Telegram på den här läsplattan.
+This reader cannot protect a saved session.	Den här läsplattan kan inte skydda en sparad session.
+Signed out	Utloggad
+Check Telegram Devices and remove this sign-in.	Öppna Enheter i Telegram och avsluta den här sessionen.
 
 Session expired	Sessionen har gått ut
 Remove the local session, then link this reader again.	Ta bort den lokala sessionen och anslut läsplattan igen.
-The development reader needs a new transport key for data center {dc}.	Testenheten behöver en ny transportnyckel för datacenter {dc}.
-The private development file is missing from this reader.	Den privata utvecklingsfilen saknas på läsplattan.
 Telegram could not confirm the sign-in. Try again.	Telegram kunde inte bekräfta inloggningen. Försök igen.
-Check the unlock code and try again. A damaged file also prevents access.	Kontrollera koden och försök igen. En skadad fil hindrar också åtkomst.
 Could not link	Kunde inte länka
-Check Wi-Fi and try again. If you already scanned a code, check Devices in Telegram.	Kontrollera wifi och försök igen. Har du skannat koden, kontrollera Enheter i Telegram.
 Requesting a fresh code…	Begär ny kod…
-Finish on your computer	Slutför på datorn
-Run tools/confirm on your computer for data center {dc}. Then choose Continue.	Kör tools/confirm på datorn för datacenter {dc}. Välj sedan Fortsätt.
 Continue	Fortsätt
-Finish setup	Slutför inställningar
+Check connection	Kontrollera anslutning
 On your phone, open Telegram.\nGo to Settings, then Devices.\nChoose Link Desktop Device and scan.	Öppna Telegram på mobilen.\nInställningar → Enheter.\nLänka en dator och skanna.
 
 Session not saved	Sessionen sparades inte
-Revoke the new session under Telegram’s Settings and Devices. Remove any remaining development file.	Avsluta den nya sessionen i Telegram under Inställningar → Enheter. Ta bort kvarvarande utvecklingsfiler.
-Remove development file	Radera utvecklingsfilen
-Delete leafgram.dev from this reader before opening the saved session.	Radera leafgram.dev från läsplattan innan du öppnar den sparade sessionen.
 Could not remove session	Kunde inte ta bort sessionen
 Check reader storage and try again.	Kontrollera lagringen på läsplattan och försök igen.
 Session removed	Sessionen borttagen
@@ -132,22 +137,3 @@ Revoke this reader in Telegram under Settings and Devices.	Ta bort läsplattan i
 Forget this reader?	Glöm läsplattan?
 Delete the encrypted session and unread count from this reader. To revoke access on Telegram, remove this device in Telegram’s Devices menu too.	Den krypterade sessionen och antalet olästa tas bort här. För att återkalla åtkomsten, ta också bort läsplattan under Enheter i Telegram.
 Remove local session	Ta bort lokal session
-
-Weekend walks	Helgpromenader
-The reading room	Läsrummet
-I saved your place in the book. Look for the pressed leaf on page 47.	Jag markerade var du var. Leta efter det pressade lövet på sidan 47.
-Did I leave my bookmark at your place?	Glömde jag mitt bokmärke hos dig?
-The jacarandas are flowering again.	Jakarandorna blommar igen.
-Under the trees by the gate?	Under träden vid grinden?
-How about the garden this time?	I trädgården den här gången?
-Where shall we meet?	Var ska vi ses?
-I have your book. I’ll bring it this afternoon.	Jag har din bok. Jag tar med den i eftermiddag.
-Meet at the trailhead at six? We should catch the sunrise over Windhoek.	Ses vi vid ledens början klockan sex? Då hinner vi se solen gå upp över Windhoek.
-The ridge trail is open.	Leden längs åsen är öppen.
-I’ll bring coffee for everyone.	Jag tar med kaffe till alla.
-This week’s question\n\nWhich book felt completely different the second time you read it?	Veckans fråga\n\nVilken bok kändes helt annorlunda när du läste den igen?
-Our next meeting is at the library on Saturday at ten.	Nästa träff är på biblioteket på lördag klockan tio.
-Found the map! I’ll bring it tomorrow.	Hittade kartan! Tar med den i morgon.
-Do you still have that old trail map?	Har du kvar den gamla ledkartan?
-Packing list\n\nWater, hat, binoculars, coffee and a spare mug.	Packlista\n\nVatten, hatt, kikare, kaffe och en extra mugg.
-Unknown preview chat	Okänd demochatt

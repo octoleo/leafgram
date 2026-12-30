@@ -3,12 +3,8 @@ Back to cancel	뒤로 가면 취소됩니다
 Cancel	취소
 Your chats, on paper.	종이 위의 대화.
 Telegram for Xteink	Xteink용 Telegram
-Open preview	미리보기 열기
-Preview	미리보기
-Exit preview	미리보기 종료
 Link with Telegram	Telegram 연결
 Unlock chats	대화 잠금 해제
-Unlock code	잠금 해제 코드
 Settings	설정
 Back to chats	대화 목록으로
 Scrolling · Normal	스크롤 · 기본
@@ -21,7 +17,6 @@ Test connection	연결 테스트
 LeafGram uses the Telegram API.	LeafGram은 Telegram API를 사용합니다.
 Down shows older messages.	아래로 이전 메시지를 봅니다.
 Up shows older messages.	위로 이전 메시지를 봅니다.
-Preview replies stay here until you exit.	미리보기 답장은 종료 시 사라집니다.
 Standby checks the unread count every ten minutes when enabled.	대기 모드에서 10분마다 안 읽은 수를 확인합니다.
 
 Private chat	개인 대화
@@ -34,7 +29,6 @@ You	나
 {days}d	{days}일
 Disappearing message	사라지는 메시지
 Could not load	불러오기 실패
-Check Wi-Fi and try again. If your session expired, link this reader again.	Wi-Fi를 확인하고 다시 시도하세요. 세션이 만료되면 기기를 다시 연결하세요.
 QR unavailable	QR 코드 사용 불가
 Open the chat on your phone.	휴대폰에서 대화를 여세요.
 Open in Telegram	Telegram에서 열기
@@ -88,43 +82,54 @@ Could not refresh	새로고침 실패
 Could not save update	업데이트 저장 실패
 {count} unread	읽지 않음 {count}개
 Last update {time}	최근 업데이트 {time}
-A sleeping reader needs secure access to its session. This build keeps the key off the reader and refreshes chats when you unlock.	대기 중에는 세션에 안전하게 접근할 수 없습니다. 기기에 키를 보관하지 않고 잠금 해제 시 대화를 갱신합니다.
+Standby needs secure access to the saved session.	대기 모드에서는 저장된 세션에 안전하게 접근할 수 있어야 합니다.
 Check lock screen	잠금 화면 확인
 Could not clear the saved count. Check storage and try again.	저장된 개수를 지울 수 없습니다. 저장소를 확인하고 다시 시도하세요.
 
 Checking Telegram…	Telegram 확인 중…
 Contacting Telegram over Wi-Fi. No account or messages are needed.	Wi-Fi로 Telegram에 연결합니다. 계정이나 메시지가 필요 없습니다.
 Telegram responded	Telegram 응답 확인
-This reader reached Telegram directly and received a matching response. No login was attempted.	기기가 Telegram에 직접 연결해 올바른 응답을 받았습니다. 로그인은 시도하지 않았습니다.
+Telegram returned a matching response. No login was attempted.	Telegram에서 요청에 맞는 응답을 보냈습니다. 로그인은 시도하지 않았습니다.
+Telegram replied. This build cannot finish the key exchange.	Telegram에서 응답이 왔습니다. 이 버전에서는 키 교환을 완료할 수 없습니다.
+Secure WebSocket request failed.	보안 WebSocket 연결을 통한 요청에 실패했습니다.
 Check the clock	시계 확인
 Set the reader’s date and time and try again.	기기 날짜와 시간을 설정한 뒤 다시 시도하세요.
 Could not connect	연결 실패
-Check your saved Wi-Fi network and try again.	저장된 Wi-Fi를 확인하고 다시 시도하세요.
+Telegram request failed	Telegram 요청 실패
+HTTP status {status}	HTTP 상태 코드 {status}
+The Telegram response was incomplete or invalid.	Telegram 응답이 불완전하거나 유효하지 않습니다.
+The request timed out.	요청 시간이 초과되었습니다.
+The reader reported no network.	기기에서 네트워크 연결을 찾을 수 없습니다.
+The reader is busy. Try again.	기기가 사용 중입니다. 다시 시도하세요.
+The reader could not complete the HTTPS request.	기기에서 HTTPS 요청을 완료하지 못했습니다.
 Check the date and time on your reader.	기기의 날짜와 시간을 확인하세요.
 No connection	연결 끊김
 Retry	다시 시도
-Reconnect to Wi-Fi and try again.	Wi-Fi에 다시 연결한 후 시도하세요.
 New messages	새 메시지
+
+Sign in	로그인
+Telegram password	Telegram 비밀번호
+Enter your two-step verification password.	2단계 인증 비밀번호를 입력하세요.
+Incorrect password. Try again.	비밀번호가 올바르지 않습니다. 다시 시도하세요.
+Sign-in unavailable	로그인할 수 없음
+LeafGram could not start a secure Telegram connection.	LeafGram에서 Telegram에 안전하게 연결할 수 없습니다.
+Try again	다시 시도
+This build is missing its Telegram app credentials.	이 버전에는 Telegram용 앱 인증 정보가 없습니다.
+This reader cannot complete Telegram sign-in.	이 기기에서는 Telegram 로그인을 완료할 수 없습니다.
+This reader cannot protect a saved session.	이 기기에서는 저장된 세션을 보호할 수 없습니다.
+Signed out	로그아웃됨
+Check Telegram Devices and remove this sign-in.	Telegram에서 ‘기기’를 열고 이 세션을 종료하세요.
 
 Session expired	세션 만료
 Remove the local session, then link this reader again.	로컬 세션을 삭제하고 기기를 다시 연결하세요.
-The development reader needs a new transport key for data center {dc}.	테스트 기기에 데이터 센터 {dc}용 새 전송 키가 필요합니다.
-The private development file is missing from this reader.	이 기기에 비공개 개발 파일이 없습니다.
 Telegram could not confirm the sign-in. Try again.	Telegram이 로그인을 확인하지 못했습니다. 다시 시도하세요.
-Check the unlock code and try again. A damaged file also prevents access.	잠금 해제 코드를 확인하고 다시 시도하세요. 파일이 손상돼도 열 수 없습니다.
 Could not link	연결 실패
-Check Wi-Fi and try again. If you already scanned a code, check Devices in Telegram.	Wi-Fi를 확인하고 다시 시도하세요. 이미 스캔했다면 Telegram의 기기 목록을 확인하세요.
 Requesting a fresh code…	새 코드 요청 중…
-Finish on your computer	컴퓨터에서 완료
-Run tools/confirm on your computer for data center {dc}. Then choose Continue.	컴퓨터에서 데이터 센터 {dc}용 tools/confirm 명령을 실행한 다음 계속을 선택하세요.
 Continue	계속
-Finish setup	설정 완료
+Check connection	연결 확인
 On your phone, open Telegram.\nGo to Settings, then Devices.\nChoose Link Desktop Device and scan.	휴대폰에서 Telegram을 여세요.\n설정에서 기기를 선택하세요.\n데스크톱 기기 연결을 눌러 스캔하세요.
 
 Session not saved	세션 저장 안 됨
-Revoke the new session under Telegram’s Settings and Devices. Remove any remaining development file.	Telegram의 설정 → 기기에서 새 세션을 종료하고 남은 개발 파일을 삭제하세요.
-Remove development file	개발 파일 삭제
-Delete leafgram.dev from this reader before opening the saved session.	저장한 세션을 열기 전에 기기에서 leafgram.dev를 삭제하세요.
 Could not remove session	세션 삭제 실패
 Check reader storage and try again.	기기 저장소를 확인한 후 다시 시도하세요.
 Session removed	세션 삭제됨
@@ -132,22 +137,3 @@ Revoke this reader in Telegram under Settings and Devices.	Telegram 설정 → �
 Forget this reader?	이 기기를 삭제할까요?
 Delete the encrypted session and unread count from this reader. To revoke access on Telegram, remove this device in Telegram’s Devices menu too.	이 기기의 암호화된 세션과 안 읽은 개수를 삭제합니다. 접근 권한을 취소하려면 Telegram의 기기 목록에서도 삭제하세요.
 Remove local session	로컬 세션 삭제
-
-Weekend walks	주말 산책
-The reading room	독서실
-I saved your place in the book. Look for the pressed leaf on page 47.	읽던 곳을 표시해 뒀어. 47쪽에 눌러 말린 잎을 찾아봐.
-Did I leave my bookmark at your place?	내 책갈피를 네 집에 두고 왔나?
-The jacarandas are flowering again.	자카란다가 또 피었어.
-Under the trees by the gate?	대문 옆 나무 아래?
-How about the garden this time?	이번엔 정원 어때?
-Where shall we meet?	어디서 만날까?
-I have your book. I’ll bring it this afternoon.	네 책 나한테 있어. 오늘 오후에 가져갈게.
-Meet at the trailhead at six? We should catch the sunrise over Windhoek.	여섯 시에 등산로 입구에서 만날까? 빈트후크의 일출을 볼 수 있을 거야.
-The ridge trail is open.	능선 길이 열렸어.
-I’ll bring coffee for everyone.	다들 마실 커피 가져갈게.
-This week’s question\n\nWhich book felt completely different the second time you read it?	이번 주 질문\n\n두 번째 읽었을 때 완전히 다르게 느껴진 책은 무엇인가요?
-Our next meeting is at the library on Saturday at ten.	다음 모임은 토요일 열 시 도서관입니다.
-Found the map! I’ll bring it tomorrow.	지도 찾았어! 내일 가져갈게.
-Do you still have that old trail map?	그 옛날 등산 지도 아직 있어?
-Packing list\n\nWater, hat, binoculars, coffee and a spare mug.	준비물\n\n물, 모자, 쌍안경, 커피, 여분의 컵.
-Unknown preview chat	알 수 없는 미리보기 대화

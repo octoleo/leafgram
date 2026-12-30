@@ -1,6 +1,5 @@
 -- Check what Studio will package, not just the source catalogs.
 local i18n = require("i18n")
-local sample = require("sample")
 local root = "dist/leafgram/"
 local locales = {
     "en", "zh", "zh-TW", "ja", "ko", "ru", "de", "es", "fr",
@@ -45,7 +44,7 @@ end
 
 -- Literal tr("...") calls use English text as the lookup key. Lock status,
 -- chat categories and media labels can also select an entry at runtime.
-for _, module in ipairs({"index", "pair", "lock", "screen", "sample", "compose", "chats", "thread", "receive"}) do
+for _, module in ipairs({"index", "login", "provider", "network", "lock", "screen", "compose", "chats", "thread", "receive"}) do
     local source = read(module .. ".lua")
     for key in source:gmatch('%f[%a]tr%s*%(%s*"([^"]+)"') do
         assert(english[key], module .. " missing key " .. key)
@@ -72,20 +71,22 @@ for _, locale in ipairs(locales) do
         return (value:gsub("{([%w_]+)}", params or {}))
     end
     i18n.init({i18n = host})
-    local name = "A%1 {dc}"
+    local name = "A%1 {name}"
     assert(i18n.tr("Replying to {name}", {name = name}):find(name, 1, true))
     assert(i18n.tr("{count} unread", {count = 17}):find("17"))
-    assert(i18n.tr("Link with Telegram") == entries["Link with Telegram"])
-    local rows = sample.new(1700000000).dialogs().items
-    assert(rows[2].peer.title == entries["Weekend walks"])
-    assert(rows[3].messages[1].text:find("\n\n", 1, true))
-    if locale ~= "en" then
-        assert(entries["Your chats, on paper."] ~= english["Your chats, on paper."], locale)
-        assert(rows[1].messages[1].text ~= english["I saved your place in the book. Look for the pressed leaf on page 47."], locale)
+    assert(i18n.tr("HTTP status {status}", {status = 403}):find("403"))
+    for _, key in ipairs({
+        "Your chats, on paper.", "Sign in", "Link with Telegram", "Telegram password",
+        "Enter your two-step verification password.", "Incorrect password. Try again.",
+        "Sign-in unavailable", "Check connection", "Try again", "Session not saved",
+    }) do
+        assert(i18n.tr(key) == entries[key], locale .. " lookup failed for " .. key)
+        assert(locale == "en" or entries[key] ~= english[key], locale .. " untranslated " .. key)
     end
+    assert(i18n.tr("Chats") == entries.Chats)
 end
 
 i18n.init({})
 assert(i18n.tr("Chats") == "Chats")
 assert(i18n.tr("Last update {time}", {time = "11:22"}) == "Last update 11:22")
-print(("Checked %d languages, %d entries per catalog and localized sample chats"):format(#locales, count))
+print(("Checked %d languages, %d entries per catalog and localized login controls"):format(#locales, count))

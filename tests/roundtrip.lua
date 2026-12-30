@@ -23,7 +23,7 @@ end
 local io = {random = function(n) return ("r"):rep(n) end}
 local session = {dc = 2, api_id = 1, auth_key = ("k"):rep(256)}
 local client = Client.new(io, session, {transport = transport})
-local pro = reader(true, true, client)
+local pro = reader(true, client)
 
 -- Open the older chat. Its preview must never count as reading the message.
 local dialogs = list()

@@ -1,14 +1,12 @@
 #!/usr/bin/env bash
 # Stage exactly the files Studio may see. A local credential file, extra Lua
-# script or old build must never be swept into a new preview by a directory copy.
+# script or old build must never be swept into a new build by a directory copy.
 set -euo pipefail
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.."
 
 output=dist/leafgram
-if (( $# == 1 )) && [[ $1 == --development ]]; then
-    output=dist/leafgram-dev
-elif (( $# )); then
-    echo "Usage: tools/bundle [--development]" >&2
+if (( $# )); then
+    echo "Usage: tools/bundle" >&2
     exit 2
 fi
 source_root=${LUAGRAM_ROOT:-.tools/luagram}
@@ -31,10 +29,9 @@ copy_file() {
     install -m 0644 -- "$1" "$stage/$2"
 }
 
-for module in index screen chats thread compose dialogs login vault probe lock standby sample layout i18n provider receive; do
+for module in index screen chats thread compose dialogs login vault probe network socket wire transport stream lock standby layout i18n provider receive; do
     copy_file "app/$module.lua" "$module.lua"
 done
-copy_file tools/development.lua pair.lua
 for locale in zh zh-TW en ja ko ru de es fr it nl pl cs sv pt th id vi; do
     copy_file "app/lang/$locale.tsv" "lang/$locale.tsv"
 done
@@ -50,6 +47,7 @@ while read -r digest module; do
     copy_file "$source_root/$module" "$module"
 done < tools/luagram.sha256
 (cd "$stage" && sha256sum --strict --quiet --check ../../tools/luagram.sha256)
+"${LUA:-lua}" tools/package-schema.lua "$stage"
 
 rm -rf -- "$output"
 mv -- "$stage" "$output"

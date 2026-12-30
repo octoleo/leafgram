@@ -12,16 +12,27 @@ local profiles = {
 }
 
 local function check_menu(profile)
-    local t = fixture(false, not profile.keys, nil, profile)
+    local t = fixture(not profile.keys, nil, profile)
+    local items = {}
+    for i = 1, 5 do
+        items[i] = {peer = {kind = "user", title = "Person " .. i, id = tostring(i)}}
+    end
+    t:finish("request", {items = items})
     local edge = profile.occlusion or {}
     local left, right = edge.left or 0, profile.width - (edge.right or 0)
     local bottom = profile.height - (edge.bottom or 0)
     local chats = t.page
     local function restored() t.ui:show(chats) end
-    t.ui:show({welcome = true, actions = {{text = "Open preview", run = restored}}})
-    assert(t:draw():find("LeafGram") and t.image_x == (left + right - 184) // 2)
-    if profile.keys then t:key("ok") else t:touch(profile.width // 2, bottom * 3 // 4) end
-    assert(t.page == chats and t:draw():find("Anna"))
+    t.ui:show({welcome = true, actions = {{text = "Sign in", run = restored}}})
+    local welcome = t:draw()
+    assert(welcome:find("LeafGram") and t.image_x == (left + right - 184) // 2)
+    assert(welcome:find("Sign in") and #t.page.targets == 1)
+    if profile.keys then
+        t:key("ok")
+    else
+        t:touch(profile.width // 2, bottom * 3 // 4)
+    end
+    assert(t.page == chats and t:draw():find("Person 1"))
     assert(t.page.targets[1].w >= right - left - 30)
     local settings = t.page.targets[#t.page.targets]
     assert(settings.y + settings.h <= bottom and settings.y > t.page.targets[5].y + t.page.targets[5].h)
@@ -37,7 +48,7 @@ local function check_menu(profile)
 end
 
 local function check_conversation(profile)
-    local t = fixture(true, not profile.keys, nil, profile)
+    local t = fixture(not profile.keys, nil, profile)
     local peer = {kind = "user", title = "Anna", id = "1"}
     t:finish("request", {items = {{peer = peer, read_id = 9}}})
     t:draw()
@@ -80,8 +91,10 @@ for _, profile in ipairs(profiles) do
 end
 
 -- An absent keyboard height must never place the system cursor off-screen.
-local unknown = fixture(false, true, nil, {width = 758, height = 1024})
+local unknown = fixture(true, nil, {width = 758, height = 1024})
+unknown:finish("request", {items = {{peer = {kind = "user", id = "1", title = "Anna"}}}})
 unknown:tap("Anna")
+unknown:finish("history", {items = {}})
 unknown:touch(270, 968)
 assert(unknown.submit and not unknown.options)
 print("Adaptive portrait layout, key controls, touch targets, QR and keyboard bounds passed")

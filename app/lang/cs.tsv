@@ -3,12 +3,8 @@ Back to cancel	Zpět pro zrušení
 Cancel	Zrušit
 Your chats, on paper.	Vaše chaty na papíře.
 Telegram for Xteink	Telegram pro Xteink
-Open preview	Spustit ukázku
-Preview	Ukázka
-Exit preview	Ukončit
 Link with Telegram	Připojit Telegram
 Unlock chats	Odemknout chaty
-Unlock code	Kód pro odemknutí
 Settings	Nastavení
 Back to chats	Zpět na chaty
 Scrolling · Normal	Běžné posouvání
@@ -21,7 +17,6 @@ Test connection	Test připojení
 LeafGram uses the Telegram API.	LeafGram používá API Telegramu.
 Down shows older messages.	Dolů zobrazí starší zprávy.
 Up shows older messages.	Nahoru zobrazí starší zprávy.
-Preview replies stay here until you exit.	Po ukončení ukázky odpovědi zmizí.
 Standby checks the unread count every ten minutes when enabled.	V pohotovosti se počet nepřečtených zpráv kontroluje každých 10 minut.
 
 Private chat	Soukromý chat
@@ -34,7 +29,6 @@ You	Vy
 {days}d	{days}d
 Disappearing message	Mizející zpráva
 Could not load	Načtení se nezdařilo
-Check Wi-Fi and try again. If your session expired, link this reader again.	Zkontrolujte Wi-Fi a zkuste to znovu. Pokud relace vypršela, znovu připojte čtečku.
 QR unavailable	QR kód není dostupný
 Open the chat on your phone.	Otevřete chat v telefonu.
 Open in Telegram	Otevřít v Telegramu
@@ -88,43 +82,54 @@ Could not refresh	Obnova selhala
 Could not save update	Uložení selhalo
 {count} unread	Nepřečteno {count}
 Last update {time}	Aktualizace {time}
-A sleeping reader needs secure access to its session. This build keeps the key off the reader and refreshes chats when you unlock.	V pohotovosti je nutný bezpečný přístup k relaci. Klíč zůstává mimo čtečku. Chaty se obnoví po odemknutí.
+Standby needs secure access to the saved session.	Pohotovostní režim vyžaduje zabezpečený přístup k uložené relaci.
 Check lock screen	Ověřte zamykací obrazovku
 Could not clear the saved count. Check storage and try again.	Počet nelze smazat. Zkontrolujte úložiště a zkuste to znovu.
 
 Checking Telegram…	Kontrola Telegramu…
 Contacting Telegram over Wi-Fi. No account or messages are needed.	Připojování k Telegramu přes Wi-Fi. Účet ani zprávy nejsou potřeba.
 Telegram responded	Telegram odpověděl
-This reader reached Telegram directly and received a matching response. No login was attempted.	Čtečka dostala správnou odpověď přímo od Telegramu. Přihlášení neproběhlo.
+Telegram returned a matching response. No login was attempted.	Telegram vrátil očekávanou odpověď. K pokusu o přihlášení nedošlo.
+Telegram replied. This build cannot finish the key exchange.	Telegram odpověděl. Tato verze nedokáže dokončit výměnu klíčů.
+Secure WebSocket request failed.	Požadavek přes zabezpečené připojení WebSocket selhal.
 Check the clock	Zkontrolujte hodiny
 Set the reader’s date and time and try again.	Nastavte datum a čas na čtečce a zkuste to znovu.
 Could not connect	Chyba připojení
-Check your saved Wi-Fi network and try again.	Zkontrolujte uloženou síť Wi-Fi a zkuste to znovu.
+Telegram request failed	Požadavek na Telegram selhal
+HTTP status {status}	Stavový kód HTTP {status}
+The Telegram response was incomplete or invalid.	Odpověď Telegramu byla neúplná nebo neplatná.
+The request timed out.	Vypršel časový limit požadavku.
+The reader reported no network.	Čtečka hlásí, že síť není dostupná.
+The reader is busy. Try again.	Čtečka je zaneprázdněná. Zkuste to znovu.
+The reader could not complete the HTTPS request.	Čtečka nemohla dokončit požadavek HTTPS.
 Check the date and time on your reader.	Zkontrolujte datum a čas na čtečce.
 No connection	Bez připojení
 Retry	Opakovat
-Reconnect to Wi-Fi and try again.	Znovu se připojte k Wi-Fi a opakujte pokus.
 New messages	Nové zprávy
+
+Sign in	Přihlásit se
+Telegram password	Heslo k Telegramu
+Enter your two-step verification password.	Zadejte heslo pro dvoufázové ověření.
+Incorrect password. Try again.	Nesprávné heslo. Zkuste to znovu.
+Sign-in unavailable	Přihlášení není dostupné
+LeafGram could not start a secure Telegram connection.	LeafGram nemohl navázat zabezpečené spojení s Telegramem.
+Try again	Zkusit znovu
+This build is missing its Telegram app credentials.	V této verzi chybějí přístupové údaje aplikace pro Telegram.
+This reader cannot complete Telegram sign-in.	Na této čtečce nelze dokončit přihlášení k Telegramu.
+This reader cannot protect a saved session.	Tato čtečka nedokáže zabezpečit uloženou relaci.
+Signed out	Odhlášeno
+Check Telegram Devices and remove this sign-in.	V Telegramu otevřete Zařízení a ukončete tuto relaci.
 
 Session expired	Relace vypršela
 Remove the local session, then link this reader again.	Smažte místní relaci a znovu připojte čtečku.
-The development reader needs a new transport key for data center {dc}.	Testovací čtečka potřebuje nový přenosový klíč pro datové centrum {dc}.
-The private development file is missing from this reader.	Ve čtečce chybí soukromý vývojový soubor.
 Telegram could not confirm the sign-in. Try again.	Telegram nepotvrdil přihlášení. Zkuste to znovu.
-Check the unlock code and try again. A damaged file also prevents access.	Ověřte kód a zkuste to znovu. Přístup blokuje i poškozený soubor.
 Could not link	Propojení selhalo
-Check Wi-Fi and try again. If you already scanned a code, check Devices in Telegram.	Zkontrolujte Wi-Fi a opakujte pokus. Pokud jste už kód naskenovali, ověřte Zařízení v Telegramu.
 Requesting a fresh code…	Žádám o nový kód…
-Finish on your computer	Dokončete na počítači
-Run tools/confirm on your computer for data center {dc}. Then choose Continue.	Na počítači spusťte tools/confirm pro datové centrum {dc}. Pak zvolte Pokračovat.
 Continue	Pokračovat
-Finish setup	Dokončit nastavení
+Check connection	Zkontrolovat připojení
 On your phone, open Telegram.\nGo to Settings, then Devices.\nChoose Link Desktop Device and scan.	V telefonu otevřete Telegram.\nNastavení → Zařízení.\nPřipojte počítač a naskenujte kód.
 
 Session not saved	Relace neuložena
-Revoke the new session under Telegram’s Settings and Devices. Remove any remaining development file.	V Telegramu v části Nastavení → Zařízení ukončete novou relaci. Odstraňte zbývající vývojové soubory.
-Remove development file	Odstranit vývojový soubor
-Delete leafgram.dev from this reader before opening the saved session.	Než otevřete uloženou relaci, smažte ze čtečky leafgram.dev.
 Could not remove session	Nelze odebrat relaci
 Check reader storage and try again.	Ověřte úložiště čtečky a zkuste to znovu.
 Session removed	Relace odebrána
@@ -132,22 +137,3 @@ Revoke this reader in Telegram under Settings and Devices.	Odeberte čtečku v T
 Forget this reader?	Zapomenout čtečku?
 Delete the encrypted session and unread count from this reader. To revoke access on Telegram, remove this device in Telegram’s Devices menu too.	Smaže se šifrovaná relace a počet nepřečtených zpráv. Pro zrušení přístupu odeberte čtečku také v nabídce Zařízení v Telegramu.
 Remove local session	Smazat místní relaci
-
-Weekend walks	Víkendové procházky
-The reading room	Čítárna
-I saved your place in the book. Look for the pressed leaf on page 47.	Máš tam značku. Na straně 47 najdeš vylisovaný list.
-Did I leave my bookmark at your place?	Nezůstala u tebe moje záložka?
-The jacarandas are flowering again.	Žakarandy zase kvetou.
-Under the trees by the gate?	Pod stromy u brány?
-How about the garden this time?	Co tentokrát na zahradě?
-Where shall we meet?	Kde se sejdeme?
-I have your book. I’ll bring it this afternoon.	Mám tvou knihu. Přinesu ji odpoledne.
-Meet at the trailhead at six? We should catch the sunrise over Windhoek.	V šest na začátku stezky? Stihneme východ slunce nad Windhoekem.
-The ridge trail is open.	Hřebenová stezka je otevřená.
-I’ll bring coffee for everyone.	Přinesu kávu pro všechny.
-This week’s question\n\nWhich book felt completely different the second time you read it?	Otázka týdne\n\nKterá kniha vám při druhém čtení připadala úplně jiná?
-Our next meeting is at the library on Saturday at ten.	Příště se sejdeme v sobotu v deset v knihovně.
-Found the map! I’ll bring it tomorrow.	Mapa se našla! Zítra ji přinesu.
-Do you still have that old trail map?	Máš ještě tu starou mapu tras?
-Packing list\n\nWater, hat, binoculars, coffee and a spare mug.	Co zabalit\n\nVodu, klobouk, dalekohled, kávu a náhradní hrnek.
-Unknown preview chat	Neznámý ukázkový chat

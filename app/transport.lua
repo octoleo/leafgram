@@ -1,0 +1,76 @@
+-- Select the connection with a public handshake before sending a private RPC.
+-- Repeating an encrypted request after a timeout could duplicate a message.
+local xtapp = require("luagram.xtapp")
+local probe = require("probe")
+local M = {}
+
+local function data_center(url)
+    local mt = require("luagram.mtproto")
+    for dc = 1, 5 do
+        if url == mt.endpoint(dc) then return dc end
+    end
+end
+
+function M.new(ctx)
+    local io = xtapp.new(ctx)
+    local http, dc, protocol, channel, pending, closed = io.post
+    local function reset()
+        if channel then channel:close() end
+        channel, protocol, dc = nil, nil, nil
+    end
+
+    function io.close()
+        closed = true
+        if pending then pending:cancel() end
+        reset()
+    end
+
+    function io.post(url, data, done)
+        if closed then return done(nil, "inactive") end
+        if pending then return done(nil, "transport_busy") end
+        -- LuaGram performs its own endpoint and size checks on HTTPS.
+        if ctx.lock or not ctx.net or not ctx.net.websocket then return http(url, data, done) end
+        local target = data_center(url)
+        if not target then return done(nil, "invalid_endpoint") end
+        if dc ~= target then reset(); dc = target end
+
+        local job, active = {}, nil
+        pending = job
+        function job:cancel()
+            if pending ~= job then return end
+            pending = nil
+            if active then active:cancel() end
+        end
+        local function complete(reply, err)
+            if pending ~= job then return end
+            pending = nil
+            if not reply then reset() end
+            done(reply, err)
+        end
+        local function send()
+            if pending ~= job then return end
+            if protocol == "HTTPS" then
+                active = http(url, data, complete)
+            else
+                if not channel then channel = require("stream").new(ctx, io, dc) end
+                active = channel:exchange(data, complete)
+            end
+        end
+        if protocol then
+            send()
+        else
+            local hello = probe(ctx, function(ok, err, route)
+                if pending ~= job then return end
+                if not ok then return complete(nil, err) end
+                protocol = route
+                send()
+            end, dc)
+            if not active then active = hello end
+        end
+        return job
+    end
+
+    return io
+end
+
+return M

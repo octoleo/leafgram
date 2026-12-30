@@ -1,44 +1,39 @@
-# Link a trusted reader
+# Build and test LeafGram
 
-Use a dedicated Telegram test account and a physical reader that you control. The Studio simulator is for sample chats only. Never upload a transfer file, unlock code, account session, password, API hash, or photograph of a live login QR to Studio, GitHub, chat or a support ticket. The transfer file can become a working Telegram session after the phone approves it.
+Run these commands from the LeafGram repository root. The build uses Bash, GNU coreutils, OpenSSL and Lua 5.4 or 5.5. Git is needed to fetch LuaGram. The test suite needs no Telegram account or credentials.
 
-## Prepare the reader
+## Prepare dependencies once
 
-Install the tested LeafGram build on compatible Gancao firmware with XTApp API 2.40 or later. Set the time and save a working Wi-Fi network. Open LeafGram once, then exit it. This creates the reader's `/AppFiles/octoleo.leafgram/` folder. Without an encrypted transfer or saved session, the app offers **Open preview** and cannot contact a live account.
-
-Use the maintainer's own Telegram application registration from [my.telegram.org](https://my.telegram.org/apps). A single registration identifies this app. Each reader needs its own fresh transport keys. Never reuse a transfer file, a LuaGram CI session or a desktop session.
-
-## Run on Ubuntu
-
-From a checkout of this branch, run the following in a private terminal. The helper installs its Python dependencies in a local virtual environment. No Lua compiler is required for pairing.
+On Ubuntu, install the tools and fetch the pinned LuaGram release.
 
 ```bash
 sudo apt-get update
-sudo apt-get install -y python3-venv
-tools/pair
+sudo apt-get install -y bash coreutils git lua5.4 openssl
+mkdir -p .tools
+git clone --depth 1 --branch v0.1.0 https://github.com/octoleo/luagram.git .tools/luagram
 ```
 
-Enter the app ID and API hash at the masked prompts. The helper connects to Telegram with Telethon and generates an independent signed-out connection key for each production data center. It writes one encrypted `leafgram.dev` in a private directory under your home folder and prints a random unlock code once. Save the code in your password manager, separate from the file. Keep this terminal open.
+If you already have the v0.1.0 source, set `LUAGRAM_ROOT` to the directory containing `luagram.lua` instead of cloning it.
 
-1. Mount the reader over USB. Copy just `leafgram.dev` into `/AppFiles/octoleo.leafgram/` on the reader. If the firmware assigned a different app ID, use that app’s folder. Keep the original private copy on your computer until Chats opens. Eject and unplug the reader.
-2. Open LeafGram, choose **Link with Telegram** and enter the generated code. In Telegram on your phone, open **Settings → Devices → Link Desktop Device**. Check the device and scan the reader’s QR. The code refreshes on expiry.
-3. If Chats opens directly, skip to step 4. If the reader says **Finish on your computer**, leave it on that screen. Type the displayed data center number into the waiting terminal. Re-enter the unlock code, then the Telegram two-step verification password at the masked prompt. The helper uses Telethon's SRP implementation. Wait for **Helper disconnected** before pressing **Continue** on the reader. It verifies your identity with Telegram. Keep two-step verification enabled.
-4. Confirm your real chats appear. Type `done` in the terminal to delete the local transfer. Check that the copy on the reader disappeared as well. Remove any additional copies. On the next launch, choose **Unlock chats** and enter the same unlock code. A valid saved session needs no new QR.
+## Build offline
 
-With an already mounted reader you can pass the mount root to `tools/pair`. It copies and verifies the transfer without replacing an existing file. If you need to pause, enter `quit` and use the printed private folder to resume. Run `tools/confirm --help` with the virtual environment activated for the syntax. Never use the helper and the reader on the same key simultaneously.
+With the dependencies present, run the following without network access.
 
-## Verify messaging
+```bash
+LUA=lua5.4 bash tools/check
+```
 
-Open a private chat with a second test account. Have that account send a distinctive message, then watch the newest screen for a refresh. Reply to it from the reader and confirm both the message and the reply target on the other account. Check Saved Messages, a writable group and an older page of history. Restart the reader and verify that the session restores. Check Telegram **Devices** for the new authorization. A live broadcast channel is not a writable group.
+This stages the project, checks LuaGram against `tools/luagram.sha256` and runs the Lua tests against the staged files. After verifying upstream hashes, `tools/package-schema.lua` groups the generated declarations into modules below Studio’s file-size warning threshold. It loads the packaged tables and compares every bucket and layer number against the originals. To stage the project alone, run `bash tools/bundle`. Edit `app/` and rebuild whenever you change the source. The build replaces `dist/leafgram/` each time.
 
-## Recovery
+Point the [XTApp Studio plugin](https://github.com/linchuanXu/xtapp-studio-mcp-intl) at `dist/leafgram/`, the folder containing `manifest.json`. GitHub Actions also builds with the reader's 32-bit Lua numeric widths and publishes the Studio source as `leafgram-studio-source`.
 
-- **Open preview** after copying the file usually means the file is in the wrong app folder, has an added filename extension or the reader needs to reopen the app.
-- A wrong unlock code never replaces the saved session. A lost code cannot be recovered. Revoke the reader in Telegram **Devices** before removing its local data.
-- A rejected password can be retried from the terminal. Respect any Telegram wait. If the reader slept during the handoff, reopen it with the same transfer and code. Select **Continue** only after the helper has disconnected.
-- For an expired or duplicate key, an interrupted setup, a failed vault write or an unexpected device listed in Telegram, revoke the authorization first. Remove the old private transfer copies, then prepare fresh keys. Check free storage and Wi-Fi before retrying.
-- **Forget this reader** removes the local session only. Revoke it on Telegram separately. A transfer in AppFiles can survive uninstall.
+## What the checks establish
 
-## Current limits
+- `tests/fingerprint.bash` checks the production public key. The wire, socket, stream and transport suites cover binary framing, cancellation, connection reuse and selection before private traffic.
+- `tests/reader.lua` drives the entry point with keys and taps. It supplies HTTP responses for success, rejection, missing Wi-Fi, incomplete data and a mismatched nonce.
+- `tests/layout.lua` checks the bounds of the welcome screen, QR display, conversation and keyboard. `tests/languages.lua` checks all 18 catalogs and their parameters.
+- `tests/roundtrip.lua` starts with a test session and checks LuaGram requests for dialogs, history, a reply and the refreshed inbox. The transport returns controlled responses. No messages leave the test process.
 
-This is private test provisioning. A regular end user should not need an API registration. This build still needs a computer to prepare each reader, and to finish a password challenge when required. Chat traffic after setup goes directly from LeafGram to Telegram over HTTPS. No desktop process, proxy or account service stays running. The supplied provider cannot unlock the vault during sleep. Verify both authentication paths on real readers before distribution.
+To exercise the network separately, use **Sign in** in Studio or on hardware with a valid clock and saved Wi-Fi. A successful probe establishes connectivity only. See the [reader notes](reader.md) for the remaining live tests.
+
+Keep application credentials, QR images, authorization keys, session data, private Studio links and real chats out of fixtures, logs and issue reports.
