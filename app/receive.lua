@@ -80,6 +80,7 @@ function M.changed(before, after)
             or prev.id ~= next_photo.id or prev.stripped ~= next_photo.stripped
             or old.peer.title ~= item.peer.title or old.top_id ~= item.top_id
             or old.date ~= item.date or old.unread ~= item.unread
+            or a.spoiler ~= b.spoiler or a.restricted ~= b.restricted
             or a.text ~= b.text or a.kind ~= b.kind or a.outgoing ~= b.outgoing
             or (a.from or {}).title ~= (b.from or {}).title then return true end
     end

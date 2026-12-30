@@ -1,4 +1,4 @@
--- Private Studio preview only. The simulator card carries the public key.
+-- A private installation owns one device identity across app updates.
 -- ctx.storage isolates the private key from other apps and card transfers.
 local M = {}
 local private_file = "studio-x25519.key"
@@ -20,8 +20,10 @@ local function keypair(ctx, create)
         if not valid_key(secret) or not valid_key(public) or secret == public then
             return nil, "invalid_key"
         end
+        if ctx.crypto:x25519_public(secret) ~= public then return nil, "invalid_key" end
         local ok, reason = ctx.storage:write(private_file, secret)
         if not ok then return nil, reason or "io_error" end
+        if ctx.storage:read(private_file) ~= secret then return nil, "io_error" end
         return secret, public
     end
     if not valid_key(private) then return nil, "invalid_key" end
@@ -30,11 +32,20 @@ local function keypair(ctx, create)
     return private, public
 end
 
-function M.prepare(ctx)
+-- Always derive activation data from app-private storage. A stale or
+-- replaced Card folder export must never redirect a publisher build.
+function M.public(ctx)
+    if ctx.lock then return nil, "inactive" end
     local private, public = keypair(ctx, true)
     if not private then return nil, public end
     local text = ctx.hex:encode(public)
-    if not text or #text ~= 64 or text:find("[^0-9a-f]") then return nil, "invalid_key" end
+    if type(text) ~= "string" or #text ~= 64 or text:find("[^0-9a-f]") then return nil, "invalid_key" end
+    return text
+end
+
+function M.prepare(ctx)
+    local text, reason = M.public(ctx)
+    if not text then return nil, reason end
     -- Avoid rewriting the card on every load. Restore a missing export or
     -- refresh one left by an older installation with a different identity.
     local current, err = ctx.files:read(public_file, 0, 65)

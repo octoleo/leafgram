@@ -9,6 +9,26 @@ M.limit = limit
 -- gaps. Only six are rendered. Telegram's own offset still drives paging.
 local fetch_limit = 8
 
+-- The inbox drops media and entity objects. Preserve their privacy flags
+-- so a caption or part of a spoiler cannot reappear on the Dynamic Desk.
+local function spoiler(raw)
+    if raw.media and raw.media.spoiler then return true end
+    for _,entity in ipairs(raw.entities or {}) do
+        if entity._ == "messageEntitySpoiler" then return true end
+    end
+end
+
+local function restricted(raw)
+    if raw.restriction_reason then return true end
+    local forward = raw.fwd_from
+    if forward then
+        for _,key in ipairs({"from_id","saved_from_id","saved_from_peer"}) do
+            local p = peers.reference(forward[key])
+            if p and p.kind == "user" and p.id == "777000" then return true end
+        end
+    end
+end
+
 local function summary(raw, index)
     local msg = messages.project(raw, index)
     if not msg or msg.protected then return end
@@ -21,7 +41,8 @@ local function summary(raw, index)
     if not utf8.len(text) then return end
     if #text > 160 then text = text:sub(1, utf8.offset(text, 0, 158) - 1) .. "…" end
     return {id = msg.id, date = msg.date, peer = msg.peer, from = msg.from,
-        kind = msg.kind, outgoing = msg.outgoing, text = text}
+        kind = msg.kind, outgoing = msg.outgoing, text = text,
+        spoiler = spoiler(raw), restricted = restricted(raw)}
 end
 
 local function project(result)

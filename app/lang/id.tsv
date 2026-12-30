@@ -12,7 +12,6 @@ Scrolling · Reversed	Gulir terbalik
 Standby	Siaga
 Forget this reader	Lupakan perangkat ini
 Lock Papergram	Kunci Papergram
-Test connection	Uji koneksi
 Down shows older messages.	Tekan bawah untuk pesan lama.
 Up shows older messages.	Tekan atas untuk pesan lama.
 Standby checks the unread count every ten minutes when enabled.	Saat siaga, jumlah pesan belum dibaca diperiksa tiap 10 menit.
@@ -85,9 +84,6 @@ Check lock screen	Periksa layar kunci
 Could not clear the saved count. Check storage and try again.	Gagal menghapus jumlah. Periksa penyimpanan dan coba lagi.
 
 Checking Telegram…	Memeriksa Telegram…
-Contacting Telegram over Wi-Fi. No account or messages are needed.	Menghubungi Telegram lewat Wi-Fi. Tidak perlu akun atau pesan.
-Telegram responded	Telegram merespons
-Secure WebSocket request failed.	Permintaan melalui koneksi WebSocket aman gagal.
 Check the clock	Periksa jam
 Set the reader’s date and time and try again.	Atur tanggal dan waktu perangkat lalu coba lagi.
 Could not connect	Gagal terhubung
@@ -122,7 +118,6 @@ Telegram could not confirm the sign-in. Try again.	Telegram gagal mengonfirmasi 
 Could not link	Gagal menautkan
 Requesting a fresh code…	Meminta kode baru…
 Continue	Lanjutkan
-Check connection	Periksa koneksi
 On your phone, open Telegram.\nGo to Settings, then Devices.\nChoose Link Desktop Device and scan.	Buka Telegram di ponsel.\nPengaturan → Perangkat.\nTautkan komputer lalu pindai.
 
 Session not saved	Sesi tidak tersimpan
@@ -133,7 +128,6 @@ Revoke this reader in Telegram under Settings and Devices.	Hapus perangkat ini d
 Forget this reader?	Lupakan perangkat ini?
 Delete the encrypted session and unread count from this reader. To revoke access on Telegram, remove this device in Telegram’s Devices menu too.	Hapus sesi terenkripsi dan jumlah pesan belum dibaca dari perangkat. Untuk mencabut akses, hapus juga perangkat dari menu Perangkat di Telegram.
 Remove local session	Hapus sesi lokal
-Telegram confirmed a new encryption key. No login was attempted.	Telegram mengonfirmasi kunci enkripsi baru. Tidak ada upaya masuk.
 Checking password…	Memeriksa kata sandi…
 Session only · sign in again after closing	Hanya sesi ini · masuk lagi setelah ditutup
 Reactions	Reaksi
@@ -238,3 +232,10 @@ Set a PIN?	Atur PIN?
 A PIN protects chats on this reader only. It is separate from your Telegram password.	PIN hanya melindungi obrolan di perangkat ini. PIN terpisah dari kata sandi Telegram Anda.
 No, exit without a PIN	Tidak, keluar tanpa PIN
 Exit	Keluar
+Reader activation	Aktivasi perangkat
+Scan this public key with your phone camera and send it to the publisher of this private build.	Pindai kunci publik ini dengan kamera ponsel dan kirimkan ke penerbit versi privat ini.
+Open Papergram	Buka Papergram
+Latest message	Pesan terbaru
+Widget previews	Pratinjau widget
+Show the latest message on the dashboard? Xteink saves this text outside Papergram.	Tampilkan pesan terbaru di dasbor? Xteink menyimpan teks ini di luar Papergram.
+Enable previews	Aktifkan pratinjau

@@ -1,6 +1,5 @@
 -- Drive the packaged entry point on a new installation with no credentials.
--- The public probe uses synthetic HTTP responses. For the credential-free
--- diagnostic, stub only LuaGram's complete authenticated exchange job.
+-- Exercise the public route selection with synthetic HTTP responses.
 require("index")
 local function noop() end
 local ctx = {input = {}, clock = {}, device = {}, state = {}, storage = {}, fonts = {},
@@ -94,18 +93,6 @@ local function tap(y)
     assert(on_input(ctx, {type = "pointer", x = 240, y = y, phase = "up", gesture = "tap"}))
 end
 
-local complete, cancelled
-package.loaded["luagram.authorize"] = {
-    check = function(adapter, dc, done)
-        assert(dc == 2 and adapter.protocol() == "HTTPS" and not complete)
-        complete = function(ok, reason)
-            complete = nil
-            done(ok, reason)
-        end
-        return {cancel = function() cancelled = true end}
-    end,
-}
-
 local function launch(model, pointer)
     ctx.device.model, ctx.input.pointer = model, pointer
     on_load(ctx)
@@ -115,32 +102,12 @@ local function launch(model, pointer)
     assert(count == 4, "Unexpected welcome copy")
     if pointer then tap(600) else press("ok") end
     see("This build is missing its Telegram app credentials.")
-    see("Sign-in unavailable", "Check connection", "Back")
+    see("Sign-in unavailable", "About & support", "Back")
+    assert(not drawn["Check connection"])
     assert(not ctx.net.finish and not next(ctx.state))
 end
 
--- A connection check creates a key without a login. The result must not imply
--- that an account was authorized or contain the server's raw response.
-local function check(result, ...)
-    press("ok")
-    see("Checking Telegram…")
-    complete(not result, result)
-    see(...)
-    assert(not drawn["Chats"] and not next(ctx.state))
-    press("back")
-    see("Sign-in unavailable", "Check connection", "Back")
-end
-
 launch("x4_classic", false)
-check("http_403", "Telegram request failed", "HTTP status 403")
-check("no_network", "The reader reported no network.")
-local invalid = "The Telegram response was incomplete or invalid."
-check("unexpected_response", invalid)
-check("key_exchange_failed", "Papergram could not start a secure Telegram connection.")
-check("ping_failed", invalid)
-check("PRIVATE_ERROR", "Telegram request failed")
-check(nil, "Telegram responded", "Telegram confirmed a new encryption key. No login was attempted.\n\nHTTPS")
-press("down")
 press("ok")
 see("About & support", "How it works", "Privacy & security", "Report an issue")
 press("back")
@@ -150,29 +117,35 @@ press("ok")
 see("Sign in")
 on_leave(ctx)
 
--- On Pro, the only welcome target opens sign-in. A cancelled network check
--- must not replace that screen if its completion arrives late.
 launch("x4_pro", true)
-tap(532)
-see("Checking Telegram…")
-press("back")
-assert(cancelled)
-complete(true)
-see("Sign-in unavailable", "Check connection", "Back")
 tap(684)
 see("Sign in")
 on_leave(ctx)
--- The authenticated load still checks the PIN. The envelope header
--- selects the welcome label without opening a network connection.
+-- A protected record always waits for a deliberate Unlock action.
+-- Missing credentials cannot silently turn a saved session into a new login.
 function ctx.storage:exists() return true end
+local legacy_prompt
+function ctx.input:text(options)
+    assert(options.secret)
+    legacy_prompt = options.title
+end
 for _, version in ipairs({"LGS1", "LGS2", "LGP1", "LGP2"}) do
+    legacy_prompt = nil
     local protected = version:sub(3,3) == "P"
     function ctx.storage:read()
         return version .. ("e"):rep(294 + (protected and 48 or 0))
     end
     on_load(ctx)
-    see(protected and "Unlock" or "Open")
-    assert(not drawn[protected and "Open" or "Unlock"] and not drawn["App PIN"] and not drawn["Sign in"])
+    if version == "LGS1" then
+        assert(legacy_prompt == "Open")
+        see("Refreshing chats…")
+    elseif protected then
+        see("Unlock")
+    elseif version == "LGS2" then
+        see("Could not link", "Try again", "Forget this reader")
+    end
+    assert(not drawn["Open"] and not drawn["App PIN"] and not drawn["Sign in"])
+    if version ~= "LGS1" then assert(not legacy_prompt) end
     on_leave(ctx)
 end
 print("Single-action sign-in, Classic keys, Pro taps and Telegram probe outcomes passed")

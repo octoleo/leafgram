@@ -12,7 +12,6 @@ Scrolling · Reversed	스크롤 · 반대
 Standby	대기 중 동기화
 Forget this reader	이 기기 삭제
 Lock Papergram	Papergram 잠금
-Test connection	연결 테스트
 Down shows older messages.	아래로 이전 메시지를 봅니다.
 Up shows older messages.	위로 이전 메시지를 봅니다.
 Standby checks the unread count every ten minutes when enabled.	대기 모드에서 10분마다 안 읽은 수를 확인합니다.
@@ -85,9 +84,6 @@ Check lock screen	잠금 화면 확인
 Could not clear the saved count. Check storage and try again.	저장된 개수를 지울 수 없습니다. 저장소를 확인하고 다시 시도하세요.
 
 Checking Telegram…	Telegram 확인 중…
-Contacting Telegram over Wi-Fi. No account or messages are needed.	Wi-Fi로 Telegram에 연결합니다. 계정이나 메시지가 필요 없습니다.
-Telegram responded	Telegram 응답 확인
-Secure WebSocket request failed.	보안 WebSocket 연결을 통한 요청에 실패했습니다.
 Check the clock	시계 확인
 Set the reader’s date and time and try again.	기기 날짜와 시간을 설정한 뒤 다시 시도하세요.
 Could not connect	연결 실패
@@ -122,7 +118,6 @@ Telegram could not confirm the sign-in. Try again.	Telegram이 로그인을 확�
 Could not link	연결 실패
 Requesting a fresh code…	새 코드 요청 중…
 Continue	계속
-Check connection	연결 확인
 On your phone, open Telegram.\nGo to Settings, then Devices.\nChoose Link Desktop Device and scan.	휴대폰에서 Telegram을 여세요.\n설정에서 기기를 선택하세요.\n데스크톱 기기 연결을 눌러 스캔하세요.
 
 Session not saved	세션 저장 안 됨
@@ -133,7 +128,6 @@ Revoke this reader in Telegram under Settings and Devices.	Telegram 설정 → �
 Forget this reader?	이 기기를 삭제할까요?
 Delete the encrypted session and unread count from this reader. To revoke access on Telegram, remove this device in Telegram’s Devices menu too.	이 기기의 암호화된 세션과 안 읽은 개수를 삭제합니다. 접근 권한을 취소하려면 Telegram의 기기 목록에서도 삭제하세요.
 Remove local session	로컬 세션 삭제
-Telegram confirmed a new encryption key. No login was attempted.	Telegram에서 새 암호화 키를 확인했습니다. 로그인을 시도하지 않았습니다.
 Checking password…	비밀번호 확인 중…
 Session only · sign in again after closing	이번에만 로그인 · 종료하면 다시 로그인해야 합니다
 Reactions	반응
@@ -238,3 +232,10 @@ Set a PIN?	PIN을 설정할까요?
 A PIN protects chats on this reader only. It is separate from your Telegram password.	PIN은 이 기기의 대화만 보호합니다. Telegram 비밀번호와는 별개입니다.
 No, exit without a PIN	PIN 없이 닫기
 Exit	닫기
+Reader activation	리더기 활성화
+Scan this public key with your phone camera and send it to the publisher of this private build.	휴대폰 카메라로 이 공개 키를 스캔한 뒤 이 비공개 버전의 배포자에게 보내세요.
+Open Papergram	Papergram 열기
+Latest message	최근 메시지
+Widget previews	위젯 미리보기
+Show the latest message on the dashboard? Xteink saves this text outside Papergram.	대시보드에 최근 메시지를 표시할까요? Xteink는 이 텍스트를 Papergram 외부에 저장합니다.
+Enable previews	미리보기 켜기

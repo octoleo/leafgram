@@ -65,13 +65,15 @@ jobs:
         id: recipient
         env:
           PUBLIC_KEY: ${{ vars.PAPERGRAM_STUDIO_PUBLIC_KEY }}
+          READER_KEY: ${{ vars.PAPERGRAM_READER_PUBLIC_KEY }}
         run: |
-          if [[ -z $PUBLIC_KEY && $GITHUB_EVENT_NAME == push ]]; then
+          if [[ -z $PUBLIC_KEY && -z $READER_KEY && $GITHUB_EVENT_NAME == push ]]; then
             echo "Private preview skipped. Set PAPERGRAM_STUDIO_PUBLIC_KEY in papergram-studio." >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
           [[ $PUBLIC_KEY =~ ^[a-f0-9]{64}$ ]] || { echo "Set PAPERGRAM_STUDIO_PUBLIC_KEY in papergram-studio."; exit 1; }
           echo "enrolled=true" >> "$GITHUB_OUTPUT"
+          if [[ -n $READER_KEY ]]; then echo "reader=true" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         if: steps.recipient.outputs.enrolled == 'true'
         with:
@@ -88,17 +90,21 @@ jobs:
         if: steps.recipient.outputs.enrolled == 'true'
         env:
           PAPERGRAM_STUDIO_PUBLIC_KEY: ${{ vars.PAPERGRAM_STUDIO_PUBLIC_KEY }}
+          PAPERGRAM_READER_PUBLIC_KEY: ${{ vars.PAPERGRAM_READER_PUBLIC_KEY }}
           PAPERGRAM_API_ID: ${{ secrets.PAPERGRAM_API_ID }}
           PAPERGRAM_API_HASH: ${{ secrets.PAPERGRAM_API_HASH }}
           PAPERGRAM_VAULT_KEY: ${{ secrets.PAPERGRAM_VAULT_KEY }}
         run: |
           ulimit -c 0
-          node tools/seal-studio.mjs "$RUNNER_TEMP/papergram.sealed"
+          node tools/seal-studio.mjs "$RUNNER_TEMP/papergram.sealed" "$RUNNER_TEMP/papergram-reader.sealed"
       - name: Stage and validate the encrypted preview
         if: steps.recipient.outputs.enrolled == 'true'
         run: |
           sudo apt-get update
           sudo apt-get install -y lua5.4
+          if [[ "${{ steps.recipient.outputs.reader }}" == true ]]; then
+            export PAPERGRAM_READER_SEALED_FILE="$RUNNER_TEMP/papergram-reader.sealed"
+          fi
           PAPERGRAM_STUDIO_INPUT=1 PAPERGRAM_SEALED_FILE="$RUNNER_TEMP/papergram.sealed" \
             LUA=lua5.4 LUAGRAM_ROOT=.tools/luagram bash tools/bundle
           test ! -e dist/papergram/docs/studio.configuration.json

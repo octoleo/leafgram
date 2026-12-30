@@ -12,7 +12,6 @@ Scrolling · Reversed	捲動 · 反向
 Standby	待機同步
 Forget this reader	忘記此閱讀器
 Lock Papergram	鎖定 Papergram
-Test connection	測試連線
 Down shows older messages.	按下鍵查看較早的訊息。
 Up shows older messages.	按上鍵查看較早的訊息。
 Standby checks the unread count every ten minutes when enabled.	開啟待機同步後，每十分鐘檢查一次未讀數。
@@ -85,9 +84,6 @@ Check lock screen	檢查鎖定畫面
 Could not clear the saved count. Check storage and try again.	無法清除已儲存的數量。請檢查儲存空間後重試。
 
 Checking Telegram…	正在檢查 Telegram…
-Contacting Telegram over Wi-Fi. No account or messages are needed.	正在透過 Wi-Fi 連線 Telegram。無需帳號或訊息。
-Telegram responded	Telegram 已回應
-Secure WebSocket request failed.	透過安全 WebSocket 連線傳送的請求失敗。
 Check the clock	檢查時鐘
 Set the reader’s date and time and try again.	請設定閱讀器的日期和時間後重試。
 Could not connect	連線失敗
@@ -122,7 +118,6 @@ Telegram could not confirm the sign-in. Try again.	Telegram 無法確認登入�
 Could not link	連結失敗
 Requesting a fresh code…	正在要求新碼…
 Continue	繼續
-Check connection	檢查連線
 On your phone, open Telegram.\nGo to Settings, then Devices.\nChoose Link Desktop Device and scan.	在手機上開啟 Telegram。\n前往「設定」中的「裝置」。\n選「連結桌面裝置」並掃碼。
 
 Session not saved	工作階段未儲存
@@ -133,7 +128,6 @@ Revoke this reader in Telegram under Settings and Devices.	請在 Telegram 的�
 Forget this reader?	忘記此閱讀器？
 Delete the encrypted session and unread count from this reader. To revoke access on Telegram, remove this device in Telegram’s Devices menu too.	刪除此閱讀器上的加密工作階段和未讀數。若要撤銷存取權，還需在 Telegram 的裝置清單移除此裝置。
 Remove local session	移除本機工作階段
-Telegram confirmed a new encryption key. No login was attempted.	Telegram 已確認新的加密金鑰。未嘗試登入。
 Checking password…	正在驗證密碼…
 Session only · sign in again after closing	僅限本次使用 · 關閉後需重新登入
 Reactions	表情回應
@@ -238,3 +232,10 @@ Set a PIN?	設定 PIN 碼？
 A PIN protects chats on this reader only. It is separate from your Telegram password.	PIN 碼只保護此閱讀器上的聊天，與 Telegram 密碼無關。
 No, exit without a PIN	不設定，直接離開
 Exit	離開
+Reader activation	啟用閱讀器
+Scan this public key with your phone camera and send it to the publisher of this private build.	用手機相機掃描此公開金鑰，並將金鑰傳給這個非公開版本的發行者。
+Open Papergram	開啟 Papergram
+Latest message	最新訊息
+Widget previews	小工具預覽
+Show the latest message on the dashboard? Xteink saves this text outside Papergram.	要在儀表板顯示最新訊息嗎？Xteink 會將這段文字儲存在 Papergram 之外。
+Enable previews	啟用預覽

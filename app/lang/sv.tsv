@@ -12,7 +12,6 @@ Scrolling · Reversed	Omvänd rullning
 Standby	Viloläge
 Forget this reader	Glöm läsplattan
 Lock Papergram	Lås Papergram
-Test connection	Testa anslutning
 Down shows older messages.	Ned visar äldre meddelanden.
 Up shows older messages.	Upp visar äldre meddelanden.
 Standby checks the unread count every ten minutes when enabled.	I viloläge kontrolleras antalet olästa var tionde minut.
@@ -85,9 +84,6 @@ Check lock screen	Kontrollera låsskärmen
 Could not clear the saved count. Check storage and try again.	Kunde inte rensa antalet. Kontrollera lagringen och försök igen.
 
 Checking Telegram…	Testar Telegram…
-Contacting Telegram over Wi-Fi. No account or messages are needed.	Kontaktar Telegram via wifi. Inget konto eller meddelande behövs.
-Telegram responded	Telegram svarade
-Secure WebSocket request failed.	Begäran via den säkra WebSocket-anslutningen misslyckades.
 Check the clock	Kontrollera klockan
 Set the reader’s date and time and try again.	Ställ in datum och tid på läsplattan och försök igen.
 Could not connect	Kunde inte ansluta
@@ -122,7 +118,6 @@ Telegram could not confirm the sign-in. Try again.	Telegram kunde inte bekräfta
 Could not link	Kunde inte länka
 Requesting a fresh code…	Begär ny kod…
 Continue	Fortsätt
-Check connection	Kontrollera anslutning
 On your phone, open Telegram.\nGo to Settings, then Devices.\nChoose Link Desktop Device and scan.	Öppna Telegram på mobilen.\nInställningar → Enheter.\nLänka en dator och skanna.
 
 Session not saved	Sessionen sparades inte
@@ -133,7 +128,6 @@ Revoke this reader in Telegram under Settings and Devices.	Ta bort läsplattan i
 Forget this reader?	Glöm läsplattan?
 Delete the encrypted session and unread count from this reader. To revoke access on Telegram, remove this device in Telegram’s Devices menu too.	Den krypterade sessionen och antalet olästa tas bort här. För att återkalla åtkomsten, ta också bort läsplattan under Enheter i Telegram.
 Remove local session	Ta bort lokal session
-Telegram confirmed a new encryption key. No login was attempted.	Telegram bekräftade en ny krypteringsnyckel. Inget inloggningsförsök gjordes.
 Checking password…	Kontrollerar lösenord…
 Session only · sign in again after closing	Endast denna session · logga in igen efter stängning
 Reactions	Reaktioner
@@ -238,3 +232,10 @@ Set a PIN?	Ange en PIN-kod?
 A PIN protects chats on this reader only. It is separate from your Telegram password.	PIN-koden skyddar bara chattarna på den här läsplattan. Den är separat från ditt Telegram-lösenord.
 No, exit without a PIN	Nej, stäng utan PIN-kod
 Exit	Stäng
+Reader activation	Aktivera läsplattan
+Scan this public key with your phone camera and send it to the publisher of this private build.	Skanna den här öppna nyckeln med mobilkameran och skicka den till utgivaren av den privata versionen.
+Open Papergram	Öppna Papergram
+Latest message	Senaste meddelandet
+Widget previews	Förhandsvisning i widgeten
+Show the latest message on the dashboard? Xteink saves this text outside Papergram.	Visa det senaste meddelandet på översiktspanelen? Xteink sparar texten utanför Papergram.
+Enable previews	Visa förhandsvisningar

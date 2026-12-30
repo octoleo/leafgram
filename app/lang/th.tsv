@@ -12,7 +12,6 @@ Scrolling · Reversed	เลื่อนแบบกลับทิศ
 Standby	โหมดสแตนด์บาย
 Forget this reader	ลืมเครื่องอ่านนี้
 Lock Papergram	ล็อก Papergram
-Test connection	ทดสอบการเชื่อมต่อ
 Down shows older messages.	กดลงเพื่อดูข้อความเก่า
 Up shows older messages.	กดขึ้นเพื่อดูข้อความเก่า
 Standby checks the unread count every ten minutes when enabled.	โหมดสแตนด์บายตรวจจำนวนข้อความที่ยังไม่อ่านทุก 10 นาที
@@ -85,9 +84,6 @@ Check lock screen	ตรวจหน้าจอล็อก
 Could not clear the saved count. Check storage and try again.	ล้างจำนวนที่บันทึกไว้ไม่ได้ ตรวจพื้นที่จัดเก็บแล้วลองใหม่
 
 Checking Telegram…	กำลังตรวจสอบ Telegram…
-Contacting Telegram over Wi-Fi. No account or messages are needed.	กำลังติดต่อ Telegram ผ่าน Wi-Fi ไม่ต้องใช้บัญชีหรือข้อความ
-Telegram responded	Telegram ตอบกลับแล้ว
-Secure WebSocket request failed.	ส่งคำขอผ่านการเชื่อมต่อ WebSocket ที่ปลอดภัยไม่สำเร็จ
 Check the clock	ตรวจสอบนาฬิกา
 Set the reader’s date and time and try again.	ตั้งวันที่และเวลาของเครื่องอ่านแล้วลองใหม่
 Could not connect	เชื่อมต่อไม่ได้
@@ -122,7 +118,6 @@ Telegram could not confirm the sign-in. Try again.	Telegram ยืนยัน�
 Could not link	เชื่อมโยงไม่ได้
 Requesting a fresh code…	กำลังขอรหัสใหม่…
 Continue	ดำเนินการต่อ
-Check connection	ตรวจสอบการเชื่อมต่อ
 On your phone, open Telegram.\nGo to Settings, then Devices.\nChoose Link Desktop Device and scan.	เปิด Telegram บนโทรศัพท์\nไปที่การตั้งค่า → อุปกรณ์\nเลือกเชื่อมโยงคอมพิวเตอร์แล้วสแกน
 
 Session not saved	ไม่ได้บันทึกเซสชัน
@@ -133,7 +128,6 @@ Revoke this reader in Telegram under Settings and Devices.	นำเครื่
 Forget this reader?	ลืมเครื่องอ่านนี้ไหม
 Delete the encrypted session and unread count from this reader. To revoke access on Telegram, remove this device in Telegram’s Devices menu too.	ลบเซสชันที่เข้ารหัสและจำนวนที่ยังไม่อ่านออกจากเครื่องนี้ หากต้องการเพิกถอนสิทธิ์ ให้ลบเครื่องนี้จากเมนูอุปกรณ์ใน Telegram ด้วย
 Remove local session	ลบเซสชันในเครื่อง
-Telegram confirmed a new encryption key. No login was attempted.	Telegram ยืนยันคีย์เข้ารหัสใหม่แล้ว ไม่มีการพยายามเข้าสู่ระบบ
 Checking password…	กำลังตรวจสอบรหัสผ่าน…
 Session only · sign in again after closing	เฉพาะครั้งนี้ · เมื่อปิดแล้วให้เข้าสู่ระบบอีกครั้ง
 Reactions	การแสดงความรู้สึก
@@ -238,3 +232,10 @@ Set a PIN?	ตั้ง PIN ไหม
 A PIN protects chats on this reader only. It is separate from your Telegram password.	PIN ใช้ป้องกันแชตบนเครื่องอ่านนี้เท่านั้น และแยกจากรหัสผ่าน Telegram
 No, exit without a PIN	ออกโดยไม่ตั้ง PIN
 Exit	ออก
+Reader activation	เปิดใช้งานเครื่องอ่าน
+Scan this public key with your phone camera and send it to the publisher of this private build.	ใช้กล้องโทรศัพท์สแกนกุญแจสาธารณะนี้ แล้วส่งให้ผู้เผยแพร่เวอร์ชันส่วนตัวนี้
+Open Papergram	เปิด Papergram
+Latest message	ข้อความล่าสุด
+Widget previews	ตัวอย่างในวิดเจ็ต
+Show the latest message on the dashboard? Xteink saves this text outside Papergram.	แสดงข้อความล่าสุดบนแดชบอร์ดไหม Xteink จะบันทึกข้อความนี้ไว้นอก Papergram
+Enable previews	เปิดการแสดงตัวอย่าง

@@ -2,7 +2,7 @@
   "app_id": "octoleo.papergram",
   "display_name": "Papergram",
   "description": "Telegram for Xteink. Your chat on paper. Papergram uses the Telegram API. Standby checks unread counts over Wi-Fi every ten minutes.",
-  "author": "Vast Development Method",
+  "author": "Llewellyn",
   "version": "0.1.0",
   "api": "2.40",
   "entry": "index.lua",
@@ -10,6 +10,36 @@
   "app_icon_s": "app_icon_s",
   "app_icon_l": "app_icon_l",
   "permissions": ["net"],
+  "widgets": [{
+    "id": "latest",
+    "name": "Latest message",
+    "names": {
+      "cs": "Poslední zpráva",
+      "de": "Letzte Nachricht",
+      "en": "Latest message",
+      "es": "Último mensaje",
+      "fr": "Dernier message",
+      "id": "Pesan terbaru",
+      "it": "Ultimo messaggio",
+      "ja": "最新のメッセージ",
+      "ko": "최근 메시지",
+      "nl": "Laatste bericht",
+      "pl": "Ostatnia wiadomość",
+      "pt": "Última mensagem",
+      "ru": "Последнее сообщение",
+      "sv": "Senaste meddelandet",
+      "th": "ข้อความล่าสุด",
+      "vi": "Tin nhắn mới nhất",
+      "zh-TW": "最新訊息",
+      "zh": "最新消息"
+    },
+    "lock": false,
+    "layouts": {
+      "1x1": "widgets/latest_1x1.json",
+      "2x1": "widgets/latest_2x1.json",
+      "2x2": "widgets/latest_2x2.json"
+    }
+  }],
   "lockscreen": {
     "entry": "lock.lua",
     "interval_sec": 600,
