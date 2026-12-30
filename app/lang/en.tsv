@@ -4,7 +4,7 @@ Cancel	Cancel
 Your chat on paper.	Your chat on paper.
 Telegram for Xteink	Telegram for Xteink
 Link with Telegram	Link with Telegram
-Unlock chats	Unlock chats
+Open	Open
 Settings	Settings
 Back to chats	Back to chats
 Scrolling · Normal	Scrolling · Normal
@@ -223,17 +223,18 @@ Enter your current PIN.	Enter your current PIN.
 PIN required	PIN required
 About & support	About & support
 Version {version}	Version {version}
-Papergram is an OctoLeo project. OctoLeo is part of Vast Development Method.	Papergram is an OctoLeo project. OctoLeo is part of Vast Development Method.
+Papergram is a project of Vast Development Method.	Papergram is a project of Vast Development Method.
 How it works	How it works
 Link your reader by scanning the QR code with Telegram on your phone.	Link your reader by scanning the QR code with Telegram on your phone.
 Papergram connects directly to Telegram. Opening a chat fetches the latest messages and marks the messages you view as read.	Papergram connects directly to Telegram. Opening a chat fetches the latest messages and marks the messages you view as read.
 Privacy & security	Privacy & security
 Chats and photos stay in memory. This reader encrypts saved sessions with AES-256-GCM.	Chats and photos stay in memory. This reader encrypts saved sessions with AES-256-GCM.
 An optional PIN locks the inbox. Standby can still check unread counts.	An optional PIN locks the inbox. Standby can still check unread counts.
-Telegram cloud chats are not end-to-end encrypted.	Telegram cloud chats are not end-to-end encrypted.
+Private chats, groups and channels are encrypted between this reader and Telegram. Papergram does not support end-to-end encrypted Secret Chats.	Private chats, groups and channels are encrypted between this reader and Telegram. Papergram does not support end-to-end encrypted Secret Chats.
 Report an issue	Report an issue
 Scan with your phone to open GitHub Issues.	Scan with your phone to open GitHub Issues.
 Include the app version and reader model. Keep passwords, login codes and private chats out of reports.	Include the app version and reader model. Keep passwords, login codes and private chats out of reports.
 Set a PIN?	Set a PIN?
 A PIN protects chats on this reader only. It is separate from your Telegram password.	A PIN protects chats on this reader only. It is separate from your Telegram password.
-No, lock without PIN	No, lock without PIN
+No, exit without a PIN	No, exit without a PIN
+Exit	Exit

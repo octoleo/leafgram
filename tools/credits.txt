@@ -1,4 +1,4 @@
-Papergram by OctoLeo
+Papergram is a project of Vast Development Method.
 https://github.com/octoleo/papergram
 
 Includes LuaGram by OctoLeo under the Apache License 2.0.

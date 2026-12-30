@@ -178,7 +178,7 @@ function M.open(ctx, ui, client, home, settings, receiver, on_ready)
             add(actions, cursor and tr("First") or tr("Refresh"), function() inbox() end, cursor and "first" or "refresh")
             if settings then add(actions, tr("Settings"), function() settings(function() inbox(cursor) end) end, "settings") end
             local visible = ui:show({label = label, title = profile.title(account), account = account,
-                actions = actions, back = cursor and function() inbox() end or home,
+                actions = actions, back = home,
                 list = "chats", rows = rows, more = page.next_page and function() inbox(page.next_page) end,
                 dc = client.dc, avatar = function(target, peer, done)
                     if busy or queued or not ui:active(target) then return false end

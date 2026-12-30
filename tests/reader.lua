@@ -162,4 +162,17 @@ see("Sign-in unavailable", "Check connection", "Back")
 tap(684)
 see("Sign in")
 on_leave(ctx)
+-- The authenticated load still checks the PIN. The envelope header
+-- selects the welcome label without opening a network connection.
+function ctx.storage:exists() return true end
+for _, version in ipairs({"LGS1", "LGS2", "LGP1", "LGP2"}) do
+    local protected = version:sub(3,3) == "P"
+    function ctx.storage:read()
+        return version .. ("e"):rep(294 + (protected and 48 or 0))
+    end
+    on_load(ctx)
+    see(protected and "Unlock" or "Open")
+    assert(not drawn[protected and "Open" or "Unlock"] and not drawn["App PIN"] and not drawn["Sign in"])
+    on_leave(ctx)
+end
 print("Single-action sign-in, Classic keys, Pro taps and Telegram probe outcomes passed")

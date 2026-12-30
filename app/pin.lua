@@ -88,7 +88,7 @@ function M.settings(ctx, ui, key, back, on_saved)
     }})
 end
 
--- Only the explicit Lock action may offer setup. Declining is a local
+-- Only the explicit Exit action may offer setup. Declining is a local
 -- preference. It never disables PIN verification on a protected vault.
 function M.lock(ctx, ui, key, back, close)
     if not key or ctx.state.pinOfferDeclined or vault.has_pin(ctx) then
@@ -108,7 +108,7 @@ function M.lock(ctx, ui, key, back, close)
         body=tr("A PIN protects chats on this reader only. It is separate from your Telegram password."),
         actions={
             {text=tr("Set PIN"), run=function() M.settings(ctx, ui, key, back, close) end},
-            {text=tr("No, lock without PIN"), run=decline},
+            {text=tr("No, exit without a PIN"), run=decline},
             {text=tr("Cancel"), run=back},
         }})
 end

@@ -250,7 +250,8 @@ function settings(resume)
             end)
         end
         add(tr("Forget this reader"), "forget", forget)
-        add(tr("Lock Papergram"), "lock", function()
+        local protected = vault.has_pin(ctx)
+        add(protected and tr("Lock Papergram") or tr("Exit"), protected and "lock" or "exit", function()
             require("pin").lock(ctx, ui, sessionKey, settings, home)
         end)
     end
@@ -264,7 +265,10 @@ end
 
 function home()
     cancel()
-    local label = vault.exists(ctx) and tr("Unlock chats") or tr("Sign in")
+    local label = tr("Sign in")
+    if vault.exists(ctx) then
+        label = vault.has_pin(ctx) and tr("Unlock") or tr("Open")
+    end
     ui:show({welcome = true, actions = {{text = label, run = link}}})
 end
 

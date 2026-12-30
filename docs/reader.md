@@ -6,14 +6,14 @@ The reader creates its own [MTProto key](https://core.telegram.org/mtproto/auth_
 
 ### Encrypted Studio build
 
-Use the [private GitHub workflow](development.md#encrypted-github-build) to provision a specific simulator. The installed preview opens the encrypted registration in app memory. Choose **Sign in** and follow the phone instructions below. When a separate vault key was included, choose **Unlock chats** on later visits. The simulator does not need the text file, a desktop app, or a Telegram account session from GitHub.
+Use the [private GitHub workflow](development.md#encrypted-github-build) to provision a specific simulator. The installed preview opens the encrypted registration in app memory. Choose **Sign in** and follow the phone instructions below. When a separate vault key was included, choose **Open** or, with an app PIN, **Unlock** on later visits. The simulator does not need the text file, a desktop app, or a Telegram account session from GitHub.
 
 ### Developer file import
 
 1. Download [Papergram-Setup.html](../tools/Papergram-Setup.html) and open it locally in your browser. It runs offline. Paste the publisher’s Telegram API ID and API hash and choose **Download papergram.txt**. Leave **Include a new session key** checked for encrypted session restore. Each download with that option checked generates a new random key.
 2. Keep the original file private. In Studio, choose the gear next to **Running**, then **Card folder → Add files**. Select the file named exactly `papergram.txt`. If the browser added a number to the filename, rename it first.
 3. Press **Sign in** on the reader. Papergram validates the file and removes the imported copy from the simulated card before contacting Telegram. It keeps the registration in memory for retries until authorization, a rejected registration or exit. Replace or remove invalid files yourself.
-4. To resume after closing, add the **same file** again and choose **Unlock chats**. Only the session key is needed for unlocking. A blank key makes the session temporary.
+4. To resume after closing, add the **same file** again and choose **Open** or **Unlock**. Only the session key is needed for unlocking. A blank key makes the session temporary.
 
 The file contains plaintext secrets. The simulated card is accessible to an authorized Studio connection. Use a private browser session with trusted access only. Never put this file in the editor, project assets, a Git checkout, chat or a public package. Never include a Telegram password or session. Losing the key requires revoking the reader in Telegram and signing in again.
 
@@ -55,9 +55,9 @@ The saved session uses AES-256-GCM with a fresh nonce for each write. The privat
 
 ### App PIN
 
-The first time you choose **Settings → Lock Papergram** without a PIN, select **Set PIN** to create one and lock, or **No, lock without PIN** to lock and skip future offers. **Cancel** returns to Settings without saving a choice. With no PIN, anyone using the reader can tap **Unlock chats** to reopen the inbox. Telegram sign-in never offers a local PIN.
+The first time you choose **Settings → Exit**, select **Set PIN** to create one and lock, or **No, exit without a PIN** to leave chats and skip future offers. **Cancel** returns to Settings without saving a choice. Back from any inbox page returns to the welcome screen without prompting. Back again closes Papergram. With no PIN, anyone using the reader can tap **Open** to reopen the inbox. Telegram sign-in never offers a local PIN.
 
-In a saved session, open **Settings → App PIN**, choose 4 to 12 digits and enter them twice. Leading zeros count. The eye shows or hides the current entry. **Settings → Lock Papergram** closes the inbox and disconnects. After locking or reopening Papergram, select **Unlock chats** and enter the PIN. Changing or removing it requires the current PIN.
+In a saved session, open **Settings → App PIN**, choose 4 to 12 digits and enter them twice. Leading zeros count. The eye shows or hides the current entry. **Settings → Lock Papergram** closes the inbox and disconnects. After locking or reopening Papergram, select **Unlock** and enter the PIN. Changing or removing it requires the current PIN.
 
 The PIN protects the foreground interface. The vault stores a salted verifier inside the encrypted session. Telegram two-step verification and the session encryption key remain independent. The third incorrect attempt starts a five-second delay. Further failures double it up to five minutes. The delay survives reopening the app. A forgotten PIN requires clearing the app’s private data, re-enrolling the simulator and signing in again. Revoke the previous session in Telegram’s **Settings → Devices**.
 
