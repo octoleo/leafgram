@@ -28,7 +28,7 @@ end
 -- Previously sealed vaults can still be opened locally. Do not import
 -- Telegram sessions or ask for the publisher's credentials on the reader.
 local function unlock_legacy(ctx, done)
-    local _, err = ctx.input:text({title = tr("Unlock chats"), secret = true, max_bytes = 48},
+    local _, err = ctx.input:text({title = tr("Open"), secret = true, max_bytes = 48},
         function(_, text)
             if not text then return done(nil, "cancelled") end
             local code = text:lower():gsub("[%s%-]", "")

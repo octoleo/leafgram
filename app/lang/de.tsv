@@ -4,7 +4,7 @@ Cancel	Abbrechen
 Your chat on paper.	Dein Chat auf Papier.
 Telegram for Xteink	Telegram für Xteink
 Link with Telegram	Telegram verbinden
-Unlock chats	Chats entsperren
+Open	Öffnen
 Settings	Optionen
 Back to chats	Zurück zu Chats
 Scrolling · Normal	Scrollen · Normal
@@ -223,17 +223,18 @@ Enter your current PIN.	Gib deine aktuelle PIN ein.
 PIN required	PIN erforderlich
 About & support	Info und Hilfe
 Version {version}	Version {version}
-Papergram is an OctoLeo project. OctoLeo is part of Vast Development Method.	Papergram ist ein Projekt von OctoLeo. OctoLeo gehört zu Vast Development Method.
+Papergram is a project of Vast Development Method.	Papergram ist ein Projekt von Vast Development Method.
 How it works	So funktioniert es
 Link your reader by scanning the QR code with Telegram on your phone.	Scanne den QR-Code mit Telegram auf deinem Handy, um deinen Reader zu verbinden.
 Papergram connects directly to Telegram. Opening a chat fetches the latest messages and marks the messages you view as read.	Papergram verbindet sich direkt mit Telegram. Beim Öffnen eines Chats lädt es die neuesten Nachrichten und markiert die angezeigten als gelesen.
 Privacy & security	Datenschutz und Sicherheit
 Chats and photos stay in memory. This reader encrypts saved sessions with AES-256-GCM.	Chats und Fotos bleiben im Arbeitsspeicher. Der Reader verschlüsselt gespeicherte Sitzungen mit AES-256-GCM.
 An optional PIN locks the inbox. Standby can still check unread counts.	Eine optionale PIN schützt deine Chats. Im Standby kann der Reader weiterhin die Anzahl ungelesener Nachrichten abrufen.
-Telegram cloud chats are not end-to-end encrypted.	Telegram-Cloud-Chats sind nicht Ende-zu-Ende-verschlüsselt.
+Private chats, groups and channels are encrypted between this reader and Telegram. Papergram does not support end-to-end encrypted Secret Chats.	Private Chats, Gruppen und Kanäle werden zwischen diesem Reader und Telegram verschlüsselt übertragen. Papergram unterstützt keine geheimen Chats mit Ende-zu-Ende-Verschlüsselung.
 Report an issue	Problem melden
 Scan with your phone to open GitHub Issues.	Scanne den Code mit deinem Handy, um GitHub Issues zu öffnen.
 Include the app version and reader model. Keep passwords, login codes and private chats out of reports.	Gib die App-Version und das Reader-Modell an. Lass Passwörter, Anmeldecodes und private Chats weg.
 Set a PIN?	PIN einrichten?
 A PIN protects chats on this reader only. It is separate from your Telegram password.	Die PIN schützt deine Chats nur auf diesem Reader. Sie ist unabhängig von deinem Telegram-Passwort.
-No, lock without PIN	Nein, ohne PIN sperren
+No, exit without a PIN	Nein, ohne PIN schließen
+Exit	Schließen

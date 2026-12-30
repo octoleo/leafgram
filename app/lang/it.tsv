@@ -4,7 +4,7 @@ Cancel	Annulla
 Your chat on paper.	La tua chat su carta.
 Telegram for Xteink	Telegram per Xteink
 Link with Telegram	Collega Telegram
-Unlock chats	Sblocca chat
+Open	Apri
 Settings	Opzioni
 Back to chats	Torna alle chat
 Scrolling · Normal	Scorrimento normale
@@ -223,17 +223,18 @@ Enter your current PIN.	Inserisci il PIN attuale.
 PIN required	PIN richiesto
 About & support	Info e assistenza
 Version {version}	Versione {version}
-Papergram is an OctoLeo project. OctoLeo is part of Vast Development Method.	Papergram è un progetto di OctoLeo. OctoLeo fa parte di Vast Development Method.
+Papergram is a project of Vast Development Method.	Papergram è un progetto di Vast Development Method.
 How it works	Come funziona
 Link your reader by scanning the QR code with Telegram on your phone.	Per collegare il lettore, scansiona il codice QR con Telegram sul telefono.
 Papergram connects directly to Telegram. Opening a chat fetches the latest messages and marks the messages you view as read.	Papergram si collega direttamente a Telegram. Quando apri una chat, carica i messaggi più recenti e segna come letti quelli che visualizzi.
 Privacy & security	Privacy e sicurezza
 Chats and photos stay in memory. This reader encrypts saved sessions with AES-256-GCM.	Chat e foto restano in memoria. Il lettore cifra le sessioni salvate con AES-256-GCM.
 An optional PIN locks the inbox. Standby can still check unread counts.	Un PIN facoltativo blocca l’accesso alle chat. In standby il lettore può ancora contare i messaggi non letti.
-Telegram cloud chats are not end-to-end encrypted.	Le chat nel cloud di Telegram non usano la crittografia end-to-end.
+Private chats, groups and channels are encrypted between this reader and Telegram. Papergram does not support end-to-end encrypted Secret Chats.	Chat private, gruppi e canali sono cifrati tra il lettore e Telegram. Papergram non supporta le chat segrete con crittografia end-to-end.
 Report an issue	Segnala un problema
 Scan with your phone to open GitHub Issues.	Scansiona il codice con il telefono per aprire GitHub Issues.
 Include the app version and reader model. Keep passwords, login codes and private chats out of reports.	Indica la versione dell’app e il modello del lettore. Non includere password, codici di accesso o chat private.
 Set a PIN?	Impostare un PIN?
 A PIN protects chats on this reader only. It is separate from your Telegram password.	Il PIN protegge le chat solo su questo lettore. È distinto dalla password di Telegram.
-No, lock without PIN	No, blocca senza PIN
+No, exit without a PIN	No, esci senza PIN
+Exit	Esci

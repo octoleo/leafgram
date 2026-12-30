@@ -4,7 +4,7 @@ Cancel	取消
 Your chat on paper.	紙上暢聊。
 Telegram for Xteink	適用於 Xteink 的 Telegram
 Link with Telegram	連結 Telegram
-Unlock chats	解鎖聊天
+Open	開啟
 Settings	設定
 Back to chats	返回聊天
 Scrolling · Normal	捲動 · 正常
@@ -223,17 +223,18 @@ Enter your current PIN.	請輸入目前的 PIN 碼。
 PIN required	需要 PIN 碼
 About & support	關於與支援
 Version {version}	版本 {version}
-Papergram is an OctoLeo project. OctoLeo is part of Vast Development Method.	Papergram 是 OctoLeo 的專案。OctoLeo 隸屬於 Vast Development Method。
+Papergram is a project of Vast Development Method.	Papergram 是 Vast Development Method 的專案。
 How it works	使用說明
 Link your reader by scanning the QR code with Telegram on your phone.	使用手機上的 Telegram 掃描 QR 碼，即可連結閱讀器。
 Papergram connects directly to Telegram. Opening a chat fetches the latest messages and marks the messages you view as read.	Papergram 會直接連線至 Telegram。開啟聊天時會取得最新訊息，並將你看過的訊息標示為已讀。
 Privacy & security	隱私與安全
 Chats and photos stay in memory. This reader encrypts saved sessions with AES-256-GCM.	聊天與相片只留在記憶體中。閱讀器會以 AES-256-GCM 加密儲存的登入工作階段。
 An optional PIN locks the inbox. Standby can still check unread counts.	可用 PIN 碼鎖定聊天清單。待機時仍可檢查未讀訊息數量。
-Telegram cloud chats are not end-to-end encrypted.	Telegram 雲端聊天未採用端對端加密。
+Private chats, groups and channels are encrypted between this reader and Telegram. Papergram does not support end-to-end encrypted Secret Chats.	私聊、群組和頻道的訊息在此閱讀器與 Telegram 之間加密傳輸。Papergram 不支援端對端加密的秘密聊天。
 Report an issue	回報問題
 Scan with your phone to open GitHub Issues.	用手機掃碼開啟 GitHub Issues。
 Include the app version and reader model. Keep passwords, login codes and private chats out of reports.	請註明應用程式版本與閱讀器型號。請勿在回報中附上密碼、登入驗證碼或私人聊天內容。
 Set a PIN?	設定 PIN 碼？
 A PIN protects chats on this reader only. It is separate from your Telegram password.	PIN 碼只保護此閱讀器上的聊天，與 Telegram 密碼無關。
-No, lock without PIN	不設定，直接鎖定
+No, exit without a PIN	不設定，直接離開
+Exit	離開

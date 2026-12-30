@@ -2,7 +2,7 @@
   "app_id": "octoleo.papergram",
   "display_name": "Papergram",
   "description": "Telegram for Xteink. Your chat on paper. Papergram uses the Telegram API. Standby checks unread counts over Wi-Fi every ten minutes.",
-  "author": "OctoLeo",
+  "author": "Vast Development Method",
   "version": "0.1.0",
   "api": "2.40",
   "entry": "index.lua",

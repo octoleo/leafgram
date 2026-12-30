@@ -43,7 +43,7 @@ ctx.storage = {read = function() return stored end}
 open(fill(), true, "locked")
 stored = "LGS1" .. stored:sub(5)
 ctx.input = {text = function(_, opts, done)
-    assert(opts.secret and opts.title == "Unlock chats")
+    assert(opts.secret and opts.title == "Open")
     done(ctx, ("a"):rep(26))
 end}
 ctx.hash = {sha256 = function(_, data)

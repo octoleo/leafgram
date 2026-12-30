@@ -4,7 +4,7 @@ Cancel	ยกเลิก
 Your chat on paper.	แชตของคุณบนกระดาษ
 Telegram for Xteink	Telegram สำหรับ Xteink
 Link with Telegram	เชื่อมต่อ Telegram
-Unlock chats	ปลดล็อกแชต
+Open	เปิด
 Settings	ตั้งค่า
 Back to chats	กลับไปยังแชต
 Scrolling · Normal	เลื่อนแบบปกติ
@@ -223,17 +223,18 @@ Enter your current PIN.	ป้อน PIN ปัจจุบัน
 PIN required	ต้องใช้ PIN
 About & support	เกี่ยวกับและการช่วยเหลือ
 Version {version}	เวอร์ชัน {version}
-Papergram is an OctoLeo project. OctoLeo is part of Vast Development Method.	Papergram เป็นโครงการของ OctoLeo ซึ่งเป็นส่วนหนึ่งของ Vast Development Method
+Papergram is a project of Vast Development Method.	Papergram เป็นโครงการของ Vast Development Method
 How it works	วิธีใช้งาน
 Link your reader by scanning the QR code with Telegram on your phone.	ใช้ Telegram บนโทรศัพท์สแกนคิวอาร์โค้ดเพื่อเชื่อมโยงเครื่องอ่าน
 Papergram connects directly to Telegram. Opening a chat fetches the latest messages and marks the messages you view as read.	Papergram เชื่อมต่อกับ Telegram โดยตรง เมื่อเปิดแชต แอปจะโหลดข้อความล่าสุดและทำเครื่องหมายข้อความที่คุณดูว่าอ่านแล้ว
 Privacy & security	ความเป็นส่วนตัวและความปลอดภัย
 Chats and photos stay in memory. This reader encrypts saved sessions with AES-256-GCM.	แชตและรูปภาพอยู่ในหน่วยความจำเท่านั้น เครื่องอ่านเข้ารหัสเซสชันที่บันทึกไว้ด้วย AES-256-GCM
 An optional PIN locks the inbox. Standby can still check unread counts.	ตั้ง PIN เพื่อล็อกรายการแชตได้ ขณะสแตนด์บายยังตรวจจำนวนข้อความที่ยังไม่ได้อ่านได้
-Telegram cloud chats are not end-to-end encrypted.	แชตบนคลาวด์ของ Telegram ไม่ได้เข้ารหัสแบบต้นทางถึงปลายทาง
+Private chats, groups and channels are encrypted between this reader and Telegram. Papergram does not support end-to-end encrypted Secret Chats.	ข้อความในแชตส่วนตัว กลุ่ม และช่องจะถูกเข้ารหัสระหว่างเครื่องอ่านนี้กับ Telegram ส่วน Papergram ไม่รองรับแชตลับที่เข้ารหัสแบบต้นทางถึงปลายทาง
 Report an issue	รายงานปัญหา
 Scan with your phone to open GitHub Issues.	สแกนด้วยโทรศัพท์เพื่อเปิด GitHub Issues
 Include the app version and reader model. Keep passwords, login codes and private chats out of reports.	ระบุเวอร์ชันแอปและรุ่นเครื่องอ่าน อย่าใส่รหัสผ่าน รหัสเข้าสู่ระบบ หรือข้อความแชตส่วนตัวในรายงาน
 Set a PIN?	ตั้ง PIN ไหม
 A PIN protects chats on this reader only. It is separate from your Telegram password.	PIN ใช้ป้องกันแชตบนเครื่องอ่านนี้เท่านั้น และแยกจากรหัสผ่าน Telegram
-No, lock without PIN	ล็อกโดยไม่ตั้ง PIN
+No, exit without a PIN	ออกโดยไม่ตั้ง PIN
+Exit	ออก

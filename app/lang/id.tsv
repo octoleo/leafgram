@@ -4,7 +4,7 @@ Cancel	Batal
 Your chat on paper.	Obrolanmu di atas kertas.
 Telegram for Xteink	Telegram untuk Xteink
 Link with Telegram	Hubungkan Telegram
-Unlock chats	Buka kunci obrolan
+Open	Buka
 Settings	Setelan
 Back to chats	Kembali ke obrolan
 Scrolling · Normal	Gulir normal
@@ -223,17 +223,18 @@ Enter your current PIN.	Masukkan PIN saat ini.
 PIN required	PIN diperlukan
 About & support	Tentang dan bantuan
 Version {version}	Versi {version}
-Papergram is an OctoLeo project. OctoLeo is part of Vast Development Method.	Papergram adalah proyek OctoLeo. OctoLeo merupakan bagian dari Vast Development Method.
+Papergram is a project of Vast Development Method.	Papergram adalah proyek Vast Development Method.
 How it works	Cara kerja
 Link your reader by scanning the QR code with Telegram on your phone.	Untuk menautkan perangkat, pindai kode QR dengan Telegram di ponsel Anda.
 Papergram connects directly to Telegram. Opening a chat fetches the latest messages and marks the messages you view as read.	Papergram terhubung langsung ke Telegram. Saat Anda membuka obrolan, Papergram memuat pesan terbaru dan menandai pesan yang Anda lihat sebagai sudah dibaca.
 Privacy & security	Privasi dan keamanan
 Chats and photos stay in memory. This reader encrypts saved sessions with AES-256-GCM.	Obrolan dan foto tetap di memori. Perangkat ini mengenkripsi sesi yang disimpan dengan AES-256-GCM.
 An optional PIN locks the inbox. Standby can still check unread counts.	PIN opsional mengunci kotak masuk. Saat siaga, perangkat tetap bisa menghitung pesan yang belum dibaca.
-Telegram cloud chats are not end-to-end encrypted.	Obrolan di cloud Telegram tidak menggunakan enkripsi ujung ke ujung.
+Private chats, groups and channels are encrypted between this reader and Telegram. Papergram does not support end-to-end encrypted Secret Chats.	Obrolan pribadi, grup, dan kanal dienkripsi antara perangkat ini dan Telegram. Papergram tidak mendukung obrolan rahasia dengan enkripsi ujung ke ujung.
 Report an issue	Laporkan masalah
 Scan with your phone to open GitHub Issues.	Pindai kode ini dengan ponsel untuk membuka GitHub Issues.
 Include the app version and reader model. Keep passwords, login codes and private chats out of reports.	Sertakan versi aplikasi dan model perangkat. Jangan cantumkan kata sandi, kode masuk, atau obrolan pribadi.
 Set a PIN?	Atur PIN?
 A PIN protects chats on this reader only. It is separate from your Telegram password.	PIN hanya melindungi obrolan di perangkat ini. PIN terpisah dari kata sandi Telegram Anda.
-No, lock without PIN	Tidak, kunci tanpa PIN
+No, exit without a PIN	Tidak, keluar tanpa PIN
+Exit	Keluar

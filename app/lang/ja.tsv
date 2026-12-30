@@ -4,7 +4,7 @@ Cancel	キャンセル
 Your chat on paper.	紙の上で、チャットを。
 Telegram for Xteink	Xteink 用 Telegram
 Link with Telegram	Telegram と連携
-Unlock chats	ロックを解除
+Open	開く
 Settings	設定
 Back to chats	チャットに戻る
 Scrolling · Normal	スクロール・通常
@@ -223,17 +223,18 @@ Enter your current PIN.	現在の PIN を入力してください。
 PIN required	PIN が必要です
 About & support	アプリ情報とサポート
 Version {version}	バージョン {version}
-Papergram is an OctoLeo project. OctoLeo is part of Vast Development Method.	Papergram は OctoLeo のプロジェクトです。OctoLeo は Vast Development Method の一部です。
+Papergram is a project of Vast Development Method.	Papergram は Vast Development Method のプロジェクトです。
 How it works	使い方
 Link your reader by scanning the QR code with Telegram on your phone.	スマートフォンの Telegram で QR コードを読み取ると、リーダーを連携できます。
 Papergram connects directly to Telegram. Opening a chat fetches the latest messages and marks the messages you view as read.	Papergram は Telegram に直接接続します。チャットを開くと最新のメッセージを取得し、表示したメッセージを既読にします。
 Privacy & security	プライバシーと安全性
 Chats and photos stay in memory. This reader encrypts saved sessions with AES-256-GCM.	チャットと写真はメモリ内にのみ保持されます。リーダーは保存するセッションを AES-256-GCM で暗号化します。
 An optional PIN locks the inbox. Standby can still check unread counts.	PIN を設定するとチャット一覧をロックできます。待機中も未読件数を確認できます。
-Telegram cloud chats are not end-to-end encrypted.	Telegram のクラウドチャットはエンドツーエンドで暗号化されていません。
+Private chats, groups and channels are encrypted between this reader and Telegram. Papergram does not support end-to-end encrypted Secret Chats.	個人チャット、グループ、チャンネルの通信は、この端末と Telegram の間で暗号化されます。Papergram はエンドツーエンド暗号化のシークレットチャットに対応していません。
 Report an issue	問題を報告
 Scan with your phone to open GitHub Issues.	スマートフォンで読み取ると GitHub Issues が開きます。
 Include the app version and reader model. Keep passwords, login codes and private chats out of reports.	アプリのバージョンとリーダーの機種を記載してください。パスワード、ログインコード、個人的な会話は含めないでください。
 Set a PIN?	PIN を設定しますか？
 A PIN protects chats on this reader only. It is separate from your Telegram password.	PIN はこの端末のチャットのみを保護します。Telegram のパスワードとは別です。
-No, lock without PIN	PIN なしでロック
+No, exit without a PIN	PIN なしで閉じる
+Exit	閉じる

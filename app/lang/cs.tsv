@@ -4,7 +4,7 @@ Cancel	Zrušit
 Your chat on paper.	Váš chat na papíře.
 Telegram for Xteink	Telegram pro Xteink
 Link with Telegram	Připojit Telegram
-Unlock chats	Odemknout chaty
+Open	Otevřít
 Settings	Nastavení
 Back to chats	Zpět na chaty
 Scrolling · Normal	Běžné posouvání
@@ -223,17 +223,18 @@ Enter your current PIN.	Zadejte současný PIN.
 PIN required	Je vyžadován PIN
 About & support	O aplikaci a podpora
 Version {version}	Verze {version}
-Papergram is an OctoLeo project. OctoLeo is part of Vast Development Method.	Papergram je projekt OctoLeo. OctoLeo je součástí Vast Development Method.
+Papergram is a project of Vast Development Method.	Papergram je projekt společnosti Vast Development Method.
 How it works	Jak to funguje
 Link your reader by scanning the QR code with Telegram on your phone.	Čtečku propojíte naskenováním QR kódu v aplikaci Telegram na telefonu.
 Papergram connects directly to Telegram. Opening a chat fetches the latest messages and marks the messages you view as read.	Papergram se připojuje přímo k Telegramu. Po otevření chatu načte nejnovější zprávy a ty zobrazené označí jako přečtené.
 Privacy & security	Soukromí a zabezpečení
 Chats and photos stay in memory. This reader encrypts saved sessions with AES-256-GCM.	Chaty a fotky zůstávají v operační paměti. Čtečka šifruje uložené relace pomocí AES-256-GCM.
 An optional PIN locks the inbox. Standby can still check unread counts.	Seznam chatů můžete zamknout PINem. V pohotovostním režimu může čtečka dál zjišťovat počet nepřečtených zpráv.
-Telegram cloud chats are not end-to-end encrypted.	Cloudové chaty Telegramu nepoužívají koncové šifrování.
+Private chats, groups and channels are encrypted between this reader and Telegram. Papergram does not support end-to-end encrypted Secret Chats.	Přenos soukromých chatů, skupin a kanálů mezi čtečkou a Telegramem je šifrovaný. Papergram nepodporuje tajné chaty s koncovým šifrováním.
 Report an issue	Nahlásit problém
 Scan with your phone to open GitHub Issues.	Naskenujte kód telefonem a otevřete GitHub Issues.
 Include the app version and reader model. Keep passwords, login codes and private chats out of reports.	Uveďte verzi aplikace a model čtečky. Nepřikládejte hesla, přihlašovací kódy ani soukromé chaty.
 Set a PIN?	Nastavit PIN?
 A PIN protects chats on this reader only. It is separate from your Telegram password.	PIN chrání chaty jen v této čtečce. Je nezávislý na hesle k Telegramu.
-No, lock without PIN	Ne, zamknout bez PINu
+No, exit without a PIN	Ne, zavřít bez PINu
+Exit	Zavřít
