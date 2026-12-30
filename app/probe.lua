@@ -91,13 +91,15 @@ return function(ctx, done, dc, data)
         if not ctx.lock and ctx.net and ctx.net.websocket
             and (err == "invalid_response" or err == "unexpected_response"
                 or err == "http_404" or err == "http_403" or err == "io_error" or err == "timeout"
+                -- XTApp counts joining saved Wi-Fi against the first deadline.
+                or (login and err == "no_network")
                 or (type(err) == "string" and err:match("^http_5%d%d$"))) then
             -- The login stream carries the hello and stays open for the QR.
             if login then return finish(true, nil, "WSS") end
             return websocket(err)
         end
         finish(nil, err)
-    end, login and 5000 or nil)
+    end, login and 2000 or nil)
     if not current and not closed then current = http end
     return job
 end
