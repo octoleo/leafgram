@@ -38,10 +38,11 @@ function M.unlock(ctx, ui, key, back, success)
     challenge(ctx, ui, key, back, success, false)
 end
 
-function M.settings(ctx, ui, key, back)
+function M.settings(ctx, ui, key, back, on_saved)
     local enabled = vault.has_pin(ctx)
     local function save(edit, digits)
         if not edit(digits) then return unavailable(ui, back) end
+        if on_saved then return on_saved() end
         local title = digits and (enabled and tr("PIN changed") or tr("PIN enabled")) or tr("PIN removed")
         ui:show({title=title, back=back, actions={{text=tr("Back"), run=back}}})
     end
@@ -85,6 +86,31 @@ function M.settings(ctx, ui, key, back)
         {text=tr("Remove PIN"), icon="delete", run=remove},
         {text=tr("Back"), icon="back", run=back},
     }})
+end
+
+-- Only the explicit Lock action may offer setup. Declining is a local
+-- preference. It never disables PIN verification on a protected vault.
+function M.lock(ctx, ui, key, back, close)
+    if not key or ctx.state.pinOfferDeclined or vault.has_pin(ctx) then
+        return close()
+    end
+    local function decline()
+        ctx.state.pinOfferDeclined = true
+        -- Close even if storage failed. Warn only after discarding the inbox.
+        local saved = ctx:save_state()
+        close()
+        if not saved then
+            ui:show({title=tr("Could not save update"), body=tr("Check reader storage and try again."),
+                back=close, actions={{text=tr("Back"), run=close}}})
+        end
+    end
+    ui:show({title=tr("Set a PIN?"), back=back,
+        body=tr("A PIN protects chats on this reader only. It is separate from your Telegram password."),
+        actions={
+            {text=tr("Set PIN"), run=function() M.settings(ctx, ui, key, back, close) end},
+            {text=tr("No, lock without PIN"), run=decline},
+            {text=tr("Cancel"), run=back},
+        }})
 end
 
 return M

@@ -12,7 +12,7 @@ Choose **Sign in** on the reader and scan the QR code from **Telegram → Settin
 
 The inbox shows your Telegram name and photo above the six most recent conversations. Read channels, reply to individual messages, react, or check a photo in a larger view. The private X4 Pro simulator has been tested with a real account, including session restore, photos and a reversible channel reaction. Hardware and unattended network wakes still need testing.
 
-To protect a saved session, choose **Settings → App PIN** and enter 4 to 12 digits twice. Use the eye to check your entry. **Lock Papergram** closes the inbox immediately. The next time you open chats, enter your PIN.
+The first time you choose **Settings → Lock Papergram**, you can set a local PIN or choose **No, lock without PIN**. Papergram remembers a decline on this reader. To add or change the PIN later, open **Settings → App PIN**. Enter 4 to 12 digits twice and use the eye to check your entry.
 
 The sealed preview offers standby after sign-in. Accept the system lock-screen prompt for a ten-minute unread-count check over Wi-Fi. Disable it in **Settings → Standby**. The lock screen only displays counts and times. Keep the Studio project private even with an app PIN.
 

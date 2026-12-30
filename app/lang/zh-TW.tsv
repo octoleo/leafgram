@@ -234,3 +234,6 @@ Telegram cloud chats are not end-to-end encrypted.	Telegram 雲端聊天未採�
 Report an issue	回報問題
 Scan with your phone to open GitHub Issues.	用手機掃碼開啟 GitHub Issues。
 Include the app version and reader model. Keep passwords, login codes and private chats out of reports.	請註明應用程式版本與閱讀器型號。請勿在回報中附上密碼、登入驗證碼或私人聊天內容。
+Set a PIN?	設定 PIN 碼？
+A PIN protects chats on this reader only. It is separate from your Telegram password.	PIN 碼只保護此閱讀器上的聊天，與 Telegram 密碼無關。
+No, lock without PIN	不設定，直接鎖定

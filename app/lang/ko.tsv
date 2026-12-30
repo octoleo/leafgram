@@ -234,3 +234,6 @@ Telegram cloud chats are not end-to-end encrypted.	Telegram 클라우드 대화�
 Report an issue	문제 신고
 Scan with your phone to open GitHub Issues.	휴대폰으로 스캔하면 GitHub Issues가 열립니다.
 Include the app version and reader model. Keep passwords, login codes and private chats out of reports.	앱 버전과 리더기 모델을 알려 주세요. 비밀번호, 로그인 코드, 비공개 대화 내용은 포함하지 마세요.
+Set a PIN?	PIN을 설정할까요?
+A PIN protects chats on this reader only. It is separate from your Telegram password.	PIN은 이 기기의 대화만 보호합니다. Telegram 비밀번호와는 별개입니다.
+No, lock without PIN	PIN 없이 잠그기

@@ -234,3 +234,6 @@ Telegram cloud chats are not end-to-end encrypted.	Telegram-Cloud-Chats sind nic
 Report an issue	Problem melden
 Scan with your phone to open GitHub Issues.	Scanne den Code mit deinem Handy, um GitHub Issues zu öffnen.
 Include the app version and reader model. Keep passwords, login codes and private chats out of reports.	Gib die App-Version und das Reader-Modell an. Lass Passwörter, Anmeldecodes und private Chats weg.
+Set a PIN?	PIN einrichten?
+A PIN protects chats on this reader only. It is separate from your Telegram password.	Die PIN schützt deine Chats nur auf diesem Reader. Sie ist unabhängig von deinem Telegram-Passwort.
+No, lock without PIN	Nein, ohne PIN sperren
