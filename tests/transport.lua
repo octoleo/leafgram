@@ -21,7 +21,7 @@ function ctx.net:request(req, callback)
     requests[#requests+1] = req
     outstanding = function(status)
         outstanding = nil
-        callback(ctx, {ok=true,status=status,body=reply(req.body),err=status=='timeout' and status or nil})
+        callback(ctx, {ok=true,status=status,body=reply(req.body),err=type(status)=="string" and status or nil})
     end
     return {cancel=function() outstanding=nil end}
 end
@@ -81,7 +81,7 @@ ctx.device = {radios = function() error("login must not query the radio") end}
 local login = require("transport").new(ctx)
 local first = #requests + 1
 login.post(mt.endpoint(2), hello, record)
-assert(requests[first].body == hello and requests[first].timeout_ms == 5000)
+assert(requests[first].body == hello and requests[first].timeout_ms == 2000)
 outstanding(200)
 assert(status == reply(hello) and #requests == first and not outstanding)
 login.post(mt.endpoint(2), private, record)
@@ -91,7 +91,7 @@ assert(status == "http_404" and streams == 2)
 login.close()
 
 -- An unavailable HTTPS route falls back immediately using one socket.
-for _, failure in ipairs({404, "timeout", 503}) do
+for _, failure in ipairs({404, "timeout", "no_network", 503}) do
     login = require("transport").new(ctx)
     local probes = sockets
     login.post(mt.endpoint(2), hello, record)
@@ -107,7 +107,7 @@ end
 ctx.device = nil
 login = require("transport").new(ctx)
 login.post(mt.endpoint(2), hello, record)
-assert(requests[#requests].timeout_ms == 5000)
+assert(requests[#requests].timeout_ms == 2000)
 local late, before = outstanding, responses
 login.close()
 late(200)
