@@ -121,6 +121,19 @@ launch("x4_pro", true)
 tap(684)
 see("Sign in")
 on_leave(ctx)
+
+-- XTApp wakes saved Wi-Fi on the first request, even with the radio off.
+-- Exercise the real entry point through to ctx.net without waiting for a tap.
+package.loaded.app_registration = {dc = 2, api_id = 123, api_hash = ("a"):rep(32)}
+function ctx.device:radios() return {wifi_on = false, wifi_connected = false} end
+ctx.net.websocket = function() error("WebSocket before HTTPS completed") end
+on_load(ctx)
+see("Sign in")
+assert(ctx.net.finish and not ctx.net.cancelled)
+on_leave(ctx)
+assert(ctx.net.cancelled)
+ctx.net.finish = nil
+
 -- A protected record always waits for a deliberate Unlock action.
 -- Missing credentials cannot silently turn a saved session into a new login.
 function ctx.storage:exists() return true end

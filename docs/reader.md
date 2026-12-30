@@ -20,6 +20,8 @@ Anyone who obtains the package can recover the app ID and API hash and use them 
 
 ## Connecting to production
 
+On a signed-out launch, the welcome screen starts the Telegram connection and requests one QR token. The first request wakes saved Wi-Fi. **Sign in** uses that token if it is still valid or waits for the request already in progress. An expired token is replaced before display. A successful **Forget this reader** starts a fresh request. Papergram keeps the token in memory and starts checking for a scan only when the code is visible.
+
 **Refresh** and **Send** use your signed-in Telegram connection and the reader’s saved Wi-Fi network. They work with **Standby** off. Refresh the inbox or an open conversation to check for new messages. Papergram can retry a chat list or history request once after a transient failure. It never automatically replays a send. If a send is unconfirmed, refresh the conversation and check whether the message arrived before sending again.
 
 Papergram selects [Telegram’s production endpoints](https://core.telegram.org/mtproto/transports#tls-uri-format) by data center. In the foreground it tries HTTPS first and can use Telegram’s secure WebSocket endpoint if the initial handshake fails. Route selection happens before the encrypted operation. Studio may forward requests through its own infrastructure.

@@ -158,12 +158,51 @@ local function reader()
     return t
 end
 
+-- Forget starts a single fresh login. The welcome screen must not expose
+-- or poll the token until Sign in, and cannot show a token past its expiry.
+do
+    local t = reader()
+    t.storage.saved = "unreadable"
+    function t:save_state() return true end
+    function t.storage:remove(path)
+        assert(path == "account.lgs")
+        self.saved = nil
+        return true
+    end
+    on_load(t)
+    t:see("Forget this reader")
+    t:press("down")
+    t:press()
+    t:see("Remove local session")
+    assert(t.keys == 0 and not pending)
+    t:press("down")
+    t:press()
+    t:see("Session removed")
+    assert(not t.storage.saved and t.keys == 1)
+    answer("auth.exportLoginToken", { _ = "auth.loginToken", expires = 110, token = "old" }, nil, 2)
+    t:press()
+    t:see("Sign in")
+    assert(not pending and not next(t.tasks))
+    function t.clock:now() return {epoch_sec = 110, valid = true} end
+    t:press()
+    assert(t.keys == 1 and not next(t.tasks))
+    answer("auth.exportLoginToken", { _ = "auth.loginToken", expires = 140, token = "abc" }, nil, 2)
+    t:see("Link with Telegram")
+    assert(t.tasks[1000])
+    t:press("back")
+    t:see("Sign in")
+    assert(not pending and not next(t.tasks) and t.released)
+    on_leave(t)
+end
+
 local function scan()
     local t = reader()
     on_load(t)
     t:see("Sign in")
-    assert(not pending and t.keys == 0 and t.transports == 0)
+    assert(pending.query._ == "auth.exportLoginToken" and t.keys == 1 and t.transports == 1)
+    assert(not t.storage.key and not t.storage.saved and not t.awake)
     t:press()
+    assert(t.keys == 1 and t.transports == 1)
     assert(not t.prompt and pending.query.api_id == 123 and pending.query.api_hash == hash)
     assert(t.awake == 300000)
     answer("auth.exportLoginToken", { _ = "auth.loginToken", expires = 125, token = "abc" }, nil, 2)

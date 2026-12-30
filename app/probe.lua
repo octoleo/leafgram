@@ -1,4 +1,4 @@
--- Public req_pq_multi round trip. A matching resPQ proves connectivity only.
+-- Route the public MTProto hello. A matching resPQ proves connectivity only.
 -- Wire layout: https://core.telegram.org/mtproto/samples-auth_key
 local xtapp = require("luagram.xtapp")
 local zero = string.rep("\0", 8)
@@ -49,7 +49,7 @@ end
 
 -- Only this unauthenticated first request can start a second transport.
 -- Never repeat an RPC or forward account/session data to another server.
-return function(ctx, done, dc)
+return function(ctx, done, dc, data)
     dc = dc or 2
     local io = xtapp.new(ctx)
     local job, current, closed = {}, nil, false
@@ -70,20 +70,36 @@ return function(ctx, done, dc)
             finish(nil, first, err or "unexpected_response")
         end)
     end
-    local packet, nonce = hello(io)
+    -- Fresh login already starts with a public hello. Only a restored
+    -- session needs a separate one before sending its encrypted request.
+    local login = type(data) == "string" and #data == 40 and data:sub(1,8) == zero
+        and data:byte(9) % 4 == 0 and data:sub(17,24) == string.pack("<I4I4", 20, req_pq_multi)
+    local packet, nonce, timeout
+    if login then
+        packet, nonce = data, data:sub(25)
+        local radio = ctx.device and ctx.device.radios and ctx.device:radios()
+        timeout = radio and radio.wifi_connected and 2000 or 8000
+    else
+        packet, nonce = hello(io)
+    end
     if not packet then return finish(nil, nonce) end
     local endpoint = require("luagram.mtproto").endpoint(dc)
     local http = io.post(endpoint, packet, function(reply, err)
         if closed then return end
-        if reply and matches(reply, nonce) then return finish(true, nil, "HTTPS") end
+        if reply and matches(reply, nonce) then
+            return finish(true, nil, "HTTPS", login and reply or nil)
+        end
         err = err or "unexpected_response"
         if not ctx.lock and ctx.net and ctx.net.websocket
             and (err == "invalid_response" or err == "unexpected_response"
-                or err == "http_404" or err == "http_403" or err == "io_error" or err == "timeout") then
+                or err == "http_404" or err == "http_403" or err == "io_error" or err == "timeout"
+                or (type(err) == "string" and err:match("^http_5%d%d$"))) then
+            -- The login stream carries the hello and stays open for the QR.
+            if login then return finish(true, nil, "WSS") end
             return websocket(err)
         end
         finish(nil, err)
-    end)
+    end, timeout)
     if not current and not closed then current = http end
     return job
 end
