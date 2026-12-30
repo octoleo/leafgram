@@ -96,4 +96,47 @@ end
 assert(draws==15)
 album:close()
 assert(held==0 and peak<=4)
+
+-- The software decoder must run after network buffers can be freed.
+-- Returning to a different page cancels both thumbnail and zoom work.
+local pending, transfers = nil, 0
+function ctx:after(delay, fn)
+    assert(delay > 0 and not pending)
+    pending = fn
+    return {cancel=function() assert(pending==fn); pending=nil end}
+end
+local function download(_,_,_,done)
+    transfers = transfers+1
+    done(read("jpeg/320x191-2x1.jpg"))
+    return true
+end
+album = require("photos").new(ctx,ui,thread,{},download,2,download)
+local msg = batch[1]
+album:prepare({msg},320,140)
+local before = writes
+album:enhance(msg)
+assert(pending and writes==before)
+local render = pending
+pending = nil
+local create = ctx.layers.create
+ctx.layers.create = function() return nil end
+render()
+assert(pending and writes == before and transfers == 1)
+ctx.layers.create = create
+render, pending = pending, nil
+render()
+assert(writes==before+1 and held==1 and transfers==1 and not pending)
+album:draw(g,msg,12,80,320,140)
+assert(g.box.w>g.box.h)
+assert(album:open(msg) and transfers==1)
+ui.current.back()
+album:close()
+album:prepare({msg},320,140)
+assert(album:open(msg) and pending)
+ui.current.back()
+assert(not pending)
+album:enhance(msg)
+assert(pending)
+album:close()
+assert(not pending and held==0)
 print("Stripped JPG 5-size luminance, malformed input, avatar atlas, inline and tap-to-zoom checks passed")

@@ -86,12 +86,22 @@ local function label(ctx, g, x, y, w, h, value)
 end
 
 function M.new(ctx, ui, thread, peer, fetch, dc, background)
-    local photos, entries, enlarged = {}, {}
+    local photos, entries, enlarged, zoom_timer = {}, {}
     local io = require("luagram.xtapp").new(ctx)
     local native, inline_w, inline_h
     local function decode(bytes, width, height)
         if native then return io.image(bytes, width, height) end
         return require("raster").decode(ctx,bytes,width,height)
+    end
+
+    -- MTProto still owns the encrypted packet and decoded reply until its
+    -- callback returns. Give software JPEG decoding a fresh stack and budget.
+    local function after_transfer(render)
+        if not native and ctx.after then
+            local timer = ctx:after(60, render)
+            if timer then return timer end
+        end
+        render()
     end
 
     -- One atlas is sufficient even for a page full of pictures. Keep only
@@ -119,6 +129,7 @@ function M.new(ctx, ui, thread, peer, fetch, dc, background)
     end
 
     local function release_enlarged()
+        if zoom_timer then zoom_timer:cancel(); zoom_timer = nil end
         if enlarged then enlarged:release(); enlarged = nil end
     end
 
@@ -126,6 +137,7 @@ function M.new(ctx, ui, thread, peer, fetch, dc, background)
         release_enlarged()
         for _, entry in pairs(entries) do
             if entry.retry then entry.retry:cancel() end
+            if entry.decode_timer then entry.decode_timer:cancel() end
             if entry.preview then entry.preview:release() end
         end
         entries = {}
@@ -196,8 +208,9 @@ function M.new(ctx, ui, thread, peer, fetch, dc, background)
         if not entry or not entry.small or entry.attempted or entry.retry then return end
         if not ui:active(thread) or (visible and not visible(msg)) then return end
         entry.attempted = true
-        local accepted = background(thread, msg, entry.small, function(bytes)
-            if entries[entry.msg] ~= entry or type(bytes) ~= "string" or #bytes > inline_limit then return end
+        local function update(bytes, retried)
+            entry.decode_timer = nil
+            if entries[entry.msg] ~= entry then return end
             if ctx.budget then ctx.budget:extend() end
             if native then
                 local ok, image = pcall(decode,bytes,inline_w,inline_h)
@@ -207,9 +220,27 @@ function M.new(ctx, ui, thread, peer, fetch, dc, background)
             else
                 entry.jpeg = bytes
                 render_sheet()
-                if not entry.loaded then entry.jpeg = nil; return end
+                if not entry.loaded then
+                    entry.jpeg = nil
+                    -- A timed-out frame or a busy layer pool may refuse the
+                    -- replacement. Try the same bytes once on a fresh frame.
+                    if not retried and ctx.after and ui:active(thread) then
+                        entry.decode_timer = ctx:after(400, function()
+                            if visible and not visible(entry.msg) then
+                                entry.decode_timer, entry.attempted = nil, false
+                                return
+                            end
+                            update(bytes, true)
+                        end)
+                    end
+                    return
+                end
             end
             if ui:active(thread) and (not visible or visible(entry.msg)) then ctx:invalidate() end
+        end
+        local accepted = background(thread, msg, entry.small, function(bytes)
+            if entries[entry.msg] ~= entry or type(bytes) ~= "string" or #bytes > inline_limit then return end
+            entry.decode_timer = after_transfer(function() update(bytes) end)
         end)
         if not accepted and entries[entry.msg] == entry then
             entry.attempted = false
@@ -273,7 +304,8 @@ function M.new(ctx, ui, thread, peer, fetch, dc, background)
         end
         ui:show(viewer)
         if loading then
-            fetch(viewer, msg, entry.thumb, function(bytes)
+            local function finish(bytes)
+                zoom_timer = nil
                 if not ui:active(viewer) or entries[msg] ~= entry then return end
                 loading = false
                 if bytes then
@@ -283,6 +315,11 @@ function M.new(ctx, ui, thread, peer, fetch, dc, background)
                 end
                 -- A failed download or decode leaves the embedded image intact.
                 ctx:invalidate()
+            end
+            fetch(viewer, msg, entry.thumb, function(bytes)
+                if not ui:active(viewer) or entries[msg] ~= entry then return end
+                if not bytes then return finish() end
+                zoom_timer = after_transfer(function() finish(bytes) end)
             end)
         end
         return true
