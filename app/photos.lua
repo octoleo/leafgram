@@ -4,7 +4,8 @@ local layout = require("layout")
 local tr = require("i18n").tr
 local M = {}
 local download_limit = 96 * 1024
-local inline_limit = 32 * 1024 -- one upload.getFile chunk
+-- A detailed 320px Telegram thumbnail can span two upload.getFile chunks.
+local inline_limit = 64 * 1024
 local image_types = {["image/jpeg"] = true, ["image/png"] = true, ["image/bmp"] = true}
 
 -- Telegram includes tiny previews in getHistory, even for pictures stored
@@ -241,7 +242,9 @@ function M.new(ctx, ui, thread, peer, fetch, dc, background)
         local loading = entry.thumb ~= nil and entry.thumb ~= entry.loaded
         local header = math.max(64, (ctx.fonts.medium.line_height or 24) + 24)
         local width, height = frame.w - 16, frame.h - header - 16
-        if not native and (entry.stripped or entry.jpeg) then
+        -- While downloading, reuse the inline layer. Upsampling the tiny
+        -- stripped preview first can leave two large layers alive at once.
+        if not native and not loading and (entry.stripped or entry.jpeg) then
             local request = {stripped=entry.stripped,jpeg=entry.jpeg,max_w=width,max_h=height}
             require("raster").batch(ctx,{request})
             enlarged = request.image

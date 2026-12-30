@@ -13,7 +13,9 @@ local function plan(ctx, items)
         w,h = max(w,item.w), max(h,item.h)
         total,area = total+item.h,area+item.w*item.h
     end
-    local scale = min(1, side/w, side/total, math.sqrt(300000/area))
+    -- Software decoding accepts at most 320px on either axis. Reserve
+    -- headroom for Telegram's download buffers and the open conversation.
+    local scale = min(1, side/w, side/total, math.sqrt(128000/area))
     total,w,h = 0,0,0
     for _, item in ipairs(items) do
         item.w, item.h = max(1,floor(item.w*scale)), max(1,floor(item.h*scale))

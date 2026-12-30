@@ -86,9 +86,15 @@ function M.rows(pixels, width, height, dw, dh, square)
     if square then w,h = min(w,h),min(w,h) end
     local rows, hist = horizontal(pixels, width,(width-w)//2,(height-h)//2,w,h,dw)
     local low,gain = range(hist,w*h)
-    local ymap, output = axis(h,dh), {}
+    local ymap, output, first = axis(h,dh), {}, 1
     local function sample(y)
         local values, weights = {}, ymap[y]
+        -- Source ranges advance monotonically. Release rows behind the
+        -- filter as we go, so zoom never holds two full resized pictures.
+        while first < weights[1] do
+            rows[first], first = nil, first+1
+        end
+        ymap[y] = nil
         for x=1,dw do
             local sum = 0.0
             for i=1,#weights,2 do sum = sum + rows[weights[i]]:byte(x)*weights[i+1] end

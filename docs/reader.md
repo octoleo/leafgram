@@ -63,7 +63,8 @@ The header uses the signed-in Telegram peer. If the dialog response omits it, on
 
 - **Touch controls** — Tap a chat and swipe down for older messages or up for newer ones. Tap the message field to compose, or select a bubble for **Reply**, **Reactions** or **Delete** where allowed. Deletion requires confirmation of its scope. Tap an image to enlarge it. The send arrow submits the draft.
 - **Classic controls** — Use the directional keys and OK to open a chat. Left selects the bottom message for a reply. OK opens the text picker. Confirm the draft, then press OK to send or Right to edit.
-- **Limits** — Text is limited to 256 UTF-8 bytes. An unconfirmed send is never retried automatically. Supported media can link to Telegram by QR. Broadcast posts are read-only. Grayscale thumbnails use Telegram previews and bounded renditions from the active data center. The software decoder accepts baseline JPEGs up to 320 × 320. Spoilers and protected photos are excluded. Unsupported service events are hidden. See the [emoji coverage notes](emoji.md).
+- **Photos** — An embedded preview can appear first. Visible images sharpen automatically when Telegram supplies a supported thumbnail of up to 64 KiB from the active data center. Tap to enlarge a photo. The viewer can request up to 96 KiB. The software decoder accepts baseline JPEGs up to 320 × 320, filters before dithering and uses four shades where available. The software image layer is bounded to 128,000 pixels. Spoilers and protected photos are excluded.
+- **Limits** — Text is limited to 256 UTF-8 bytes. An unconfirmed send is never retried automatically. Supported media can link to Telegram by QR. Broadcast posts are read-only. Unsupported service events are hidden. See the [emoji coverage notes](emoji.md).
 
 ## Live checks before release
 

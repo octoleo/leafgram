@@ -40,31 +40,6 @@ local function base(item, divisions)
     return ranges
 end
 
--- Build scanlines outside the draw callback. Diffuse the error between
--- neighboring samples so subtle gradients survive the e-paper palette.
-local function quantize(item, levels)
-    local below, output = {}, {}
-    for y = 1, item.h do
-        local pixels, shades = item.lines[y], levels[y]
-        local down, carry, row = {}, 0, {}
-        local first, last, step = 1, item.w, 1
-        if y % 2 == 0 then first, last, step = item.w, 1, -1 end
-        for x = first, last, step do
-            local mid = shades:byte(x)
-            local v = pixels:byte(x) + (carry + (below[x] or 0) + 8) // 16
-            local result = 2*v < mid and 0 or (2*v > 255+mid and 255 or mid)
-            row[x] = result == mid and 1 or (result == 0 and 15 or 0)
-            local err = v - result
-            carry = 7*err
-            down[x-step] = (down[x-step] or 0) + 3*err
-            down[x] = (down[x] or 0) + 5*err
-            down[x+step] = err
-        end
-        output[y], below = string.char(table.unpack(row,1,item.w)), down
-    end
-    return output
-end
-
 local function write(layer, rows, width, offset)
     local white, black = {fill=true,color=0}, {fill=true,color=15}
     local x, y = 1, 1
@@ -91,12 +66,42 @@ local function write(layer, rows, width, offset)
     end
 end
 
+-- Build scanlines outside the draw callback. Diffuse the error between
+-- neighboring samples so subtle gradients survive the e-paper palette.
+local function quantize(layer, item, levels, offset)
+    local below, output = {}, {}
+    for y = 1, item.h do
+        local pixels, shades = item.lines[y], levels[y]
+        local down, carry, row = {}, 0, {}
+        local first, last, step = 1, item.w, 1
+        if y % 2 == 0 then first, last, step = item.w, 1, -1 end
+        for x = first, last, step do
+            local mid = shades:byte(x)
+            local v = pixels:byte(x) + (carry + (below[x] or 0) + 8) // 16
+            local result = 2*v < mid and 0 or (2*v > 255+mid and 255 or mid)
+            row[x] = result == mid and 1 or (result == 0 and 15 or 0)
+            local err = v - result
+            carry = 7*err
+            down[x-step] = (down[x-step] or 0) + 3*err
+            down[x] = (down[x] or 0) + 5*err
+            down[x+step] = err
+        end
+        output[#output+1], below = string.char(table.unpack(row,1,item.w)), down
+        -- Keep at most sixteen processed rows. Carry the diffusion error
+        -- across strip boundaries, even for a full-screen enlargement.
+        if #output == 16 or y == item.h then
+            write(layer, output, item.w, offset+y-#output)
+            output = {}
+        end
+    end
+end
+
 function M.build(layer, items)
     local offset = 0
     local divisions = math.floor(math.sqrt(680/#items))
     for _, item in ipairs(items) do
         local levels = base(item, divisions)
-        write(layer, quantize(item, levels), item.w, offset)
+        quantize(layer, item, levels, offset)
         item.sources = {{x=0,y=offset}}
         offset = offset + item.h
     end

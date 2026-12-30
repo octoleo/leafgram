@@ -129,6 +129,18 @@ for _,blocked in ipairs({spoiler,expiring,protected,other,disappearing}) do
 end
 photos.fetch(client,msg,"x",function(v,e) assert(not v and e == "preview_unavailable") end)
 assert(client.requests == 1)
+-- Exercise the real LuaGram chunk reader across the 32 KiB boundary.
+local payload = ("p"):rep(43901)
+local split = photo({inline, {_="photoSize", type="m", w=320, h=320, size=#payload}})
+local received
+function client:request(q, cb)
+    local offset = self.requests == 1 and 0 or 32768
+    self.requests = self.requests + 1
+    assert(q.location.thumb_size == "m" and q.offset == tl.long(tostring(offset)))
+    cb({_="upload.file", bytes=payload:sub(offset+1,offset+q.limit)})
+end
+photos.fetch(client,split,"m",function(bytes) received=bytes end)
+assert(client.requests == 3 and received == payload)
 ctx.screen.gray_still = 2
 local many = {}
 for i=1,12 do many[i] = photo({inline,medium}) end
@@ -222,6 +234,22 @@ album:enhance(current,visible)
 assert(scheduled)
 album:close()
 assert(not scheduled and held == 0)
+-- A busy 320px image may exceed one MTProto chunk. It should sharpen
+-- automatically in the conversation, even without opening the viewer.
+busy = false
+current = photo({inline, {_="photoSize", w=320, h=320, type="m", size=32769}})
+prepare({current})
+album:enhance(current,visible)
+assert(requests == 4)
+deliver("remote")
+album:draw(g,current,10,20,360,140)
+assert(g.imageDrawn.width == 320)
+current = photo({inline, {_="photoSize", w=320, h=320, type="m", size=65537}})
+prepare({current})
+album:enhance(current,visible)
+assert(requests == 4)
+album:close()
+assert(held == 0)
 ctx.image = nil
 prepare({msg})
 assert(not album:has(msg))

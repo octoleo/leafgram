@@ -20,6 +20,11 @@ for _, gray in ipairs({2,4}) do
     end},2,19,{w=465,h=257}))
     assert(draws==1)
     img:release()
+    local square = read("jpeg/320x320-2x2.jpg")
+    local zoom = assert(require("raster").decode(ctx,square,720,960))
+    assert(zoom.height == zoom.width and zoom.width >= 320)
+    assert(zoom.width * zoom.height <= 128000)
+    zoom:release()
     assert(held==0)
 end
 print("Single-draw fallback when vector masks are unavailable passed")
