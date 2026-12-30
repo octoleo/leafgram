@@ -221,3 +221,16 @@ PIN removed	PIN removido
 Enter your PIN to open chats.	Digite o PIN para abrir as conversas.
 Enter your current PIN.	Digite o PIN atual.
 PIN required	PIN obrigatório
+About & support	Sobre e suporte
+Version {version}	Versão {version}
+Papergram is an OctoLeo project. OctoLeo is part of Vast Development Method.	Papergram é um projeto da OctoLeo. A OctoLeo faz parte da Vast Development Method.
+How it works	Como funciona
+Link your reader by scanning the QR code with Telegram on your phone.	Para vincular o leitor, escaneie o código QR com o Telegram no celular.
+Papergram connects directly to Telegram. Opening a chat fetches the latest messages and marks the messages you view as read.	O Papergram se conecta diretamente ao Telegram. Ao abrir uma conversa, ele carrega as mensagens mais recentes e marca como lidas as que você vê.
+Privacy & security	Privacidade e segurança
+Chats and photos stay in memory. This reader encrypts saved sessions with AES-256-GCM.	As conversas e fotos ficam na memória. O leitor criptografa as sessões salvas com AES-256-GCM.
+An optional PIN locks the inbox. Standby can still check unread counts.	Um PIN opcional bloqueia o acesso às conversas. Em espera, o leitor ainda pode contar as mensagens não lidas.
+Telegram cloud chats are not end-to-end encrypted.	As conversas na nuvem do Telegram não têm criptografia de ponta a ponta.
+Report an issue	Relatar um problema
+Scan with your phone to open GitHub Issues.	Escaneie o código com o celular para abrir o GitHub Issues.
+Include the app version and reader model. Keep passwords, login codes and private chats out of reports.	Informe a versão do app e o modelo do leitor. Não inclua senhas, códigos de acesso nem conversas privadas.

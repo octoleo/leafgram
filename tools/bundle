@@ -36,7 +36,7 @@ copy_file() {
 
 modules=(
     index screen inbox account chats thread compose dialogs layout bubbles glyphs i18n
-    pin pin_guard keypad
+    pin pin_guard keypad about
     avatars photos jpeg luma raster stripped tones emoji emoji_map reactions reaction_picker
     deletion service sponsored identity login vault test_connection probe network
     socket wire transport stream lock standby provider receive

@@ -16,6 +16,10 @@ To protect a saved session, choose **Settings → App PIN** and enter 4 to 12 di
 
 The sealed preview offers standby after sign-in. Accept the system lock-screen prompt for a ten-minute unread-count check over Wi-Fi. Disable it in **Settings → Standby**. The lock screen only displays counts and times. Keep the Studio project private even with an app PIN.
 
+## About and support
+
+Papergram is an OctoLeo project, part of Vast Development Method. **Settings → About & support** shows the installed version, how the reader works and which data it saves. Choose **Report an issue** and scan the QR code with your phone to open [GitHub Issues](https://github.com/octoleo/papergram/issues). Include the reader model, app version and steps to reproduce the problem. Omit login codes, passwords, session files and private chats.
+
 ## Device and language targets
 
 Papergram targets X4 Pro, X4 Classic, X4 Neo, X6 and Ultra with XTApp API 2.40 or later. The layout uses the reported screen area, keyboard and available controls. Hardware qualification is pending.
