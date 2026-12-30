@@ -17,3 +17,8 @@ bash tests/fixtures/unpack-images
 for test in tests/*.lua; do
     "$lua" "$test"
 done
+
+# Check the staged codec and login loop against LuaGram's independent protocol vectors.
+for suite in tl exchange srp; do
+    "$lua" "${LUAGRAM_ROOT:-.tools/luagram}/tests/$suite.lua"
+done

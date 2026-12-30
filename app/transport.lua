@@ -80,7 +80,7 @@ function M.new(ctx)
                         return send()
                     end
                     -- HTTPS can return 404 while a previous WebSocket is
-                    -- closing in Studio. Only repeat the public handshake.
+                    -- closing. Only repeat the public handshake.
                     -- No account command has been transmitted at this point.
                     if route and not retried and ctx.after and route ~= "unexpected_response" then
                         retried = true

@@ -77,11 +77,11 @@ print("Direct DC selection, fresh WebSocket fallback and no private packet repla
 
 -- Sign-in sends the actual hello once. A successful HTTPS response
 -- goes straight to LuaGram, with no extra request before it.
-ctx.device = {radios = function() return {wifi_connected = true} end}
+ctx.device = {radios = function() error("login must not query the radio") end}
 local login = require("transport").new(ctx)
 local first = #requests + 1
 login.post(mt.endpoint(2), hello, record)
-assert(requests[first].body == hello and requests[first].timeout_ms == 2000)
+assert(requests[first].body == hello and requests[first].timeout_ms == 5000)
 outstanding(200)
 assert(status == reply(hello) and #requests == first and not outstanding)
 login.post(mt.endpoint(2), private, record)
@@ -104,10 +104,10 @@ for _, failure in ipairs({404, "timeout", 503}) do
     assert(status == "result" and not outstanding)
     login.close()
 end
-ctx.device.radios = function() return {wifi_connected = false} end
+ctx.device = nil
 login = require("transport").new(ctx)
 login.post(mt.endpoint(2), hello, record)
-assert(requests[#requests].timeout_ms == 8000)
+assert(requests[#requests].timeout_ms == 5000)
 local late, before = outstanding, responses
 login.close()
 late(200)

@@ -38,6 +38,9 @@ end
 
 local function start(options)
     local t = { now = 100, count = 0 }
+    t.device = {keep_awake = function(_, ms)
+        t.hold, t.renewed = ms, t.now
+    end}
     current = t
     t.clock = { now = function() return { valid = true, epoch_sec = t.now } end }
     function t:after(ms, callback)
@@ -57,7 +60,7 @@ local function start(options)
     package.loaded["luagram.authorize"] = {
         create = function(adapter, dc, id, done)
             assert(adapter.now() == t.now and id == 123)
-            if options.key then return options.key(dc, done) end
+            if options.key then return options.key(dc, done, adapter) end
             done(key(dc))
         end,
         proof = function(_, params, password, done)
@@ -103,6 +106,7 @@ t.host.salt("12345678")
 t.reply(success)
 assert(t.status == "authorized" and t.value.dc == 4 and t.value.auth_key == key(4).auth_key)
 assert(t.value.salt == "12345678" and not t.value.api_hash)
+assert(t.hold == 0)
 assert(not t.host.update, "QR listener still decodes incoming messages after login")
 
 -- A slow poll must not keep the expired code on screen or race the next export.
@@ -199,12 +203,17 @@ t.value:password("test")
 t.reply(params)
 assert(t.value == "login_failed" and not t.reply)
 
-local supply, stopped
-t = start({ key = function(_, done)
-    supply = done
+local supply, stopped, worker
+t = start({ key = function(_, done, adapter)
+    supply, worker = done, adapter
     return {cancel = function() stopped = true end}
 end })
+assert(t.hold == 300000 and t.renewed == 100 and not t.timer)
+t.now = 341
+worker.after(1000, function() end):cancel()
+assert(t.hold == 300000 and t.renewed == 341)
 t.flow:cancel()
+assert(t.hold == 0)
 supply(key(2))
 assert(stopped and not t.reply and t.count == 0)
 stopped = false

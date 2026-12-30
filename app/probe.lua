@@ -74,11 +74,9 @@ return function(ctx, done, dc, data)
     -- session needs a separate one before sending its encrypted request.
     local login = type(data) == "string" and #data == 40 and data:sub(1,8) == zero
         and data:byte(9) % 4 == 0 and data:sub(17,24) == string.pack("<I4I4", 20, req_pq_multi)
-    local packet, nonce, timeout
+    local packet, nonce
     if login then
         packet, nonce = data, data:sub(25)
-        local radio = ctx.device and ctx.device.radios and ctx.device:radios()
-        timeout = radio and radio.wifi_connected and 2000 or 8000
     else
         packet, nonce = hello(io)
     end
@@ -99,7 +97,7 @@ return function(ctx, done, dc, data)
             return websocket(err)
         end
         finish(nil, err)
-    end, timeout)
+    end, login and 5000 or nil)
     if not current and not closed then current = http end
     return job
 end

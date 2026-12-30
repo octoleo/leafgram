@@ -26,10 +26,16 @@ end
 -- displaying it or polling. Nothing is saved until Telegram authorizes us.
 function M.start(ctx, registration, notify)
     local flow, stopped, timer, job, task, adapter, prepared = {}, false
+    local awake_since
+    local function awake(now)
+        ctx.device:keep_awake(300000)
+        awake_since = now
+    end
+
     function flow:cancel()
         if stopped then return end
         stopped, prepared = true, nil
-        if ctx.device and ctx.device.keep_awake then ctx.device:keep_awake(0) end
+        if awake_since then ctx.device:keep_awake(0) end
         if timer then timer:cancel(); timer = nil end
         if task then task:cancel(); task = nil end
         if job then job:cancel(); job = nil end
@@ -49,7 +55,17 @@ function M.start(ctx, registration, notify)
 
     local authorize = require("luagram.authorize")
     adapter = require("transport").new(ctx)
-    local post = adapter.post
+    local post, after = adapter.post, adapter.after
+    -- Renew the idle hold only while foreground work is making progress.
+    -- Use LuaGram's existing continuations, never an idle polling timer.
+    function adapter.after(ms, resume)
+        if task and awake_since then
+            local now = adapter.now()
+            if now and now - awake_since >= 240 then awake(now) end
+        end
+        return after(ms, resume)
+    end
+
     function adapter.post(url, data, done)
         local replied = false
         local request = post(url, data, function(...)
@@ -98,7 +114,7 @@ function M.start(ctx, registration, notify)
 
         -- The inbox refreshes its visible page. Stop decoding unsolicited
         -- updates for QR scans once the login is complete.
-        adapter.post, adapter.update = post, nil
+        adapter.post, adapter.after, adapter.update = post, after, nil
         adapter, auth, registration = nil, nil, nil
         flow:cancel()
         notify("authorized", session, client)
@@ -110,7 +126,7 @@ function M.start(ctx, registration, notify)
         if stopped or not waiting then return end
         if type(password) ~= "string" or password == "" then return fail("cancelled") end
         waiting = false
-        if ctx.device and ctx.device.keep_awake then ctx.device:keep_awake(300000) end
+        awake(adapter.now())
         notify("verifying")
         if stopped then return end
         client:request({ _ = "account.getPassword" }, function(params)
@@ -247,7 +263,7 @@ function M.start(ctx, registration, notify)
     function flow:sign_in(listener)
         if stopped then return false end
         notify = listener
-        if ctx.device and ctx.device.keep_awake then ctx.device:keep_awake(300000) end
+        awake(adapter.now())
         if prepared then
             local token = prepared
             prepared = nil
