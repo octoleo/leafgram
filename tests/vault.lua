@@ -5,20 +5,20 @@ local ctx = { storage = {}, crypto = {}, random = {}, state = {} }
 local saved
 
 function ctx.storage:read(name)
-    assert(name == "session.lgs")
+    assert(name == "account.lgs")
     if not saved then return nil, "not_found" end
     return saved
 end
 function ctx.storage:exists(name) return self:read(name) ~= nil end
 function ctx.storage:write(name, data)
-    assert(name == "session.lgs" and data:sub(1, 4) == "LGS2")
+    assert(name == "account.lgs" and data:sub(1, 4) == "LGS2")
     assert(not data:find(key, 1, true) and not data:find(session.auth_key, 1, true))
     if self.full then return nil, "io_error" end
     saved = data
     return true
 end
 function ctx.storage:remove(name)
-    assert(name == "session.lgs")
+    assert(name == "account.lgs")
     saved = nil
     return true
 end

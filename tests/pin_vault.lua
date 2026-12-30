@@ -27,13 +27,13 @@ local function restart()
     vault = require("vault")
 end
 function ctx.storage:read(name)
-    assert(name == "session.lgs")
+    assert(name == "account.lgs")
     if not saved then return nil, "not_found" end
     return saved
 end
 function ctx.storage:exists(name) return self:read(name) ~= nil end
 function ctx.storage:write(name, bytes)
-    assert(name == "session.lgs")
+    assert(name == "account.lgs")
     for _,secret in ipairs({key, session.auth_key, pin, replacement}) do
         assert(not bytes:find(secret, 1, true))
     end
@@ -42,7 +42,7 @@ function ctx.storage:write(name, bytes)
     return true
 end
 function ctx.storage:remove(name)
-    assert(name == "session.lgs")
+    assert(name == "account.lgs")
     saved = nil
     return true
 end

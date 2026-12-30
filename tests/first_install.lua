@@ -67,7 +67,7 @@ end
 
 local function noop() end
 local function reader(profile, seed)
-    local files, timers = {}, {}
+    local files, timers = {["session.lgs"] = "old preview"}, {}
     local w, h, edge = profile.width, profile.height, profile.occlusion or {}
     local t = {
         device = {model = profile.model, keep_awake = noop}, screen = profile,
@@ -116,7 +116,7 @@ local function reader(profile, seed)
         if path == "session.key" then
             assert(not files[path] and bytes == t.key)
         else
-            assert(path == "session.lgs" and t.scanned and bytes:sub(1, 4) == "LGS2")
+            assert(path == "account.lgs" and t.scanned and bytes:sub(1, 4) == "LGS2")
         end
         files[path] = bytes
         return true
@@ -160,7 +160,7 @@ local function inbox(t)
     page.users[2] = user
     answer("messages.getDialogs", page)
     t:see("Person 1")
-    assert(not pending and t.storage:exists("session.lgs"))
+    assert(not pending and t.storage:exists("account.lgs"))
     on_leave(t)
 end
 
@@ -175,13 +175,13 @@ local function link(t, two_step)
     assert(on_input(t, event))
     answer("auth.exportLoginToken", {_ = "auth.loginToken", expires = 125, token = "abc"})
     t:see("Link with Telegram")
-    assert(not t.storage:exists("session.lgs") and not t.submit)
+    assert(not t.storage:exists("account.lgs") and not t.submit)
     t:scan()
     local authorization = {_ = "auth.authorization", user = user}
     if two_step then
         t.challenge = true
         answer("auth.exportLoginToken", nil, "SESSION_PASSWORD_NEEDED")
-        assert(t.submit and not t.storage:exists("session.lgs"))
+        assert(t.submit and not t.storage:exists("account.lgs"))
         t:see("Telegram password")
         t.submit(t, password)
         local algo = {_ = "passwordKdfAlgoUnknown"}
@@ -210,6 +210,7 @@ end
 for _, t in ipairs(devices) do
     active = t
     assert(t.storage:read("session.key") == t.key)
+    assert(t.storage:read("session.lgs") == "old preview")
     on_load(t)
     inbox(t) -- The first RPC after a restart must already be getDialogs.
 end

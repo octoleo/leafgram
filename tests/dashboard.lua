@@ -16,17 +16,17 @@ function ctx:save_state()
     return true
 end
 function ctx.storage:read(name)
-    assert(name == "session.lgs")
+    assert(name == "account.lgs")
     if self.broken then error("unavailable") end
     return saved
 end
 function ctx.storage:write(name, value)
-    assert(name == "session.lgs")
+    assert(name == "account.lgs")
     saved = value
     return true
 end
 function ctx.storage:remove(name)
-    assert(name == "session.lgs")
+    assert(name == "account.lgs")
     saved = nil
     return true
 end
