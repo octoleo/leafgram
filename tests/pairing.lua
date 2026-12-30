@@ -237,6 +237,17 @@ local function linked(t, dc)
     assert(not t.drawn["Lock Papergram"])
     t:see("About & support")
     t:see("Widget previews")
+    t.device.lock_timer = true
+    t.lockscreen = {
+        is_default = function() return false end,
+        set_default = function() error("Settings requested a lock screen change") end,
+    }
+    for _, enabled in ipairs({false, true}) do
+        t:press("down")
+        t:press()
+        t:see("Settings")
+        assert(require("standby").enabled(t) == enabled)
+    end
     t:press("down")
     t:press("down")
     t:press()

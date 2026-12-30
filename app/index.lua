@@ -3,7 +3,7 @@ local provider = require("provider")
 local vault = require("vault")
 local standby = require("standby")
 local xtapp = require("luagram.xtapp")
-local ctx, ui, flow, opening, confirming, receiver, connection
+local ctx, ui, flow, opening, receiver, connection
 local home, settings, resumeInbox, forget, link
 local sessionKey, dashboard
 
@@ -14,7 +14,7 @@ local function cancel()
     if opening then opening:cancel() end
     if receiver then receiver:cancel() end
     if connection then connection.close(); connection = nil end
-    flow, opening, confirming, resumeInbox, receiver = nil, nil, nil, nil, nil
+    flow, opening, resumeInbox, receiver = nil, nil, nil, nil
 end
 
 local function info(title, body, back)
@@ -46,12 +46,7 @@ local function open(session, linked_client)
             actions = {{text = tr("Forget this reader"), run = function() forget(home) end},
                 {text = tr("Back"), run = home}}})
     end)
-    require("chats").open(ctx, ui, client, home, settings, receiver, function()
-        if standby.default(ctx) then
-            confirming = "default"
-            ctx.lockscreen:set_default()
-        end
-    end, dashboard)
+    require("chats").open(ctx, ui, client, home, settings, receiver, dashboard)
 end
 
 local function about(back)
@@ -178,21 +173,6 @@ local function prepare_login()
     if login.configured(registration) then flow = login.start(ctx, registration) end
 end
 
-local function enable()
-    local ok, err = standby.enable(ctx)
-    if ok then return settings() end
-    if err == "confirmation_required" then
-        confirming = "settings"
-        return ctx.lockscreen:set_default()
-    end
-    info(tr("Standby is off"), tr("Standby needs secure access to the saved session."), settings)
-end
-
-local function disable()
-    if standby.disable(ctx) then return settings() end
-    info(tr("Check lock screen"), tr("Could not clear the saved count. Check storage and try again."), settings)
-end
-
 function forget(back)
     back = back or settings
     local function remove()
@@ -243,7 +223,10 @@ function settings(resume)
     end
     add(ctx.state.reverseScroll and tr("Scrolling · Reversed") or tr("Scrolling · Normal"), "scroll", reverse, not not ctx.state.reverseScroll)
     if vault.exists(ctx) then
-        add(tr("Standby"), "standby", active and disable or enable, not not active)
+        add(tr("Standby"), "standby", function()
+            if standby.set(ctx, not active) then return settings() end
+            info(tr("Could not save update"), tr("Check reader storage and try again."), settings)
+        end, active)
         if dashboard and dashboard:available() and vault.can_preview(ctx) then
             add(tr("Widget previews"), "widget", previews, ctx.state.widgetPreview == true)
         end
@@ -308,19 +291,6 @@ end
 
 function on_pause()
     ui:mask()
-end
-
-function on_resume()
-    if confirming then
-        local manual = confirming == "settings"
-        confirming = nil
-        if ctx.lockscreen:is_default() then
-            if manual then enable() else standby.enable(ctx) end
-        else
-            standby.decline(ctx)
-            if manual then settings() end
-        end
-    end
 end
 
 function on_leave()

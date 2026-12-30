@@ -44,7 +44,7 @@ The PIN protects the foreground interface. The vault stores a salted verifier in
 
 The separate lock-screen process can still open the encrypted session to refresh the unread count while the app is locked. The lock screen only displays counts and times.
 
-On a timer-capable reader with a saved session, the inbox requests the system lock-screen confirmation once. Accept it to start standby. Declining or switching **Settings → Standby** off preserves the choice across restarts. To enable it later, use that switch and approve the system prompt. If another app becomes the lock screen, Papergram does not reclaim it automatically.
+Standby is on by default. Sign-in goes straight to the inbox. Papergram never asks to change your lock screen. On a timer-capable reader, Xteink schedules checks only when you select Papergram under **Settings → Off wallpaper**. You can turn checks off or on in **Papergram → Settings → Standby** without changing that selection. Turning standby off also clears the saved unread count.
 
 On eligible wakes the scheduler requests a count over HTTPS at most once per ten minutes. Network errors increase the delay. The host may skip a wake when Wi-Fi or power is unavailable. See the [XTApp contract](https://github.com/linchuanXu/xtapp-studio-mcp-intl/blob/main/knowledge/index.json), sections 9, 15 and 26.
 

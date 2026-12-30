@@ -77,7 +77,10 @@ local function reader(profile, seed)
         package = {image = noop}, invalidate = noop, auth_key = seed:rep(256),
     }
     t.device.lock_timer = true
-    t.lockscreen = {is_default = function() return true end}
+    t.lockscreen = {
+        is_default = function() return false end,
+        set_default = function() t.asked = true end,
+    }
     function t:save_state() return true end
     function t.clock:now() return {valid = true, epoch_sec = 100} end
     function t.device:display() return {dark = false} end
@@ -165,7 +168,8 @@ local function inbox(t)
     answer("messages.getDialogs", page)
     t:see("Person 1")
     assert(not pending and t.storage:exists("account.lgs"))
-    assert(t.state.luagram_standby.interval == 600 and not t.state.standbyOptOut)
+    assert(not t.asked, "Opening the inbox requested a lock screen change")
+    assert(require("standby").enabled(t) and not t.state.luagram_standby)
     on_leave(t)
 end
 

@@ -14,7 +14,7 @@ The inbox shows your Telegram name and photo above the six most recent conversat
 
 Without a PIN, a saved session opens and refreshes the inbox automatically. **Back** from the inbox closes the app immediately. **Settings → Exit** offers PIN setup once. To require **Unlock** before loading chats, set a 4–12 digit PIN there or in **Settings → App PIN**. **Refresh** and **Send** use your saved Wi-Fi connection even with standby off.
 
-On eligible devices, Papergram asks for system approval to check unread counts every ten minutes during standby. The lock screen shows only counts and times. Change this under **Settings → Standby**.
+Standby is on by default. On supported readers, Xteink schedules unread checks every ten minutes when you select Papergram under **Settings → Off wallpaper**. Papergram never changes your wallpaper. Turn off these checks in Papergram under **Settings → Standby**.
 
 Add **Latest message** to Dynamic Desk in three sizes. It shows unread counts by default. Without a PIN, you can opt into **Settings → Widget previews**. Xteink stores that text outside the encrypted vault. See the [reader guide](docs/reader.md#dynamic-desk) for details.
 
