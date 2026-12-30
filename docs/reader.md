@@ -4,13 +4,34 @@
 
 The reader creates its own [MTProto key](https://core.telegram.org/mtproto/auth_key) on each production data center. The publisher supplies an app registration. Every account gets its own authorization. No user session, phone number or Telegram password belongs in the project.
 
-- In the **private touch preview**, open **Sign in**. Tap the numeric application ID and **Next**. Tap the 32 hexadecimal characters of the matching API hash, then **Next**. Hash and vault entry are masked. The third screen accepts an optional 64-character random hex key. Choose **Skip** for a memory-only session. The preview keeps the app registration only in memory for retries and clears it on success or exit.
-- In the **standard development bundle**, the publisher can use Studio’s **Configure before running** dialog instead. Supply `LEAFGRAM_API_ID` and `LEAFGRAM_API_HASH`. Studio remembers preview values in the current browser. Values in a configured package are extractable. Never share the filled app, export it as a test package, or publish it to the store. Keep all configuration defaults empty.
-- For persistence, use a password manager to generate a separate 256-bit key as 64 random hexadecimal characters. Keep that value safe. Use the same value for **Unlock chats** after restarting. It is independent of Telegram’s password and app registration. Never use an API hash as the key. Losing this key requires revoking the device and signing in again.
+### Private Studio build
+
+1. Download [LeafGram-Setup.html](../tools/LeafGram-Setup.html) and open it locally in your browser. It runs offline. Paste the publisher’s Telegram API ID and API hash and choose **Download leafgram.txt**. Leave **Include a new session key** checked for encrypted session restore. Each download with that option checked generates a new random key.
+2. Keep the original file private. In Studio, choose the gear next to **Running**, then **Card folder → Add files**. Select the file named exactly `leafgram.txt`. If the browser added a number to the filename, rename it first.
+3. Press **Sign in** on the reader. LeafGram validates the file and removes the imported copy from the simulated card before contacting Telegram. It keeps the registration in memory for retries until authorization, a rejected registration or exit. Replace or remove invalid files yourself.
+4. To resume after closing, add the **same file** again and choose **Unlock chats**. Only the session key is needed for unlocking. A blank key makes the session temporary.
+
+The file contains plaintext secrets. The simulated card is accessible to an authorized Studio connection. Use a private browser session with trusted access only. Never put this file in the editor, project assets, a Git checkout, chat or a public package. Never include a Telegram password or session. Losing the key requires revoking the reader in Telegram and signing in again.
+
+Alternatively save this as UTF-8 plain text, with the values after the equals signs and no quotation marks.
+
+```ini
+LEAFGRAM_API_ID=
+LEAFGRAM_API_HASH=
+LEAFGRAM_VAULT_KEY=
+```
+
+Use a positive decimal ID, a 32-character hexadecimal hash, and optionally a separate random key of 64 hexadecimal characters.
+
+### Standard development bundle
+
+The standard build uses Studio’s preview configuration instead. Values are injected into the preview copy and can be extracted from a filled package. Never distribute a configured preview.
+
+### Link your account
 
 Choose **Sign in** and let the reader request a [Telegram QR](https://core.telegram.org/api/qr-login). On an already signed-in phone, choose **Telegram → Settings → Devices → Link Desktop Device** and scan the reader. Never share the QR image. If Telegram requires [two-step verification](https://core.telegram.org/api/srp), use the reader’s masked keyboard. The client submits an SRP proof. XTApp's secret input uses the English keyboard and has a 256-byte limit. The portable 100,000-round calculation can take time. Cancelling discards the current attempt.
 
-This is a private development build. A release needs a publisher registration strategy that lets readers sign in without developer setup. The Studio keypad is excluded from the standard artifact.
+This is a private development build. A release needs a publisher registration strategy that lets readers sign in without developer setup. Only the private Studio build accepts the registration file.
 
 ## Connecting to production
 

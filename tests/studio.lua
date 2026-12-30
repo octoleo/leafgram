@@ -1,79 +1,99 @@
--- This input module is excluded from distributable builds. Drive its real
--- tap targets without browser text fields or the host keyboard.
+-- Private preview registration and unlock through the simulator Card folder.
 local prompt = dofile("tools/studio-input.lua")
-local ctx = {input={pointer=true}, fonts={small={},medium={},large={}}, state={}}
-function ctx:invalidate() end
-local rects = {}
-local g = {rect=function() end}
-local page, result, reason
-function g:text_box(x,y,w,h,value)
-    assert(not value:find(("a"):rep(8),1,true))
-    assert(x>=0 and y>=0 and x+w<=480 and y+h<=800)
-    rects[value] = {type="pointer",gesture="tap",x=x+w//2,y=y+h//2}
+local file, error_code, truncated, busy, removed, result, reason
+local ctx = {files={}, state={}, fonts={small={},medium={},large={}}, input={pointer=true}}
+function ctx.files:size(name)
+    assert(name=="leafgram.txt")
+    if error_code then return nil,error_code end
+    if not file then return nil,"not_found" end
+    return #file
 end
-local function start(saved)
-    page,result,reason = {},nil,nil
-    return prompt.open(ctx,saved,function(v,err) result,reason=v,err end,page)
+function ctx.files:read(name, offset, size)
+    assert(name=="leafgram.txt" and offset==0 and size==#file and size<=1024)
+    return truncated and file:sub(2) or file
 end
-local function press(label, double)
-    rects = {}
-    page.draw(g)
-    local ev = assert(rects[label],label)
-    if double then ev.gesture="double_tap" end
-    assert(page.input(ev))
+function ctx.files:remove(name)
+    assert(name=="leafgram.txt" and file)
+    if busy then return nil,"io_error" end
+    file,removed = nil,true
+    return true
 end
-start(false)
-press("0"); press("Next"); press("Clear")
-press("1"); press("2"); press("3"); press("Erase"); press("2",true); press("Next")
-press("a"); press("Next")
-for _ = 2,32 do press("a",true) end
-press("Next"); press("Skip")
-assert(result.login.api_id==122 and result.login.api_hash==("a"):rep(32) and not result.key)
-assert(not next(ctx.state))
-prompt.reset()
-start(true)
-for _ = 1,64 do press("b") end
-press("Unlock")
-assert(result.key==("\xbb"):rep(32) and not result.login)
-start(false)
-press("Back")
-assert(not result and reason=="cancelled")
-local job = start(false)
-job:cancel()
-assert(not page.input and not page.draw and not result)
-print("Private Studio numeric and hex input, optional key, cancellation and unlock passed")
+local function check(text, saved, expected)
+    file,removed,result,reason = text,false,nil,nil
+    prompt.open(ctx,saved,function(access,err) result,reason=access,err end)
+    assert(reason==expected, tostring(reason))
+    assert(not next(ctx.state))
+    if expected then
+        assert(file==text and not removed and not result)
+        assert(expected=="inactive" or prompt.guidance(expected))
+    else
+        assert(result and not file and (not text or removed))
+    end
+    return result
+end
 
--- Drive the private entry point through the real screen dispatcher. The
--- publisher can use the touch pad even when browser text input is broken.
-local ready, launched = false, false
-package.loaded.provider = prompt
-package.loaded.login = {start=function(_, registration, notify)
-    assert(registration.dc==2 and registration.api_id==123 and registration.api_hash==("b"):rep(32))
-    launched = true
+local hash, key = ("aB"):rep(16), ("bC"):rep(32)
+local basic = "LEAFGRAM_API_ID=123\nLEAFGRAM_API_HASH="..hash.."\nLEAFGRAM_VAULT_KEY="
+check(nil,false,"preview_missing")
+check(nil,true,"preview_unlock")
+for _,invalid in ipairs({"", "LEAFGRAM_API_ID=1", ("z"):rep(1025),basic.."\nLEAFGRAM_API_ID=2",
+    basic.."\nother=1", (basic:gsub("123","0")), (basic:gsub("123","2147483648")),
+    (basic:gsub(hash,"123")), (basic:gsub(hash,("g"):rep(32)))}) do
+    check(invalid,false,"preview_format")
+end
+check(basic,true,"preview_key")
+check(basic..("0"):rep(64),false,"preview_key")
+check(basic.."ff",false,"preview_key")
+error_code="io_error"; check(basic,false,"preview_read"); error_code=nil
+truncated=true; check(basic,false,"preview_read"); truncated=false
+busy=true; check(basic,false,"preview_remove"); busy=false
+ctx.lock={}; check(basic,false,"inactive"); ctx.lock=nil
+local temporary=check(basic,false)
+assert(not temporary.key and temporary.login.api_id==123 and temporary.login.api_hash==hash:lower())
+assert(check(nil,false)==temporary)
+local copy="\239\187\191"..(basic..key.."\n"):gsub("\n","\r\n"):gsub("=", " = ")
+local full=check(copy,false)
+assert(full.key==("\xbc"):rep(32) and full.login.dc==2)
+prompt.reset()
+check(nil,false,"preview_missing")
+local saved=check(copy,true)
+assert(not saved.login and saved.key==full.key and not prompt.unlock_key(ctx))
+
+-- Enter through the real welcome button. An absent file must never make
+-- a network request. A valid file is consumed before the login starts.
+local launched,cancelled=false,false
+package.loaded.provider=prompt
+package.loaded.login={start=function(_,registration,notify)
+    assert(removed and not file and registration.api_id==123 and registration.api_hash==hash:lower())
+    launched=true
     notify("connecting")
-    return {cancel=function() ready=true end}
+    return {cancel=function() cancelled=true end}
 end}
 require("index")
-ctx.device,ctx.package = {model="x4_pro"},{}
-ctx.storage = {exists=function() return false end}
-function g:clear() end
-function g:line() end
-function g:polyline() end
+ctx.device,ctx.package={model="x4_pro"},{}
+ctx.storage={exists=function() return false end}
+function ctx:invalidate() end
 function ctx.package:image() end
-on_load(ctx)
-local function tap(label)
-    rects = {}
-    on_draw(ctx,g)
-    local ev = assert(rects[label],label)
-    ev.phase = "up"
-    assert(on_input(ctx,ev))
+local rects={}
+local g={clear=function() end,line=function() end,rect=function() end,polyline=function() end}
+function g:text_box(x,y,w,h,value)
+    assert(not value:lower():find(hash:lower(),1,true))
+    rects[value]={type="pointer",gesture="tap",x=x+w//2,y=y+h//2,phase="up"}
 end
+local function tap(label)
+    rects={}
+    on_draw(ctx,g)
+    assert(on_input(ctx,assert(rects[label],label)))
+end
+on_load(ctx)
 tap("Sign in")
-tap("1");tap("2");tap("3");tap("Next")
-for _ = 1,32 do tap("b") end
-tap("Next");tap("Skip")
+assert(not launched)
+tap("Back")
+file,removed=basic,false
+tap("Sign in")
 assert(launched and not next(ctx.state))
 tap("Cancel")
-assert(ready)
+assert(cancelled)
 on_leave(ctx)
-print("Private preview opens the native sign-in flow through reader taps")
+check(nil,false,"preview_missing")
+print("Private Card folder import, cleanup, unlock, cancellation and native sign-in passed")

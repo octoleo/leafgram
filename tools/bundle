@@ -37,12 +37,13 @@ for locale in zh zh-TW en ja ko ru de es fr it nl pl cs sv pt th id vi; do
 done
 copy_file app/manifest.json manifest.json
 if [[ ${LEAFGRAM_STUDIO_INPUT:-0} == 1 ]]; then
+    # Omitting the declaration file clears Studio's old modal on sync.
     copy_file tools/studio-input.lua provider.lua
-    sed 's/"required": true/"required": false/g' docs/studio.configuration.json > "$stage/docs/studio.configuration.json"
 else
     copy_file docs/studio.configuration.json docs/studio.configuration.json
 fi
 copy_file app/assets/app_icon_s.png assets/app_icon_s.png
+copy_file app/assets/app_icon_l.png assets/app_icon_l.png
 copy_file app/assets/leaf.png assets/leaf.png
 copy_file tools/credits.txt data/credits.txt
 copy_file LICENSE data/license.txt

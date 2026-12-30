@@ -39,18 +39,10 @@ The reader test double never connects to a live account. The dedicated connectio
 
 Keep application credentials, QR images, authorization keys, session data, private Studio links and real chats out of fixtures, logs and issue reports.
 
-## Private Studio touch preview
+## Private Studio preview
 
-When the browser's configuration form cannot accept keyboard input, use
-`LEAFGRAM_STUDIO_INPUT=1 LUA=lua5.4 bash tools/bundle` for the private Studio
-project only. The build replaces the public provider with a numeric and
-hexadecimal keypad from `tools/studio-input.lua`. Studio configuration fields
-become optional and the build contains no filled values. The keypad never
-writes the publisher registration to disk. It clears the in-memory copy on
-successful authorization, on leaving the app and when registration fails.
-See [the reader guide](reader.md) for session key handling.
+Build with `LEAFGRAM_STUDIO_INPUT=1 LUA=lua5.4 bash tools/bundle`. This variant stages `tools/studio-input.lua` as the provider and omits the browser configuration declarations. When switching an existing Studio project, sync the configuration change through the same plugin session so Studio clears its old injection markers. No application credentials or publisher files enter either bundle.
 
-The normal CI artifact does not include the keypad. The automated tests
-exercise both variants, including taps through the real screen dispatcher.
-Do not share a Studio preview link during login, take screenshots of account
-data or place the author’s credentials in the public source.
+The [reader guide](reader.md) covers the offline publisher helper, file import and session restore. The standard CI artifact uses the normal provider. Tests exercise both providers and drive the private flow from the reader’s welcome button.
+
+The launcher uses a plane for the 88 × 88 small icon and the plane above LeafGram for the 200 × 150 large icon. Declare both keys explicitly in the manifest to prevent Studio from generating additional monogram assets.

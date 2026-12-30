@@ -84,6 +84,8 @@ local function unavailable(message)
 end
 
 local function login_error(err)
+    local message = provider.guidance and provider.guidance(err)
+    if message then return info(tr("Sign-in unavailable"), message) end
     if err == "setup_required" and provider.reset then provider.reset() end
     if err == "cancelled" then return home() end
     if err == "setup_required" then return unavailable(tr("This build is missing its Telegram app credentials.")) end

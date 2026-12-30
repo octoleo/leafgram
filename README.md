@@ -6,9 +6,9 @@
 
 ## Private Studio preview
 
-Choose **Run** in [XTApp Studio](https://inkapp.xteink.com/studio). The publisher supplies the Telegram app registration in the run dialog or on the private build’s touch keypad. Select **Sign in** on the reader, then scan its QR code using **Telegram → Settings → Devices → Link Desktop Device**. If Telegram requests two-step verification, enter the password on the reader. No desktop pairing, account transfer or message relay is involved.
+In the private [Studio](https://inkapp.xteink.com/studio) preview, the publisher adds one local registration file to the simulator’s **Card folder**. The [offline setup page](tools/LeafGram-Setup.html) generates that file. See the [preview guide](docs/reader.md) for instructions and the plain-text format.
 
-Use the optional private preview key to test encrypted session restore. Leaving it blank keeps the session in memory only. Read the [preview and security notes](docs/reader.md) before using the build. Never distribute a filled preview package.
+Choose **Sign in** on the reader and scan the QR code from **Telegram → Settings → Devices → Link Desktop Device**. If Telegram requests two-step verification, enter the password on the reader. Each reader negotiates its own session with Telegram.
 
 The reader lists recent chats and supports history, replies and read receipts. The X4 Pro simulator has verified a new Telegram key and an encrypted pong. Account approval, two-step verification and restart still require live account testing. This build is for private testing.
 

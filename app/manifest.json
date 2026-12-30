@@ -8,6 +8,7 @@
   "entry": "index.lua",
   "display": { "orientation": "portrait" },
   "app_icon_s": "app_icon_s",
+  "app_icon_l": "app_icon_l",
   "permissions": ["net"],
   "lockscreen": {
     "entry": "lock.lua",
