@@ -116,6 +116,7 @@ Session expired	Сеанс истёк
 Remove the local session, then link this reader again.	Удалите локальный сеанс и заново привяжите устройство.
 Telegram could not confirm the sign-in. Try again.	Telegram не подтвердил вход. Повторите попытку.
 Could not link	Сбой привязки
+Signing in…	Выполняется вход…
 Requesting a fresh code…	Запрос нового кода…
 Continue	Продолжить
 On your phone, open Telegram.\nGo to Settings, then Devices.\nChoose Link Desktop Device and scan.	Откройте Telegram на телефоне.\nНастройки → Устройства.\nПодключите устройство и сканируйте код.

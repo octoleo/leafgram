@@ -47,6 +47,7 @@ package.loaded["luagram.mtproto"] = {new = function(io, session)
         poll = function(_, done)
             assert(active.scanned)
             io.update(tl.encode({_ = "updateLoginToken"}))
+            active.host = io
             done(true)
         end,
     }
@@ -67,7 +68,7 @@ end
 
 local function noop() end
 local function reader(profile, seed)
-    local files, timers = {["session.lgs"] = "old preview"}, {}
+    local files, timers = {}, {}
     local w, h, edge = profile.width, profile.height, profile.occlusion or {}
     local t = {
         device = {model = profile.model, keep_awake = noop}, screen = profile,
@@ -75,6 +76,9 @@ local function reader(profile, seed)
         clock = {}, storage = {}, random = {}, crypto = {}, qr = {}, fonts = {}, state = {},
         package = {image = noop}, invalidate = noop, auth_key = seed:rep(256),
     }
+    t.device.lock_timer = true
+    t.lockscreen = {is_default = function() return true end}
+    function t:save_state() return true end
     function t.clock:now() return {valid = true, epoch_sec = 100} end
     function t.device:display() return {dark = false} end
     function t:after(ms, fn)
@@ -161,6 +165,7 @@ local function inbox(t)
     answer("messages.getDialogs", page)
     t:see("Person 1")
     assert(not pending and t.storage:exists("account.lgs"))
+    assert(t.state.luagram_standby.interval == 600 and not t.state.standbyOptOut)
     on_leave(t)
 end
 
@@ -173,10 +178,12 @@ local function link(t, two_step)
         x = t.screen.width // 2, y = t.screen.height * 3 // 4}
         or {type = "key", phase = "up", key = "ok"}
     assert(on_input(t, event))
+    t:see("Checking Telegram…")
     answer("auth.exportLoginToken", {_ = "auth.loginToken", expires = 125, token = "abc"})
     t:see("Link with Telegram")
     assert(not t.storage:exists("account.lgs") and not t.submit)
     t:scan()
+    t:see("Signing in…")
     local authorization = {_ = "auth.authorization", user = user}
     if two_step then
         t.challenge = true
@@ -194,6 +201,7 @@ local function link(t, two_step)
     else
         answer("auth.exportLoginToken", {_ = "auth.loginTokenSuccess", authorization = authorization})
     end
+    assert(not t.host.update, "QR listener must stop before opening chats")
     inbox(t)
 end
 
@@ -210,7 +218,6 @@ end
 for _, t in ipairs(devices) do
     active = t
     assert(t.storage:read("session.key") == t.key)
-    assert(t.storage:read("session.lgs") == "old preview")
     on_load(t)
     inbox(t) -- The first RPC after a restart must already be getDialogs.
 end

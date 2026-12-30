@@ -1,5 +1,4 @@
 -- Publisher tools only. No reader uses the publisher's build key.
--- This context cannot open envelopes used for older private previews.
 local M = {}
 local private_file = "studio-x25519.key"
 local public_file = "papergram-public.txt"

@@ -28,3 +28,26 @@ for _, gray in ipairs({2,4}) do
     assert(held==0)
 end
 print("Single-draw fallback when vector masks are unavailable passed")
+
+-- Seven avatars share one layer. Only the resized rows may survive until
+-- the next decode, even when the originals are all 320px across.
+local decoder, last = require("jpeg"), setmetatable({}, {__mode = "v"})
+local decode, count = decoder.luma, 0
+function decoder.luma(data)
+    collectgarbage("collect")
+    assert(not last[1], "Full-size image retained across decodes")
+    local pixels, w, h = decode(data)
+    last[1], count = assert(pixels), count + 1
+    return pixels, w, h
+end
+local batch, square = {}, read("jpeg/320x320-2x2.jpg")
+for i = 1, 7 do batch[i] = {jpeg = square, max_w = 62, max_h = 62, square = true} end
+local layer = {set_bits = function() return true end, release = function() end}
+require("raster").batch({screen = {height = 800}, layers = {create = function() return layer end}}, batch)
+decoder.luma = decode
+assert(count == 7)
+for _, request in ipairs(batch) do
+    assert(request.image and request.image.width == 62)
+    request.image:release()
+end
+print("Seven avatars decoded one at a time passed")

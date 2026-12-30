@@ -64,14 +64,6 @@ for _, bad in ipairs({
     assert(not vault.load(ctx, key) and saved == bad)
 end
 saved = original
-assert(not vault.legacy(ctx))
--- A correctly authenticated legacy record remains readable. Relabeling an
--- LGS2 record by itself failed above because the old tag binds the version.
-local record = records[original:sub(5,16)]
-record.aad = "Papergram session LGS1"
-saved = "LGS1" .. original:sub(5)
-assert(vault.legacy(ctx) and vault.load(ctx, key).auth_key == session.auth_key)
-saved, record.aad = original, "Papergram session LGS2"
 assert(select(2, vault.load(ctx, string.rep("X", 32))) == "auth_failed")
 ctx.storage.full = true
 assert(not vault.seal(ctx, session, key) and saved == original)

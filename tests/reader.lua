@@ -124,13 +124,13 @@ on_leave(ctx)
 -- A protected record always waits for a deliberate Unlock action.
 -- Missing credentials cannot silently turn a saved session into a new login.
 function ctx.storage:exists() return true end
-local legacy_prompt
+local prompt
 function ctx.input:text(options)
     assert(options.secret)
-    legacy_prompt = options.title
+    prompt = options.title
 end
-for _, version in ipairs({"LGS1", "LGS2", "LGP1", "LGP2"}) do
-    legacy_prompt = nil
+for _, version in ipairs({"LGS2", "LGP2"}) do
+    prompt = nil
     local protected = version:sub(3,3) == "P"
     function ctx.storage:read()
         return version .. ("e"):rep(294 + (protected and 48 or 0))
@@ -142,7 +142,7 @@ for _, version in ipairs({"LGS1", "LGS2", "LGP1", "LGP2"}) do
         see("Could not link", "Try again", "Forget this reader")
     end
     assert(not drawn["Open"] and not drawn["App PIN"] and not drawn["Sign in"])
-    assert(not legacy_prompt)
+    assert(not prompt)
     on_leave(ctx)
 end
 print("Single-action sign-in, Classic keys, Pro taps and Telegram probe outcomes passed")

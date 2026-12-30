@@ -116,6 +116,7 @@ Session expired	Phiên đã hết hạn
 Remove the local session, then link this reader again.	Xóa phiên cục bộ rồi liên kết lại máy đọc.
 Telegram could not confirm the sign-in. Try again.	Telegram không thể xác nhận đăng nhập. Hãy thử lại.
 Could not link	Không thể liên kết
+Signing in…	Đang đăng nhập…
 Requesting a fresh code…	Đang yêu cầu mã mới…
 Continue	Tiếp tục
 On your phone, open Telegram.\nGo to Settings, then Devices.\nChoose Link Desktop Device and scan.	Mở Telegram trên điện thoại.\nCài đặt → Thiết bị.\nLiên kết máy tính rồi quét mã.

@@ -116,6 +116,7 @@ Session expired	会话已过期
 Remove the local session, then link this reader again.	请删除本地会话，然后重新关联阅读器。
 Telegram could not confirm the sign-in. Try again.	Telegram 未能确认登录，请重试。
 Could not link	关联失败
+Signing in…	正在登录…
 Requesting a fresh code…	正在请求新码…
 Continue	继续
 On your phone, open Telegram.\nGo to Settings, then Devices.\nChoose Link Desktop Device and scan.	在手机上打开 Telegram。\n依次进入“设置”和“设备”。\n选择“关联桌面设备”，扫码。

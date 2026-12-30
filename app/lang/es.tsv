@@ -116,6 +116,7 @@ Session expired	Sesión caducada
 Remove the local session, then link this reader again.	Borra la sesión local y vuelve a vincular el lector.
 Telegram could not confirm the sign-in. Try again.	Telegram no pudo confirmar el acceso. Inténtalo de nuevo.
 Could not link	Error al vincular
+Signing in…	Iniciando sesión…
 Requesting a fresh code…	Solicitando otro código…
 Continue	Continuar
 On your phone, open Telegram.\nGo to Settings, then Devices.\nChoose Link Desktop Device and scan.	Abre Telegram en el móvil.\nAjustes → Dispositivos.\nVincula un equipo y escanea el código.

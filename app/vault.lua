@@ -1,12 +1,10 @@
 -- magic || 12-byte nonce || AES-256-GCM(payload) || 16-byte tag.
--- LGS1 (legacy unlock) and LGS2 (private key) hold the LG01 session.
--- LGP1 and LGP2 add a PIN verifier inside the same authenticated record.
+-- The same Telegram session can optionally include a local PIN verifier.
 -- Removing a separate settings file cannot turn a protected session into
 -- an unprotected one. The PIN never replaces the reader's random key.
 local codec = require("luagram.session")
 local pin = require("pin_guard")
 local M = {}
--- The private preview used session.lgs with a different key. Leave that record untouched.
 local private, aad = "account.lgs", "Papergram session "
 local min_size, max_size = 266 + 32, 274 + 32 -- LG01 with or without salt
 -- Only a foreground authentication can authorize a desk preview. Retain
@@ -25,27 +23,22 @@ local function envelope(ctx)
     local bytes, err = ctx.storage:read(private)
     if not bytes then return nil, err end
     local version = bytes:sub(1, 4)
-    local size = #bytes - (version:sub(3,3) == "P" and pin.size or 0)
-    if (size ~= min_size and size ~= max_size) or not version:match("^LG[SP][12]$") then
+    local size = #bytes - (version == "LGP2" and pin.size or 0)
+    if (size ~= min_size and size ~= max_size) or (version ~= "LGS2" and version ~= "LGP2") then
         return nil, "invalid_envelope"
     end
     return bytes, version
 end
 
-function M.legacy(ctx)
-    local bytes, version = envelope(ctx)
-    return bytes ~= nil and version:sub(4) == "1"
-end
-
 function M.has_pin(ctx)
     local bytes, version = envelope(ctx)
-    return bytes ~= nil and version:sub(3,3) == "P"
+    return bytes ~= nil and version == "LGP2"
 end
 
 function M.can_preview(ctx)
     if ctx.lock or not preview_record or not ctx.storage then return false end
     local bytes, version = envelope(ctx)
-    return bytes == preview_record and version:sub(3,3) == "S"
+    return bytes == preview_record and version == "LGS2"
 end
 
 local function unlock(ctx, key, digits)
@@ -54,7 +47,7 @@ local function unlock(ctx, key, digits)
     if not bytes then return nil, version end
     local plain, reason = ctx.crypto:aes_gcm_decrypt(key, bytes:sub(5,16), bytes:sub(17), aad .. version)
     if not plain then return nil, reason or "auth_failed" end
-    if version:sub(3,3) == "P" then
+    if version == "LGP2" then
         -- XTApp gives only the separate lock-screen VM a lock context.
         -- That VM can refresh the unread count, never open the inbox.
         if not ctx.lock then
@@ -110,7 +103,7 @@ function M.authorize_pin(ctx, key, current)
             guard, reason = pin.create(ctx, key, digits)
             if not guard then return nil, reason end
         end
-        local version = (guard and "LGP" or "LGS") .. original:sub(4,4)
+        local version = guard and "LGP2" or "LGS2"
         local ok, why, bytes = write(ctx, session, key, version, guard)
         if not ok then return nil, why end
         if ctx.storage:read(private) ~= bytes then return nil, "write_failed" end

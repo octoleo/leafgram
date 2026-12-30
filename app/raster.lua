@@ -4,34 +4,13 @@ local luma = require("luma")
 local M = {}
 local min, max, floor = math.min, math.max, math.floor
 
--- Fit the atlas to the panel's layer limit. All sources keep their aspect
--- ratio. The dimensions of the decoded photo do not determine allocation.
-local function plan(ctx, items)
-    local side = max(ctx.screen.width or 480, ctx.screen.height or 800)
-    local w, h, total, area = 0, 0, 0, 0
-    for _, item in ipairs(items) do
-        w,h = max(w,item.w), max(h,item.h)
-        total,area = total+item.h,area+item.w*item.h
-    end
-    -- Software decoding accepts at most 320px on either axis. Reserve
-    -- headroom for Telegram's download buffers and the open conversation.
-    local scale = min(1, side/w, side/total, math.sqrt(128000/area))
-    total,w,h = 0,0,0
-    for _, item in ipairs(items) do
-        item.w, item.h = max(1,floor(item.w*scale)), max(1,floor(item.h*scale))
-        w,h,total = max(w,item.w), max(h,item.h), total+item.h
-        item.lines = luma.rows(item.pixels,item.sw,item.sh,item.w,item.h,item.square)
-        item.pixels = nil
-    end
-    return w, total
-end
-
 -- Floyd-Steinberg diffusion, reversing direction on alternating rows.
 -- Quantize at display size to avoid scaling an existing dither pattern.
 local function mono(layer, item, stride, offset)
-    local below, bytes, rows = {}, {}, {}
+    local below, down, bytes, rows = {}, {}, {}, {}
     for y=1,item.h do
-        local down, carry, line = {},0,item.lines[y]
+        local carry, line = 0,item.lines[y]
+        for x = 0, item.w + 1 do down[x] = 0 end
         local first,last,step = 1,item.w,1
         if y%2 == 0 then first,last,step = item.w,1,-1 end
         for i=1,stride do bytes[i] = 0 end
@@ -48,14 +27,13 @@ local function mono(layer, item, stride, offset)
                 bytes[byte] = bytes[byte] | (128 >> ((x-1)%8))
             end
         end
-        rows[y],below = string.char(table.unpack(bytes,1,stride)),down
+        rows[y],below,down = string.char(table.unpack(bytes,1,stride)),down,below
     end
     assert(layer:set_bits(table.concat(rows),offset))
     item.sources = {{x=0,y=offset}}
 end
 
-local function build(ctx,items)
-    local w,total = plan(ctx,items)
+local function build(ctx,items,w,total)
     if ctx.screen.gray_still == 4 then
         local layer = ctx.layers:create(w,total)
         if layer then
@@ -74,7 +52,7 @@ local function build(ctx,items)
     return layer
 end
 
-local function prepare(request)
+local function prepare(request, count, side)
     local pixels,w,h = request.pixels,request.w,request.h
     if request.jpeg then
         pixels,w,h = require("jpeg").luma(request.jpeg)
@@ -85,19 +63,29 @@ local function prepare(request)
     local mw,mh = min(640,request.max_w or w), min(720,request.max_h or h)
     local dw,dh = luma.fit(w,h,mw,mh)
     if request.square then dw,dh = min(mw,mh),min(mw,mh) end
-    return {pixels=pixels,sw=w,sh=h,w=dw,h=dh,square=request.square,request=request}
+    -- Reserve each image's share before decoding the next JPEG. Only
+    -- the small display rows are needed to build the shared layer.
+    local scale = min(1, side/dw, side/(dh*count), math.sqrt(128000/(count*dw*dh)))
+    dw,dh = max(1,floor(dw*scale)),max(1,floor(dh*scale))
+    local lines = luma.rows(pixels,w,h,dw,dh,request.square)
+    return {lines=lines,sw=w,sh=h,w=dw,h=dh,square=request.square,request=request}
 end
 
 function M.batch(ctx,requests)
     if not ctx.layers or #requests == 0 or #requests > 7 then return end
     if ctx.budget then ctx.budget:extend() end
-    local items = {}
+    local side = max(ctx.screen.width or 480, ctx.screen.height or 800)
+    local items, width, total = {}, 0, 0
     for _, request in ipairs(requests) do
-        local item = prepare(request)
-        if item then items[#items+1] = item end
+        local ok, item = pcall(prepare,request,#requests,side)
+        if ok and item then
+            items[#items+1] = item
+            width,total = max(width,item.w), total+item.h
+        end
+        if ctx.gc and request.jpeg then ctx.gc:collect() end
     end
     if #items == 0 then return end
-    local ok, layer = pcall(build,ctx,items)
+    local ok, layer = pcall(build,ctx,items,width,total)
     if not ok or not layer then return end
     local count = #items
     for _,item in ipairs(items) do

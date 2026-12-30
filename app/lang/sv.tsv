@@ -116,6 +116,7 @@ Session expired	Sessionen har gått ut
 Remove the local session, then link this reader again.	Ta bort den lokala sessionen och anslut läsplattan igen.
 Telegram could not confirm the sign-in. Try again.	Telegram kunde inte bekräfta inloggningen. Försök igen.
 Could not link	Kunde inte länka
+Signing in…	Loggar in…
 Requesting a fresh code…	Begär ny kod…
 Continue	Fortsätt
 On your phone, open Telegram.\nGo to Settings, then Devices.\nChoose Link Desktop Device and scan.	Öppna Telegram på mobilen.\nInställningar → Enheter.\nLänka en dator och skanna.

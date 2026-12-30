@@ -87,8 +87,10 @@ function M.rows(pixels, width, height, dw, dh, square)
     local rows, hist = horizontal(pixels, width,(width-w)//2,(height-h)//2,w,h,dw)
     local low,gain = range(hist,w*h)
     local ymap, output, first = axis(h,dh), {}, 1
+    -- Sharpening reads three rows at a time. Reuse their numeric buffers.
+    local window = {{}, {}, {}}
     local function sample(y)
-        local values, weights = {}, ymap[y]
+        local values, weights = window[1 + (y-1)%3], ymap[y]
         -- Source ranges advance monotonically. Release rows behind the
         -- filter as we go, so zoom never holds two full resized pictures.
         while first < weights[1] do

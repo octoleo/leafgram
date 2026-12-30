@@ -116,6 +116,7 @@ Session expired	セッション期限切れ
 Remove the local session, then link this reader again.	端末のセッションを削除し、再連携してください。
 Telegram could not confirm the sign-in. Try again.	Telegram でログインを確認できません。再試行してください。
 Could not link	連携できません
+Signing in…	ログイン中…
 Requesting a fresh code…	新しいコードを取得中…
 Continue	続行
 On your phone, open Telegram.\nGo to Settings, then Devices.\nChoose Link Desktop Device and scan.	スマホで Telegram を開きます。\n設定からデバイスへ進みます。\nPC を連携してスキャンします。

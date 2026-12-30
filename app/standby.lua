@@ -48,12 +48,21 @@ function M.decline(ctx)
     return ctx:save_state()
 end
 
-function M.disable(ctx)
+local function stop(ctx, opt_out)
     local old = ctx.state.standbyOptOut
-    ctx.state.standbyOptOut = true
+    ctx.state.standbyOptOut = opt_out
     local ok, err = standby.disable(ctx)
     if not ok then ctx.state.standbyOptOut = old end
     return ok, err
+end
+
+function M.disable(ctx)
+    return stop(ctx, true)
+end
+
+-- Removing a session must not disable standby for the next sign-in.
+function M.forget(ctx)
+    return stop(ctx, nil)
 end
 
 function M.start(ctx)
