@@ -89,8 +89,6 @@ Could not clear the saved count. Check storage and try again.	保存した件数
 Checking Telegram…	Telegram を確認中…
 Contacting Telegram over Wi-Fi. No account or messages are needed.	Wi-Fi で Telegram に接続します。アカウントやメッセージは不要です。
 Telegram responded	Telegram が応答しました
-Telegram returned a matching response. No login was attempted.	Telegram からリクエストに対応する応答がありました。ログインは試行していません。
-Telegram replied. This build cannot finish the key exchange.	Telegram から応答がありました。このバージョンでは鍵交換を完了できません。
 Secure WebSocket request failed.	セキュアな WebSocket 接続でのリクエストに失敗しました。
 Check the clock	時計を確認
 Set the reader’s date and time and try again.	端末の日付と時刻を設定して再試行してください。
@@ -137,3 +135,6 @@ Revoke this reader in Telegram under Settings and Devices.	Telegram の「設定
 Forget this reader?	この端末を削除しますか？
 Delete the encrypted session and unread count from this reader. To revoke access on Telegram, remove this device in Telegram’s Devices menu too.	端末の暗号化セッションと未読数を削除します。アクセスを取り消すには Telegram の「デバイス」からも削除してください。
 Remove local session	端末のセッションを削除
+Telegram confirmed a new encryption key. No login was attempted.	Telegram が新しい暗号鍵を確認しました。ログインは試行していません。
+Checking password…	パスワードを確認中…
+Session only · sign in again after closing	今回のみ · 閉じると再ログインが必要です

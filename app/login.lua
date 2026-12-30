@@ -1,5 +1,5 @@
--- Foreground only. The host supplies fresh, unauthorised MTProto keys per DC.
--- Never send the login URL to a QR service or persist it with the session.
+-- Foreground login. Telegram gives each data center a separate authorization
+-- key. Only the final, signed-in session is eligible for local persistence.
 local M = {}
 
 local function valid_dc(dc)
@@ -7,12 +7,9 @@ local function valid_dc(dc)
 end
 
 local function configured(p)
-    if type(p) ~= "table" or type(p.key) ~= "function" or not valid_dc(p.dc)
-        or math.type(p.api_id) ~= "integer" or p.api_id <= 0 or p.api_id > 0x7fffffff then
-        return false
-    end
-    if p.auth ~= nil then return type(p.auth) == "function" end
-    return type(p.api_hash) == "string" and #p.api_hash == 32 and p.api_hash:match("^%x+$")
+    return type(p) == "table" and valid_dc(p.dc)
+        and math.type(p.api_id) == "integer" and p.api_id > 0 and p.api_id <= 0x7fffffff
+        and type(p.api_hash) == "string" and #p.api_hash == 32 and p.api_hash:match("^%x+$")
 end
 
 local function scanned(event)
@@ -25,15 +22,16 @@ local function scanned(event)
     return false
 end
 
--- notify(status, value, requested_dc) may run synchronously. The UI owns
--- the QR image. requested_dc is set only when its new key was unavailable.
-function M.start(ctx, provider, notify)
-    local flow, stopped, timer, job, adapter = {}, false
+-- The UI owns the QR image. On success it takes ownership of the connected
+-- client too, preserving the encrypted session and its WebSocket sequence.
+function M.start(ctx, registration, notify)
+    local flow, stopped, timer, job, task, adapter = {}, false
     function flow:cancel()
         if stopped then return end
         stopped = true
         if ctx.device and ctx.device.keep_awake then ctx.device:keep_awake(0) end
         if timer then timer:cancel(); timer = nil end
+        if task then task:cancel(); task = nil end
         if job then job:cancel(); job = nil end
         if adapter then adapter.close() end
     end
@@ -44,65 +42,102 @@ function M.start(ctx, provider, notify)
         notify("error", reason, dc)
     end
 
-    if not configured(provider) or ctx.lock then
+    if not configured(registration) or ctx.lock then
         fail("setup_required")
         return flow
     end
 
+    local authorize = require("luagram.authorize")
     adapter = require("transport").new(ctx)
     local post = adapter.post
     function adapter.post(url, data, done)
-        job = post(url, data, function(...)
-            job = nil
-            if not stopped then
-                if ctx.budget then ctx.budget:extend() end
-                done(...)
-            end
+        local replied = false
+        local request = post(url, data, function(...)
+            if replied or stopped then return end
+            replied, job = true, nil
+            if ctx.budget then ctx.budget:extend() end
+            done(...)
         end)
-        return job
+        if not replied and not stopped then job = request end
+        return request
     end
 
-    local session, client, auth, accepted, stale, waiting
+    -- Both operations are cancellable. A synchronous failure or callback
+    -- must never overwrite the job created by the next state.
+    local function compute(operation, a, b, error_code, complete)
+        local answered = false
+        local ok, pending = pcall(operation, adapter, a, b, function(value, err)
+            if stopped or answered then return end
+            answered, task = true, nil
+            if not value then
+                if err == "invalid_clock" then return fail(err) end
+                if err == "timeout" or err == "no_network" or err == "transport_failed"
+                    or err == "io_error" or err == "network_unavailable" then return fail("network_error") end
+                return fail(error_code, error_code == "key_unavailable" and a or nil)
+            end
+            complete(value)
+        end)
+        if not ok then return fail(error_code) end
+        if stopped or answered then return end
+        if not pending or type(pending.cancel) ~= "function" then return fail(error_code) end
+        task = pending
+    end
+
+    local session, client, auth, accepted, stale, waiting, expired
     local visited, keys = {}, {}
     local connect, result
     local function authorized(value, err)
         if stopped then return end
-        if err == "PASSWORD_HASH_INVALID" then
+        if err == "PASSWORD_HASH_INVALID" or err == "SRP_ID_INVALID" then
             waiting = true
-            return notify("password", flow, "incorrect")
+            return notify("password", flow, err == "PASSWORD_HASH_INVALID" and "incorrect" or "expired")
         end
         local user = value and value.user
         if not user or value._ ~= "auth.authorization" or user._ ~= "user"
             or not user.self or user.bot or user.deleted then return fail("login_failed") end
+        -- Disconnect the login callbacks before the inbox starts its RPCs.
+        adapter.post = post
+        adapter, auth, registration = nil, nil, nil
         flow:cancel()
-        notify("authorized", session)
+        notify("authorized", session, client)
     end
 
-    -- Only Telegram can request two-step verification. A retry always
-    -- fetches fresh account.getPassword parameters on the same DC.
+    -- Only Telegram can request two-step verification. Each retry obtains
+    -- new parameters. Only the SRP proof is serialized into a request.
     function flow:password(password)
         if stopped or not waiting then return end
         if type(password) ~= "string" or password == "" then return fail("cancelled") end
         waiting = false
-        notify("connecting")
+        if ctx.device and ctx.device.keep_awake then ctx.device:keep_awake(300000) end
+        notify("verifying")
         if stopped then return end
-        auth:password(function(params)
+        client:request({ _ = "account.getPassword" }, function(params)
             if stopped then return end
-            local proof = provider.proof(params, password)
+            if not params or params._ ~= "account.password" or not params.has_password then
+                return fail("login_failed")
+            end
+            compute(authorize.proof, params, password, "login_failed", function(proof)
+                if type(proof) ~= "table" or proof._ ~= "inputCheckPasswordSRP"
+                    or proof.srp_id ~= params.srp_id or type(proof.srp_id) ~= "string" or #proof.srp_id ~= 8
+                    or type(proof.A) ~= "string" or #proof.A ~= 256
+                    or type(proof.M1) ~= "string" or #proof.M1 ~= 32 then return fail("login_failed") end
+                client:request({ _ = "auth.checkPassword", password = proof }, authorized)
+            end)
             password = nil
-            if proof and proof.srp_id == params.srp_id and type(proof.srp_id) == "string"
-                and type(proof.A) == "string" and #proof.A == 256
-                and type(proof.M1) == "string" and #proof.M1 == 32 then return proof end
-        end, authorized)
+        end)
     end
 
     -- Updates arrive while LuaGram is still processing a response. Poll only
     -- one request at a time and clear an expired QR even during a slow poll.
     local function display(token)
         local polling, hidden = false, false
+        local function network_time()
+            local now = adapter.now()
+            return now and now + (session.time_offset or 0)
+        end
         local function tick()
             if stopped then return end
-            local now = adapter.now()
+            local now = network_time()
             if not now then return fail("invalid_clock") end
             if accepted or now >= token.expires or hidden then
                 if not hidden then notify("connecting") end
@@ -127,7 +162,7 @@ function M.start(ctx, provider, notify)
                 end
             end)
         end
-        local now = adapter.now()
+        local now = network_time()
         if not now then return fail("invalid_clock") end
         if math.type(token.expires) ~= "integer"
             or type(token.url) ~= "string" or not token.url:match("^tg://login%?token=[%w_%-]+$") then
@@ -140,7 +175,7 @@ function M.start(ctx, provider, notify)
             stale = true
             return auth:qr(result)
         end
-        stale = false
+        stale, expired = false, false
         timer = adapter.after(1000, tick)
         if not timer then return fail("timer_unavailable") end
         notify("qr", token)
@@ -149,10 +184,16 @@ function M.start(ctx, provider, notify)
     function result(token, err)
         if stopped then return end
         if err == "SESSION_PASSWORD_NEEDED" then
-            if type(provider.proof) ~= "function" then return fail("password_required") end
             waiting = true
             return notify("password", flow)
         end
+        -- A migration may finish after the one-use token has expired.
+        -- Request a new code on the current DC without replaying the import.
+        if err == "AUTH_TOKEN_EXPIRED" and not expired then
+            expired, accepted = true, false
+            return auth:qr(result)
+        end
+        if err == "API_ID_INVALID" or err == "API_ID_PUBLISHED_FLOOD" then return fail("setup_required") end
         if type(token) ~= "table" then return fail("login_failed") end
         if token.authorization then return authorized(token.authorization) end
         if token.dc and type(token.token) == "string" and token.token ~= "" then
@@ -167,28 +208,21 @@ function M.start(ctx, provider, notify)
         session, accepted = key, false
         adapter.salt = function(salt) key.salt = salt end
         client = require("luagram.client").new(adapter, key, {
-            device = "LeafGram",
+            device = "LeafGram", system = "XTApp",
             on_update = function(update) accepted = accepted or scanned(update) end,
         })
-        if provider.auth then return provider.auth(client) end
-        return client:auth(provider.api_hash)
+        return client:auth(registration.api_hash)
     end
 
     function connect(dc, migration)
         if not valid_dc(dc) or visited[dc] then return fail("login_failed") end
         visited[dc] = true
-        local answered = false
-        local ok = pcall(provider.key, dc, function(key)
-            if stopped or answered then return end
-            answered = true
+        compute(authorize.create, dc, registration.api_id, "key_unavailable", function(key)
             if not pcall(require("luagram.session").validate, key) or key.test
-                or key.dc ~= dc or key.api_id ~= provider.api_id or keys[key.auth_key]
+                or key.dc ~= dc or key.api_id ~= registration.api_id or keys[key.auth_key]
                 or key.auth_key == ("\0"):rep(256) then return fail("key_unavailable", dc) end
             local bound, api = pcall(bind, key)
             if not bound then return fail("key_unavailable", dc) end
-            if (type(api) ~= "table" and type(api) ~= "userdata")
-                or type(api.qr) ~= "function" or type(api.import_qr) ~= "function"
-                or type(api.password) ~= "function" then return fail("setup_required") end
             auth = api
             if migration then
                 auth:import_qr(migration, result)
@@ -196,14 +230,13 @@ function M.start(ctx, provider, notify)
                 auth:qr(result)
             end
         end)
-        if not ok then fail("key_unavailable", dc) end
     end
 
     if not adapter.now() then fail("invalid_clock")
     else
         if ctx.device and ctx.device.keep_awake then ctx.device:keep_awake(300000) end
         notify("connecting")
-        connect(provider.dc)
+        if not stopped then connect(registration.dc) end
     end
     return flow
 end

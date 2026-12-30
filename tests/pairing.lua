@@ -1,6 +1,5 @@
--- Offline test of the reader UI and Telegram RPC sequence. The release
--- lacks a native transport-key and SRP proof provider. These test doubles
--- exercise the provider boundary only and cannot establish a live session.
+-- Drive the packaged UI with a private preview registration in memory.
+-- Simulate only the device, Telegram and the async crypto job boundaries.
 local tl = require("luagram.tl")
 local list, add = dofile("tests/support/dialogs.lua")
 local key, hash = ("K"):rep(32), ("f"):rep(32)
@@ -17,32 +16,26 @@ local function parameters(id)
     }
 end
 
-package.loaded["provider"] = {
-    open = function(ctx, saved, done)
-        assert(ctx.files == nil)
-        assert(saved == (ctx.storage.saved ~= nil))
-        if saved then
-            ctx.reopened = true
-            return done({key = key})
-        end
-        done({key = key, login = {
-            api_id = 123, api_hash = hash, dc = 2,
-            key = function(dc, ready)
-                assert(dc == 2 or dc == 4)
-                ready({api_id = 123, dc = dc, auth_key = string.char(dc):rep(256)})
-            end,
-            proof = function(challenge, entered)
-                assert(entered == password and challenge.srp_id ~= ctx.proved)
-                ctx.proved = challenge.srp_id
-                return { _ = "inputCheckPasswordSRP", srp_id = challenge.srp_id,
-                    A = ("A"):rep(256), M1 = ("M"):rep(32) }
-            end,
-        }})
+local pending, active
+local fill = dofile("tests/support/registration.lua")
+local registration = fill("123", hash, ("4b"):rep(32))
+package.loaded["provider"] = registration
+package.loaded["luagram.authorize"] = {
+    create = function(adapter, dc, id, ready)
+        assert((dc == 2 or dc == 4) and id == 123 and adapter.now() == 100)
+        active.keys = active.keys + 1
+        ready({api_id = id, dc = dc, auth_key = string.char(dc):rep(256)})
+    end,
+    proof = function(_, challenge, entered, ready)
+        assert(entered == password and challenge.srp_id ~= active.proved)
+        active.proved = challenge.srp_id
+        ready({ _ = "inputCheckPasswordSRP", srp_id = challenge.srp_id,
+            A = ("A"):rep(256), M1 = ("M"):rep(32) })
     end,
 }
-local pending, active
 package.loaded["luagram.mtproto"] = {new = function(io, session)
     local current = active
+    current.transports = current.transports + 1
     assert(session.dc == 2 or session.dc == 4)
     return {
         call = function(_, bytes, done)
@@ -73,7 +66,7 @@ end
 
 local function reader()
     local t = {clock = {}, input = {}, storage = {}, device = {model = "x4_classic"},
-        state = {}, fonts = {}, package = {}, crypto = {}, random = {}, qr = {}, tasks = {}}
+        state = {}, fonts = {}, package = {}, crypto = {}, random = {}, qr = {}, tasks = {}, keys = 0, transports = 0}
     function t:invalidate() end
     function t.clock:now() return {epoch_sec = 100, valid = true} end
     function t.device:keep_awake(ms) t.awake = ms end
@@ -106,7 +99,7 @@ local function reader()
         self.saved = data
         return true
     end
-    function t.storage:read() return self.saved end
+    function t.storage:read() t.reads = (t.reads or 0) + 1; return self.saved end
     function t.crypto:aes_gcm_encrypt(k, _, data)
         assert(k == key and not data:find(password, 1, true))
         assert(not data:find(hash, 1, true), "API hash persisted")
@@ -115,7 +108,7 @@ local function reader()
     end
     function t.crypto:aes_gcm_decrypt(k, _, _, aad)
         if k ~= key then return nil end
-        assert(aad == "LeafGram session LGS1")
+        assert(aad == "LeafGram session LGS2")
         t.verified = true
         return self.saved
     end
@@ -129,7 +122,7 @@ local function reader()
     local function noop() end
     local g = {clear = noop, line = noop, polyline = noop, image = noop, circle = noop, rect = noop}
     function g:text_box(_, _, _, _, text)
-        assert(not text:find(password, 1, true))
+        assert(not text:find(password, 1, true) and not text:find(hash, 1, true))
         t.drawn[text] = true
     end
     function t:see(text)
@@ -141,8 +134,9 @@ local function reader()
     return t
 end
 
-local function scan()
+local function scan(session_only)
     local t = reader()
+    t.session_only = session_only
     on_load(t)
     t:see("Sign in")
     t:press()
@@ -150,6 +144,7 @@ local function scan()
     assert(t.awake == 300000)
     answer("auth.exportLoginToken", { _ = "auth.loginToken", expires = 125, token = "abc" }, nil, 2)
     t:see("Link with Telegram")
+    if t.session_only then t:see("Session only · sign in again after closing") end
     t:tick(1000)
     t.scan()
     assert(t.released)
@@ -158,7 +153,9 @@ end
 
 local function linked(t, dc)
     assert(t.awake == 0 and not next(t.state) and not t.prompt)
-    assert(t.verified and t.storage.saved:sub(1, 4) == "LGS1")
+    assert(t.verified and t.storage.saved:sub(1, 4) == "LGS2" and t.reads == 1)
+    assert(t.keys == (dc == 2 and 1 or 2) and t.transports == t.keys, "login socket replaced")
+    local keys = t.keys
     local page = list()
     add(page, 1, 95)
     answer("messages.getDialogs", page, nil, dc)
@@ -180,7 +177,7 @@ local function linked(t, dc)
     on_load(t)
     t:see("Unlock chats")
     t:press()
-    assert(t.reopened and not t.prompt)
+    assert(t.reads == 2 and not t.prompt and t.keys == keys and t.transports == keys + 1)
     answer("messages.getDialogs", page, nil, dc)
     t:see("Person 2")
     t:tick(12000)
@@ -267,5 +264,17 @@ t.storage.full = true
 answer("auth.exportLoginToken", success, nil, 2)
 t:see("Session not saved")
 assert(not t.storage.saved and not pending)
+on_leave(t)
+-- The optional vault key never defaults to a shared secret. Without it,
+-- the reader shows the session lifetime before the QR is accepted.
+registration.open = fill("123", hash).open
+t = scan(true)
+answer("auth.exportLoginToken", success, nil, 2)
+answer("messages.getDialogs", list(), nil, 2)
+t:see("Chats")
+assert(not t.verified and not t.storage.saved and not next(t.state))
+on_leave(t)
+on_load(t)
+t:see("Sign in")
 on_leave(t)
 print("Offline reader QR and password flow, identity checks, restart, refresh, revocation and full storage passed")

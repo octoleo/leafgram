@@ -89,8 +89,6 @@ Could not clear the saved count. Check storage and try again.	Aantal niet gewist
 Checking Telegram…	Telegram testen…
 Contacting Telegram over Wi-Fi. No account or messages are needed.	Contact met Telegram via wifi. Geen account of berichten nodig.
 Telegram responded	Telegram reageert
-Telegram returned a matching response. No login was attempted.	Telegram gaf het verwachte antwoord. Er is geen aanmeldpoging gedaan.
-Telegram replied. This build cannot finish the key exchange.	Telegram heeft geantwoord. Deze versie kan de sleuteluitwisseling niet voltooien.
 Secure WebSocket request failed.	Het verzoek via de beveiligde WebSocket-verbinding is mislukt.
 Check the clock	Controleer de klok
 Set the reader’s date and time and try again.	Stel datum en tijd in op de e-reader en probeer opnieuw.
@@ -137,3 +135,6 @@ Revoke this reader in Telegram under Settings and Devices.	Verwijder de e-reader
 Forget this reader?	E-reader vergeten?
 Delete the encrypted session and unread count from this reader. To revoke access on Telegram, remove this device in Telegram’s Devices menu too.	De versleutelde sessie en teller worden hier gewist. Verwijder de e-reader ook bij Apparaten in Telegram om de toegang in te trekken.
 Remove local session	Lokale sessie wissen
+Telegram confirmed a new encryption key. No login was attempted.	Telegram heeft een nieuwe versleutelingssleutel bevestigd. Er is geen aanmeldpoging gedaan.
+Checking password…	Wachtwoord controleren…
+Session only · sign in again after closing	Alleen deze sessie · meld je na het sluiten opnieuw aan

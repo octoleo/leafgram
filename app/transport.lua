@@ -14,6 +14,14 @@ end
 function M.new(ctx)
     local io = xtapp.new(ctx)
     local http, dc, protocol, channel, pending, closed = io.post
+    function io.protocol() return protocol or "HTTPS" end
+    function io.streaming() return protocol == "WSS" end
+    function io.queued() return channel and channel:queued() end
+    function io.receive(done)
+        if closed or not channel then return done(nil, "inactive") end
+        if pending then return done(nil, "transport_busy") end
+        return channel:receive(done)
+    end
     local function reset()
         if channel then channel:close() end
         channel, protocol, dc = nil, nil, nil

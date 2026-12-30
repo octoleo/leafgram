@@ -7,9 +7,18 @@ local zero = ("\0"):rep(8)
 local max_packets, max_bytes = 4, 131072
 local M = {}
 
-local function envelope(data)
-    -- Key ID, message key and at least three encrypted blocks.
-    return type(data) == "string" and #data >= 72 and #data % 16 == 8 and data:sub(1, 8) ~= zero
+-- Plain frames are only valid during key creation. LuaGram verifies the
+-- complete transcript. Never accept a plain RPC or a return to plain mode.
+local outgoing = {[0xbe7e8ef1]=true, [0xd712e4be]=true, [0xf5045f1f]=true}
+local incoming = {[0x05162463]=true, [0xd0e8075c]=true, [0x79cb045d]=true,
+                  [0x3bcbf734]=true, [0x46dc1fb9]=true, [0xa69dae02]=true}
+local function envelope(data, reply)
+    if type(data) ~= "string" or #data < 24 then return false end
+    if data:sub(1, 8) ~= zero then return #data >= 72 and #data % 16 == 8 end
+    local size, tag = string.unpack("<i4I4", data, 17)
+    return #data <= 1024 and #data % 4 == 0 and size == #data - 20
+        and data:byte(9) % 4 == (reply and 1 or 0)
+        and (reply and incoming or outgoing)[tag] == true
 end
 
 function M.new(ctx, io, dc)
@@ -77,7 +86,8 @@ function M.new(ctx, io, dc)
         -- Queue the complete batch before invoking LuaGram. It can consume
         -- more than one packet via successive poll frames in this callback.
         for _, data in ipairs(packets) do
-            if not envelope(data) or data:sub(1, 8) ~= conn.id then
+            if not envelope(data, true) or data:sub(1, 8) ~= conn.id
+                or (conn.id == zero and (not pending or #conn.queue > 0)) then
                 return disconnect("invalid_response")
             end
             if #conn.queue >= max_packets or #data > max_bytes - conn.bytes then
@@ -119,7 +129,11 @@ function M.new(ctx, io, dc)
         end
     end
 
-    function channel:exchange(data, done)
+    function channel:queued()
+        return link and not link.closing and #link.queue > 0
+    end
+
+    local function schedule(data, done, reading)
         local job = {done = done}
         function job:cancel()
             self.done = nil
@@ -133,17 +147,35 @@ function M.new(ctx, io, dc)
         if pending or (link and link.closing) then return reject("transport_busy") end
         if math.type(dc) ~= "integer" or not hosts[dc] then return reject("invalid_endpoint") end
         if ctx.lock or not ctx.net or not ctx.net.websocket then return reject("network_unavailable") end
-        if not envelope(data) or #data > 65532 then return reject("invalid_body") end
-        local id = data:sub(1, 8)
-        if link and link.id ~= id then return reject("invalid_body") end
+        if reading then
+            if not link or not link.open or link.id == zero then return reject("inactive") end
+        elseif not envelope(data) or #data > 65532 then
+            return reject("invalid_body")
+        end
+        local id = reading and link.id or data:sub(1, 8)
+        if link and link.id ~= id then
+            if link.id ~= zero or #link.queue ~= 0 then return reject("invalid_body") end
+            link.id = id
+        end
         if not io.now() then return reject("invalid_clock") end
         job.timer = io.after(45000, function()
             if pending == job then disconnect("timeout") end
         end)
         if not job.timer then return reject("timer_unavailable") end
         job.data, pending = data, job
-        if link then send(link) else connect(id) end
+        if reading then
+            job.sent = true
+            deliver(link)
+        elseif link then send(link) else connect(id) end
         return job
+    end
+
+    function channel:exchange(data, done)
+        return schedule(data, done, false)
+    end
+
+    function channel:receive(done)
+        return schedule(nil, done, true)
     end
 
     function channel:close()

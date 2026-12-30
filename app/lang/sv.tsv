@@ -89,8 +89,6 @@ Could not clear the saved count. Check storage and try again.	Kunde inte rensa a
 Checking Telegram…	Testar Telegram…
 Contacting Telegram over Wi-Fi. No account or messages are needed.	Kontaktar Telegram via wifi. Inget konto eller meddelande behövs.
 Telegram responded	Telegram svarade
-Telegram returned a matching response. No login was attempted.	Telegram gav det förväntade svaret. Inget inloggningsförsök gjordes.
-Telegram replied. This build cannot finish the key exchange.	Telegram svarade. Den här versionen kan inte slutföra nyckelutbytet.
 Secure WebSocket request failed.	Begäran via den säkra WebSocket-anslutningen misslyckades.
 Check the clock	Kontrollera klockan
 Set the reader’s date and time and try again.	Ställ in datum och tid på läsplattan och försök igen.
@@ -137,3 +135,6 @@ Revoke this reader in Telegram under Settings and Devices.	Ta bort läsplattan i
 Forget this reader?	Glöm läsplattan?
 Delete the encrypted session and unread count from this reader. To revoke access on Telegram, remove this device in Telegram’s Devices menu too.	Den krypterade sessionen och antalet olästa tas bort här. För att återkalla åtkomsten, ta också bort läsplattan under Enheter i Telegram.
 Remove local session	Ta bort lokal session
+Telegram confirmed a new encryption key. No login was attempted.	Telegram bekräftade en ny krypteringsnyckel. Inget inloggningsförsök gjordes.
+Checking password…	Kontrollerar lösenord…
+Session only · sign in again after closing	Endast denna session · logga in igen efter stängning

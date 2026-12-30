@@ -89,8 +89,6 @@ Could not clear the saved count. Check storage and try again.	ล้างจำ
 Checking Telegram…	กำลังตรวจสอบ Telegram…
 Contacting Telegram over Wi-Fi. No account or messages are needed.	กำลังติดต่อ Telegram ผ่าน Wi-Fi ไม่ต้องใช้บัญชีหรือข้อความ
 Telegram responded	Telegram ตอบกลับแล้ว
-Telegram returned a matching response. No login was attempted.	Telegram ส่งคำตอบที่ตรงกับคำขอแล้ว ยังไม่ได้พยายามเข้าสู่ระบบ
-Telegram replied. This build cannot finish the key exchange.	Telegram ตอบกลับแล้ว เวอร์ชันนี้ไม่สามารถแลกเปลี่ยนกุญแจให้เสร็จสมบูรณ์ได้
 Secure WebSocket request failed.	ส่งคำขอผ่านการเชื่อมต่อ WebSocket ที่ปลอดภัยไม่สำเร็จ
 Check the clock	ตรวจสอบนาฬิกา
 Set the reader’s date and time and try again.	ตั้งวันที่และเวลาของเครื่องอ่านแล้วลองใหม่
@@ -137,3 +135,6 @@ Revoke this reader in Telegram under Settings and Devices.	นำเครื่
 Forget this reader?	ลืมเครื่องอ่านนี้ไหม
 Delete the encrypted session and unread count from this reader. To revoke access on Telegram, remove this device in Telegram’s Devices menu too.	ลบเซสชันที่เข้ารหัสและจำนวนที่ยังไม่อ่านออกจากเครื่องนี้ หากต้องการเพิกถอนสิทธิ์ ให้ลบเครื่องนี้จากเมนูอุปกรณ์ใน Telegram ด้วย
 Remove local session	ลบเซสชันในเครื่อง
+Telegram confirmed a new encryption key. No login was attempted.	Telegram ยืนยันคีย์เข้ารหัสใหม่แล้ว ไม่มีการพยายามเข้าสู่ระบบ
+Checking password…	กำลังตรวจสอบรหัสผ่าน…
+Session only · sign in again after closing	เฉพาะครั้งนี้ · เมื่อปิดแล้วให้เข้าสู่ระบบอีกครั้ง

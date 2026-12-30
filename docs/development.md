@@ -4,16 +4,17 @@ Run these commands from the LeafGram repository root. The build uses Bash, GNU c
 
 ## Prepare dependencies once
 
-On Ubuntu, install the tools and fetch the pinned LuaGram release.
+On Ubuntu, install the tools and fetch the same LuaGram commit used in CI.
 
 ```bash
 sudo apt-get update
 sudo apt-get install -y bash coreutils git lua5.4 openssl
-mkdir -p .tools
-git clone --depth 1 --branch v0.1.0 https://github.com/octoleo/luagram.git .tools/luagram
+git init .tools/luagram
+git -C .tools/luagram fetch --depth=1 https://github.com/octoleo/luagram.git e6e31dd7bf17b8bea240eaee1e44bd32b98b08b0
+git -C .tools/luagram checkout --detach FETCH_HEAD
 ```
 
-If you already have the v0.1.0 source, set `LUAGRAM_ROOT` to the directory containing `luagram.lua` instead of cloning it.
+Alternatively set `LUAGRAM_ROOT` to a checkout of that commit containing `luagram.lua`. The released 0.1.0 package does not include native authorization.
 
 ## Build offline
 
@@ -34,6 +35,22 @@ Point the [XTApp Studio plugin](https://github.com/linchuanXu/xtapp-studio-mcp-i
 - `tests/layout.lua` checks the bounds of the welcome screen, QR display, conversation and keyboard. `tests/languages.lua` checks all 18 catalogs and their parameters.
 - `tests/roundtrip.lua` starts with a test session and checks LuaGram requests for dialogs, history, a reply and the refreshed inbox. The transport returns controlled responses. No messages leave the test process.
 
-To exercise the network separately, use **Sign in** in Studio or on hardware with a valid clock and saved Wi-Fi. A successful probe establishes connectivity only. See the [reader notes](reader.md) for the remaining live tests.
+The reader test double never connects to a live account. The dedicated connection check proves a fresh exchange and an encrypted ping. See the [private Studio and live account checks](reader.md) for QR approval, session persistence and device tests.
 
 Keep application credentials, QR images, authorization keys, session data, private Studio links and real chats out of fixtures, logs and issue reports.
+
+## Private Studio touch preview
+
+When the browser's configuration form cannot accept keyboard input, use
+`LEAFGRAM_STUDIO_INPUT=1 LUA=lua5.4 bash tools/bundle` for the private Studio
+project only. The build replaces the public provider with a numeric and
+hexadecimal keypad from `tools/studio-input.lua`. Studio configuration fields
+become optional and the build contains no filled values. The keypad never
+writes the publisher registration to disk. It clears the in-memory copy on
+successful authorization, on leaving the app and when registration fails.
+See [the reader guide](reader.md) for session key handling.
+
+The normal CI artifact does not include the keypad. The automated tests
+exercise both variants, including taps through the real screen dispatcher.
+Do not share a Studio preview link during login, take screenshots of account
+data or place the author’s credentials in the public source.

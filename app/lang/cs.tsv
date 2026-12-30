@@ -89,8 +89,6 @@ Could not clear the saved count. Check storage and try again.	Počet nelze smaza
 Checking Telegram…	Kontrola Telegramu…
 Contacting Telegram over Wi-Fi. No account or messages are needed.	Připojování k Telegramu přes Wi-Fi. Účet ani zprávy nejsou potřeba.
 Telegram responded	Telegram odpověděl
-Telegram returned a matching response. No login was attempted.	Telegram vrátil očekávanou odpověď. K pokusu o přihlášení nedošlo.
-Telegram replied. This build cannot finish the key exchange.	Telegram odpověděl. Tato verze nedokáže dokončit výměnu klíčů.
 Secure WebSocket request failed.	Požadavek přes zabezpečené připojení WebSocket selhal.
 Check the clock	Zkontrolujte hodiny
 Set the reader’s date and time and try again.	Nastavte datum a čas na čtečce a zkuste to znovu.
@@ -137,3 +135,6 @@ Revoke this reader in Telegram under Settings and Devices.	Odeberte čtečku v T
 Forget this reader?	Zapomenout čtečku?
 Delete the encrypted session and unread count from this reader. To revoke access on Telegram, remove this device in Telegram’s Devices menu too.	Smaže se šifrovaná relace a počet nepřečtených zpráv. Pro zrušení přístupu odeberte čtečku také v nabídce Zařízení v Telegramu.
 Remove local session	Smazat místní relaci
+Telegram confirmed a new encryption key. No login was attempted.	Telegram potvrdil nový šifrovací klíč. K pokusu o přihlášení nedošlo.
+Checking password…	Ověřování hesla…
+Session only · sign in again after closing	Jen tato relace · po zavření se přihlaste znovu

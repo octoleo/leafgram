@@ -16,11 +16,11 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Fetch LuaGram v0.1.0
+      - name: Fetch pinned LuaGram with native authorization
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: octoleo/luagram
-          ref: 3376e02669088feceb101cd0ba79703ee8f2cb6d
+          ref: e6e31dd7bf17b8bea240eaee1e44bd32b98b08b0
           path: .tools/luagram
           persist-credentials: false
       - name: Fetch Lua 5.5.0

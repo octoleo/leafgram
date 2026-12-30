@@ -31,24 +31,25 @@ local function network(back)
         if not ui:active(page) then return end
         testing = nil
         if ok then
-            info(tr("Telegram responded"), tr("Telegram returned a matching response. No login was attempted.") .. "\n\n" .. transport, back)
+            info(tr("Telegram responded"), tr("Telegram confirmed a new encryption key. No login was attempted.")
+                .. (transport and "\n\n" .. transport or ""), back)
         elseif err == "invalid_clock" then
             info(tr("Check the clock"), tr("Set the reader’s date and time and try again."), back)
         else
             local message = require("network")(err)
-            if transport then
+            if err ~= "key_unavailable" and transport == "WSS" then
                 message = message .. "\n\n" .. tr("Secure WebSocket request failed.")
             end
             info(tr("Telegram request failed"), message, back)
         end
     end
-    local job = require("probe")(ctx, complete)
+    local job = require("test_connection")(ctx, complete)
     if ui:active(page) then testing = job end
 end
 
-local function open(session)
+local function open(session, linked_client)
     if ctx.budget then ctx.budget:extend() end
-    local io = require("transport").new(ctx)
+    local io = linked_client and linked_client.io or require("transport").new(ctx)
     connection = io
     if not io.now() then return info(tr("Check the clock"), tr("Set the reader’s date and time and try again.")) end
     local post = io.post
@@ -59,38 +60,45 @@ local function open(session)
             done(...)
         end)
     end
-    local client = require("luagram.client").new(io, session, {
+    local client = linked_client or require("luagram.client").new(io, session, {
         device = "LeafGram / " .. ctx.device.model, system = "XTApp", version = "0.1.0",
     })
     receiver = require("receive").new(ctx, ui, function()
         cancel()
+        if not vault.exists(ctx) then return info(tr("Session expired"), tr("Sign in")) end
         ui:show({title = tr("Session expired"), back = home,
             body = tr("Remove the local session, then link this reader again."),
-            actions = {{text = tr("Forget this reader"), run = forget}, {text = tr("Back"), run = home}}})
+            actions = {{text = tr("Forget this reader"), run = function() forget(home) end},
+                {text = tr("Back"), run = home}}})
     end)
     require("chats").open(ctx, ui, client, home, settings, receiver)
 end
 
-local function unavailable(route)
+local function unavailable(message)
     ui:show({title = tr("Sign-in unavailable"), back = home,
-        body = route and tr("Telegram replied. This build cannot finish the key exchange.") .. "\n\n" .. route
-            or tr("LeafGram could not start a secure Telegram connection."),
+        body = message,
         actions = {
-            {text = tr("Check connection"), run = function() network(unavailable) end},
+            {text = tr("Check connection"), run = function() network(function() unavailable(message) end) end},
             {text = tr("Back"), run = home},
         }})
 end
 
 local function login_error(err)
+    if err == "setup_required" and provider.reset then provider.reset() end
     if err == "cancelled" then return home() end
-    if err == "key_unavailable" or err == "setup_required" or err == "password_required" then
-        return unavailable()
+    if err == "setup_required" then return unavailable(tr("This build is missing its Telegram app credentials.")) end
+    if err == "invalid_key" then return unavailable(tr("This reader cannot protect a saved session.")) end
+    if err == "key_unavailable" then return unavailable(tr("LeafGram could not start a secure Telegram connection.")) end
+    if err == "network_error" then return unavailable(tr("Telegram request failed")) end
+    if err == "locked" then
+        return ui:show({title = tr("Could not link"), back = home, actions = {
+            {text = tr("Try again"), run = home}, {text = tr("Forget this reader"), run = function() forget(home) end},
+        }})
     end
     local messages = {
         invalid_clock = tr("Check the date and time on your reader."),
         keyboard_unavailable = tr("Keyboard unavailable"),
         qr_unavailable = tr("QR unavailable"),
-        locked = tr("Try again"),
     }
     info(tr("Could not link"), messages[err] or tr("Telegram could not confirm the sign-in. Try again."))
 end
@@ -99,13 +107,9 @@ local function link()
     local saved = vault.exists(ctx)
     local page = ui:show({title = tr("Link with Telegram"), body = tr("Checking Telegram…"),
         actions = {{text = tr("Cancel"), run = home}}, back = home})
-    local job = provider.open(ctx, saved, function(access, reason, route)
+    local job = provider.open(ctx, saved, function(access, reason)
         if not ui:active(page) then return end
         testing = nil
-        if not access and reason == "key_unavailable" then return unavailable(route) end
-        if not access and reason == "transport_failed" then
-            return info(tr("Telegram request failed"), require("network")(route), home)
-        end
         if not access then return login_error(reason) end
         if saved then
             local session = vault.load(ctx, access.key)
@@ -116,8 +120,9 @@ local function link()
         local finished = false
         local function notify(status, value, detail)
             if finished then return end
-            if status == "connecting" then
-                ui:show({title = tr("Link with Telegram"), body = tr("Requesting a fresh code…"),
+            if status == "connecting" or status == "verifying" then
+                ui:show({title = tr("Link with Telegram"),
+                    body = status == "verifying" and tr("Checking password…") or tr("Requesting a fresh code…"),
                     actions = {{text = tr("Cancel"), run = home}}, back = home})
                 return
             elseif status == "password" then
@@ -125,16 +130,22 @@ local function link()
                     or tr("Enter your two-step verification password.")
                 local page = ui:show({title = tr("Telegram password"), body = prompt, back = home,
                     actions = {{text = tr("Cancel"), run = home}}})
-                local _, err = ctx.input:text({title = tr("Telegram password"), secret = true, max_bytes = 256},
+                local title = detail == "incorrect" and tr("Try again") or tr("Telegram password")
+                local _, err = ctx.input:text({title = title, secret = true, max_bytes = 256},
                     function(_, text)
                         if ui:active(page) then value:password(text) end
                     end)
-                if err then value:cancel(); login_error("keyboard_unavailable") end
+                if err then
+                    value:cancel()
+                    finished, flow = true, nil
+                    login_error("keyboard_unavailable")
+                end
                 return
             elseif status == "qr" then
-                local code = xtapp.new(ctx).qr(value.url, 312)
-                if code then
+                local ok, code = pcall(xtapp.new(ctx).qr, value.url, 312)
+                if ok and code then
                     ui:show({title = tr("Link with Telegram"), qr = code, back = home,
+                        hint = not access.key and tr("Session only · sign in again after closing") or nil,
                         body = tr("On your phone, open Telegram.\nGo to Settings, then Devices.\nChoose Link Desktop Device and scan."),
                         actions = {{text = tr("Cancel"), run = home}}})
                     return
@@ -144,17 +155,20 @@ local function link()
             end
             finished, flow = true, nil
             if status ~= "authorized" then return login_error(value) end
+            if provider.reset then provider.reset() end
+            if not access.key then return open(value, detail) end
             -- Verify the saved bytes before fetching personal data.
             local saved_session = vault.seal(ctx, value, access.key) and vault.load(ctx, access.key)
             if not saved_session or saved_session.auth_key ~= value.auth_key or saved_session.dc ~= value.dc
                 or saved_session.api_id ~= value.api_id then
+                detail.io.close()
                 return info(tr("Session not saved"), tr("Check Telegram Devices and remove this sign-in."))
             end
-            open(saved_session)
+            open(saved_session, detail)
         end
         local pending = require("login").start(ctx, access.login, notify)
         if finished then pending:cancel() else flow = pending end
-    end)
+    end, page)
     if ui:active(page) then testing = job end
 end
 
@@ -173,16 +187,19 @@ local function disable()
     info(tr("Check lock screen"), tr("Could not clear the saved count. Check storage and try again."), settings)
 end
 
-function forget()
+function forget(back)
+    back = back or settings
     local function remove()
         if not standby.disable(ctx) or not vault.erase(ctx) then
-            return info(tr("Could not remove session"), tr("Check reader storage and try again."), settings)
+            return info(tr("Could not remove session"), tr("Check reader storage and try again."), back)
         end
+        cancel()
+        if provider.reset then provider.reset() end
         info(tr("Session removed"), tr("Revoke this reader in Telegram under Settings and Devices."))
     end
-    ui:show({title = tr("Forget this reader?"), back = settings,
+    ui:show({title = tr("Forget this reader?"), back = back,
         body = tr("Delete the encrypted session and unread count from this reader. To revoke access on Telegram, remove this device in Telegram’s Devices menu too."),
-        actions = {{text = tr("Cancel"), run = settings}, {text = tr("Remove local session"), run = remove}}})
+        actions = {{text = tr("Cancel"), run = back}, {text = tr("Remove local session"), run = remove}}})
 end
 
 local function inbox()
@@ -244,6 +261,7 @@ function on_resume()
 end
 
 function on_leave()
+    if provider.reset then provider.reset() end
     cancel()
     ui:close()
 end

@@ -2,15 +2,15 @@
 
 # LeafGram
 
-**Your chats, on paper.** Telegram for Xteink, built with [LuaGram](https://github.com/octoleo/luagram/releases/tag/v0.1.0).
+**Your chats, on paper.** Telegram for Xteink, built with [LuaGram](https://github.com/octoleo/luagram/tree/e6e31dd7bf17b8bea240eaee1e44bd32b98b08b0).
 
-**A fresh installation cannot sign in to Telegram yet.** The reader needs to establish a new MTProto authorization key before it can request a Telegram login QR. The current build lacks that step. Entering a phone number or supplying account details cannot fix it.
+## Private Studio preview
 
-## What you can try
+Choose **Run** in [XTApp Studio](https://inkapp.xteink.com/studio). The publisher supplies the Telegram app registration in the run dialog or on the private build’s touch keypad. Select **Sign in** on the reader, then scan its QR code using **Telegram → Settings → Devices → Link Desktop Device**. If Telegram requests two-step verification, enter the password on the reader. No desktop pairing, account transfer or message relay is involved.
 
-Choose **Sign in** in [XTApp Studio](https://inkapp.xteink.com/studio). LeafGram sends a real initial MTProto request to Telegram DC 2. It checks the response structure, the random nonce and the advertised production key fingerprint. A successful first exchange reports that the remaining key exchange is unavailable. **Check connection** repeats the public request. Neither operation signs in or reads messages.
+Use the optional private preview key to test encrypted session restore. Leaving it blank keeps the session in memory only. Read the [preview and security notes](docs/reader.md) before using the build. Never distribute a filled preview package.
 
-The chat interface uses LuaGram for recent conversations, message history, replies and read receipts. Automated tests exercise those paths with simulated Telegram responses. Live QR sign-in, account access after restart and standby synchronization still need verification on a reader.
+The reader lists recent chats and supports history, replies and read receipts. The X4 Pro simulator has verified a new Telegram key and an encrypted pong. Account approval, two-step verification and restart still require live account testing. This build is for private testing.
 
 ## Device and language targets
 

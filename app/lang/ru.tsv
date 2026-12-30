@@ -89,8 +89,6 @@ Could not clear the saved count. Check storage and try again.	Число не у
 Checking Telegram…	Проверка Telegram…
 Contacting Telegram over Wi-Fi. No account or messages are needed.	Связь с Telegram по Wi-Fi. Аккаунт и сообщения не нужны.
 Telegram responded	Telegram ответил
-Telegram returned a matching response. No login was attempted.	Telegram вернул ожидаемый ответ. Попытки входа не было.
-Telegram replied. This build cannot finish the key exchange.	Telegram ответил. Эта версия не может завершить обмен ключами.
 Secure WebSocket request failed.	Не удалось выполнить запрос по защищённому соединению WebSocket.
 Check the clock	Проверьте часы
 Set the reader’s date and time and try again.	Настройте дату и время на устройстве и повторите попытку.
@@ -137,3 +135,6 @@ Revoke this reader in Telegram under Settings and Devices.	Отключите у
 Forget this reader?	Забыть устройство?
 Delete the encrypted session and unread count from this reader. To revoke access on Telegram, remove this device in Telegram’s Devices menu too.	С устройства будут удалены зашифрованный сеанс и счётчик непрочитанных. Для отзыва доступа удалите его и в разделе «Устройства» в Telegram.
 Remove local session	Удалить локальный сеанс
+Telegram confirmed a new encryption key. No login was attempted.	Telegram подтвердил новый ключ шифрования. Вход не выполнялся.
+Checking password…	Проверка пароля…
+Session only · sign in again after closing	Только на этот сеанс · после закрытия войдите снова

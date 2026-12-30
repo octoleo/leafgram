@@ -1,7 +1,7 @@
 LeafGram by OctoLeo
 https://github.com/octoleo/leafgram
 
-Includes LuaGram v0.1.0 by OctoLeo under the Apache License 2.0.
+Includes LuaGram by OctoLeo under the Apache License 2.0.
 https://github.com/octoleo/luagram
 See license.txt for both projects.
 
