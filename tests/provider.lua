@@ -4,7 +4,7 @@ local provider = require("provider")
 local function new(seed)
     local t = {storage = {}, random = {}, state = {}, writes = 0}
     function t.storage:exists(name)
-        assert(name == "session.lgs")
+        assert(name == "account.lgs")
         if t.fault == "exists" then return nil, "io_error" end
         return t.saved == true
     end

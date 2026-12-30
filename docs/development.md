@@ -39,7 +39,7 @@ Use one Telegram application registered for Papergram. On a trusted publisher ma
 LUA=lua5.4 bash tools/bundle --release
 ```
 
-Open `dist/papergram/` in [XTApp Studio](https://inkapp.xteink.com/studio). This same folder is the installation source for Pro, Classic, Neo, X6 and Ultra. It has no install form, reader registration or separate simulator provider. Each install generates a random 32-byte session key in its private storage. A previous preview session without a local key needs a fresh login. Never copy the simulator's private data into the app.
+Open `dist/papergram/` in [XTApp Studio](https://inkapp.xteink.com/studio). This same folder is the installation source for Pro, Classic, Neo, X6 and Ultra. It has no install form, reader registration or separate simulator provider. Each install generates a random 32-byte session key in its private storage. The independent account file leaves previous preview data untouched. Sign in once after upgrading from the private preview and end the old session in Telegram Devices. Never copy the simulator's private data into the app.
 
 Only the generated `app_registration.lua` contains the shared application ID and API hash. As with other distributed client software, anyone with the package can recover them. Use application credentials dedicated to Papergram. Never include a Telegram authorization, password, vault key or QR image. Keep release trees, Studio metadata and local test files outside source control.
 

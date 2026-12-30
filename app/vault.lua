@@ -6,7 +6,8 @@
 local codec = require("luagram.session")
 local pin = require("pin_guard")
 local M = {}
-local private, aad = "session.lgs", "Papergram session "
+-- The private preview used session.lgs with a different key. Leave that record untouched.
+local private, aad = "account.lgs", "Papergram session "
 local min_size, max_size = 266 + 32, 274 + 32 -- LG01 with or without salt
 -- Only a foreground authentication can authorize a desk preview. Retain
 -- the encrypted record for comparison, never the PIN or decryption key.

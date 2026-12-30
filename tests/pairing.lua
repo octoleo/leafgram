@@ -95,7 +95,7 @@ local function reader()
     function t.random:bytes(n) return n == 32 and key or ("r"):rep(n) end
     function t.storage:exists(path)
         if path == "session.key" then return self.key ~= nil end
-        assert(path == "session.lgs")
+        assert(path == "account.lgs")
         return self.saved ~= nil
     end
     function t.storage:write(path, data)
@@ -105,7 +105,7 @@ local function reader()
             self.key = data
             return true
         end
-        assert(path == "session.lgs")
+        assert(path == "account.lgs")
         self.saved = data
         return true
     end
@@ -114,7 +114,7 @@ local function reader()
             if self.key then return self.key end
             return nil, "not_found"
         end
-        assert(path == "session.lgs")
+        assert(path == "account.lgs")
         t.reads = (t.reads or 0) + 1
         if self.saved then return self.saved end
         return nil, "not_found"
