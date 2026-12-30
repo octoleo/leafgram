@@ -1,5 +1,5 @@
--- Only the MTProto peer is simulated. Exercise LuaGram's real auth API,
--- client, TL encoding and decoding, XTApp clock, timers and update delivery.
+-- Exercise the real auth API, client, TL codec, timers and update delivery.
+-- Crypto jobs and the remote Telegram peer are simulated here.
 local login = require("login")
 local tl = require("luagram.tl")
 local original = package.loaded["luagram.mtproto"]
@@ -52,9 +52,19 @@ local function start(options)
         self.now, self.timer = now or self.now + 1, nil
         timer.callback()
     end
-    local provider = { api_id = 123, api_hash = ("a"):rep(32), dc = 2,
-        key = function(dc, done) done(key(dc)) end }
-    for k, v in pairs(options or {}) do provider[k] = v end
+    options = options or {}
+    local provider = { api_id = options.api_id or 123, api_hash = options.api_hash or ("a"):rep(32), dc = 2 }
+    package.loaded["luagram.authorize"] = {
+        create = function(adapter, dc, id, done)
+            assert(adapter.now() == t.now and id == 123)
+            if options.key then return options.key(dc, done) end
+            done(key(dc))
+        end,
+        proof = function(_, params, password, done)
+            assert(password == "test" or password == "retry")
+            return options.proof(params, done)
+        end,
+    }
     t.flow = login.start(t, provider, function(status, value, dc)
         t.count, t.status, t.value, t.requested = t.count + 1, status, value, dc
     end)
@@ -72,7 +82,7 @@ local hash = ("b"):rep(32)
 login.start({}, nil, function(status, err)
     assert(status == "error" and err == "setup_required")
 end):cancel()
-assert(start({ key = false }).value == "setup_required")
+assert(start({ api_id = -1 }).value == "setup_required")
 assert(start({ api_hash = "bad" }).value == "setup_required")
 assert(start({ key = function() error("sensitive detail") end }).value == "key_unavailable")
 assert(start({ key = function(_, done) done(key(4)) end }).value == "key_unavailable")
@@ -125,22 +135,35 @@ t.reply(migrate)
 assert(t.value == "key_unavailable" and t.requested == 4 and not t.reply)
 t = start()
 t.reply(migrate)
+t.reply(nil, "AUTH_TOKEN_EXPIRED")
+assert(t.dc == 4 and t.query._ == "auth.exportLoginToken")
+t.reply(qr)
+assert(t.status == "qr")
+t.flow:cancel()
+t = start()
+t.reply(nil, "AUTH_TOKEN_EXPIRED")
+t.reply(nil, "AUTH_TOKEN_EXPIRED")
+assert(t.value == "login_failed" and not t.reply)
+t = start()
+t.reply(migrate)
 t.reply(migrate)
 assert(t.value == "login_failed")
 t = start()
 t.reply(nil, "SESSION_PASSWORD_NEEDED")
-assert(t.value == "password_required" and not t.reply)
+assert(t.status == "password" and not t.reply)
+t.value:password(nil)
+assert(t.value == "cancelled" and not t.reply)
 
--- A native host can instead supply a verified SRP implementation.
-t = start({ api_hash = false, auth = function(c) return c:auth(hash) end,
-    proof = function(p)
-        return { _ = "inputCheckPasswordSRP", srp_id = p.srp_id, A = ("A"):rep(256), M1 = ("M"):rep(32) }
+-- Only the one-use SRP proof is sent on the wire.
+t = start({ api_hash = hash,
+    proof = function(p, done)
+        done({ _ = "inputCheckPasswordSRP", srp_id = p.srp_id, A = ("A"):rep(256), M1 = ("M"):rep(32) })
     end })
 assert(t.query.api_hash == hash)
 t.reply(nil, "SESSION_PASSWORD_NEEDED")
 assert(t.status == "password" and not t.reply)
 t.value:password("test")
-assert(t.query._ == "account.getPassword")
+assert(t.status == "verifying" and t.query._ == "account.getPassword")
 local unknown = { _ = "passwordKdfAlgoUnknown" }
 local params = { _ = "account.password", has_password = true, current_algo = unknown,
     srp_B = "fixture", srp_id = tl.long("8"), new_algo = unknown,
@@ -152,6 +175,10 @@ assert(t.status == "password" and t.requested == "incorrect" and not t.reply)
 t.value:password("retry")
 assert(t.query._ == "account.getPassword")
 t.reply(params)
+t.reply(nil, "SRP_ID_INVALID")
+assert(t.status == "password" and t.requested == "expired" and not t.reply)
+t.value:password("retry")
+t.reply(params)
 t.reply(auth)
 assert(t.status == "authorized")
 t = start({ proof = function() error("private") end })
@@ -160,11 +187,36 @@ t.value:password("test")
 t.reply(params)
 assert(t.value == "login_failed" and not t.reply)
 
-local supply
-t = start({ key = function(_, done) supply = done end })
+local supply, stopped
+t = start({ key = function(_, done)
+    supply = done
+    return {cancel = function() stopped = true end}
+end })
 t.flow:cancel()
 supply(key(2))
-assert(not t.reply and t.count == 1)
+assert(stopped and not t.reply and t.count == 1)
+stopped = false
+t = start({proof = function(_, done)
+    supply = done
+    return {cancel = function() stopped = true end}
+end})
+t.reply(nil, "SESSION_PASSWORD_NEEDED")
+t.value:password("test")
+t.reply(params)
+assert(t.status == "verifying" and not t.reply)
+t.flow:cancel()
+supply({ _ = "inputCheckPasswordSRP", srp_id = params.srp_id, A = ("A"):rep(256), M1 = ("M"):rep(32) })
+assert(stopped and not t.reply and t.status == "verifying")
+t = start({proof = function(_, done)
+    done({ _ = "inputCheckPasswordSRP", srp_id = tl.long("11"), A = ("A"):rep(256), M1 = ("M"):rep(32) })
+end})
+t.reply(nil, "SESSION_PASSWORD_NEEDED")
+t.value:password("test")
+t.reply(params)
+assert(t.value == "login_failed" and not t.reply)
+t = start()
+t.reply(nil, "API_ID_INVALID")
+assert(t.value == "setup_required" and not t.reply)
 t = start()
 t.reply(qr)
 t:tick()

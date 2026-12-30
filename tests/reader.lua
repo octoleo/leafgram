@@ -1,5 +1,6 @@
 -- Drive the packaged entry point on a new installation with no credentials.
--- Only the reader and the HTTP responses are simulated.
+-- The public probe uses synthetic HTTP responses. For the credential-free
+-- diagnostic, stub only LuaGram's complete authenticated exchange job.
 require("index")
 local function noop() end
 local ctx = {input = {}, clock = {}, device = {}, state = {}, storage = {}, fonts = {},
@@ -93,24 +94,34 @@ local function tap(y)
     assert(on_input(ctx, {type = "pointer", x = 240, y = y, phase = "up", gesture = "tap"}))
 end
 
+local complete, cancelled
+package.loaded["luagram.authorize"] = {
+    check = function(adapter, dc, done)
+        assert(dc == 2 and adapter.protocol() == "HTTPS" and not complete)
+        complete = function(ok, reason)
+            complete = nil
+            done(ok, reason)
+        end
+        return {cancel = function() cancelled = true end}
+    end,
+}
+
 local function launch(model, pointer)
     ctx.device.model, ctx.input.pointer = model, pointer
     on_load(ctx)
     see("LeafGram", "Your chats, on paper.", "Telegram for Xteink", "Sign in")
     if pointer then tap(600) else press("ok") end
-    see("Checking Telegram…")
-    ctx.net.finish()
-    see("Telegram replied. This build cannot finish the key exchange.\n\nHTTPS")
+    see("This build is missing its Telegram app credentials.")
     see("Sign-in unavailable", "Check connection", "Back")
     assert(not ctx.net.finish and not next(ctx.state))
 end
 
--- A connection check is a public MTProto probe. The result must not imply
+-- A connection check creates a key without a login. The result must not imply
 -- that an account was authorized or contain the server's raw response.
 local function check(result, ...)
     press("ok")
     see("Checking Telegram…")
-    ctx.net.finish(result)
+    complete(not result, result)
     see(...)
     assert(not drawn["Chats"] and not next(ctx.state))
     press("back")
@@ -118,12 +129,14 @@ local function check(result, ...)
 end
 
 launch("x4_classic", false)
-check({ok = true, status = 403, body = "PRIVATE_ERROR"}, "Telegram request failed", "HTTP status 403")
-check({ok = false, err = "no_network"}, "The reader reported no network.")
+check("http_403", "Telegram request failed", "HTTP status 403")
+check("no_network", "The reader reported no network.")
 local invalid = "The Telegram response was incomplete or invalid."
-check({ok = true, status = 200, body = "PRIVATE_ERROR", bytes = 56}, invalid)
-check({ok = true, status = 200, body = mismatched}, invalid)
-check(nil, "Telegram responded")
+check("unexpected_response", invalid)
+check("key_exchange_failed", "LeafGram could not start a secure Telegram connection.")
+check("ping_failed", invalid)
+check("PRIVATE_ERROR", "Telegram request failed")
+check(nil, "Telegram responded", "Telegram confirmed a new encryption key. No login was attempted.\n\nHTTPS")
 press("down")
 press("ok")
 see("Sign in")
@@ -135,8 +148,8 @@ launch("x4_pro", true)
 tap(600)
 see("Checking Telegram…")
 press("back")
-assert(ctx.net.cancelled)
-ctx.net.finish()
+assert(cancelled)
+complete(true)
 see("Sign-in unavailable", "Check connection", "Back")
 tap(684)
 see("Sign in")

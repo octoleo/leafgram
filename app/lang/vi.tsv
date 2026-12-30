@@ -89,8 +89,6 @@ Could not clear the saved count. Check storage and try again.	Không thể xóa 
 Checking Telegram…	Kiểm tra Telegram…
 Contacting Telegram over Wi-Fi. No account or messages are needed.	Kết nối Telegram qua Wi-Fi. Không cần tài khoản hay tin nhắn.
 Telegram responded	Telegram đã phản hồi
-Telegram returned a matching response. No login was attempted.	Telegram đã trả về phản hồi khớp với yêu cầu. Chưa thực hiện đăng nhập.
-Telegram replied. This build cannot finish the key exchange.	Telegram đã phản hồi. Phiên bản này không thể hoàn tất quá trình trao đổi khóa.
 Secure WebSocket request failed.	Yêu cầu qua kết nối WebSocket bảo mật đã thất bại.
 Check the clock	Kiểm tra đồng hồ
 Set the reader’s date and time and try again.	Đặt ngày giờ trên máy đọc và thử lại.
@@ -137,3 +135,6 @@ Revoke this reader in Telegram under Settings and Devices.	Gỡ máy đọc này
 Forget this reader?	Quên máy đọc này?
 Delete the encrypted session and unread count from this reader. To revoke access on Telegram, remove this device in Telegram’s Devices menu too.	Xóa phiên mã hóa và số tin chưa đọc trên máy này. Để thu hồi quyền truy cập, hãy gỡ máy khỏi mục Thiết bị trong Telegram.
 Remove local session	Xóa phiên cục bộ
+Telegram confirmed a new encryption key. No login was attempted.	Telegram đã xác nhận khóa mã hóa mới. Không có yêu cầu đăng nhập nào.
+Checking password…	Đang kiểm tra mật khẩu…
+Session only · sign in again after closing	Chỉ phiên này · đăng nhập lại sau khi đóng

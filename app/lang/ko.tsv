@@ -89,8 +89,6 @@ Could not clear the saved count. Check storage and try again.	저장된 개수�
 Checking Telegram…	Telegram 확인 중…
 Contacting Telegram over Wi-Fi. No account or messages are needed.	Wi-Fi로 Telegram에 연결합니다. 계정이나 메시지가 필요 없습니다.
 Telegram responded	Telegram 응답 확인
-Telegram returned a matching response. No login was attempted.	Telegram에서 요청에 맞는 응답을 보냈습니다. 로그인은 시도하지 않았습니다.
-Telegram replied. This build cannot finish the key exchange.	Telegram에서 응답이 왔습니다. 이 버전에서는 키 교환을 완료할 수 없습니다.
 Secure WebSocket request failed.	보안 WebSocket 연결을 통한 요청에 실패했습니다.
 Check the clock	시계 확인
 Set the reader’s date and time and try again.	기기 날짜와 시간을 설정한 뒤 다시 시도하세요.
@@ -137,3 +135,6 @@ Revoke this reader in Telegram under Settings and Devices.	Telegram 설정 → �
 Forget this reader?	이 기기를 삭제할까요?
 Delete the encrypted session and unread count from this reader. To revoke access on Telegram, remove this device in Telegram’s Devices menu too.	이 기기의 암호화된 세션과 안 읽은 개수를 삭제합니다. 접근 권한을 취소하려면 Telegram의 기기 목록에서도 삭제하세요.
 Remove local session	로컬 세션 삭제
+Telegram confirmed a new encryption key. No login was attempted.	Telegram에서 새 암호화 키를 확인했습니다. 로그인을 시도하지 않았습니다.
+Checking password…	비밀번호 확인 중…
+Session only · sign in again after closing	이번에만 로그인 · 종료하면 다시 로그인해야 합니다

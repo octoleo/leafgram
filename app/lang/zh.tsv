@@ -89,8 +89,6 @@ Could not clear the saved count. Check storage and try again.	无法清除已保
 Checking Telegram…	正在检查 Telegram…
 Contacting Telegram over Wi-Fi. No account or messages are needed.	正通过 Wi-Fi 连接 Telegram。无需账号或消息。
 Telegram responded	Telegram 已响应
-Telegram returned a matching response. No login was attempted.	Telegram 返回了与请求匹配的响应。未尝试登录。
-Telegram replied. This build cannot finish the key exchange.	Telegram 已响应。此版本无法完成密钥交换。
 Secure WebSocket request failed.	通过安全 WebSocket 连接发送的请求失败。
 Check the clock	检查时钟
 Set the reader’s date and time and try again.	请设置阅读器的日期和时间后重试。
@@ -137,3 +135,6 @@ Revoke this reader in Telegram under Settings and Devices.	请在 Telegram 的�
 Forget this reader?	忘记此阅读器？
 Delete the encrypted session and unread count from this reader. To revoke access on Telegram, remove this device in Telegram’s Devices menu too.	删除此阅读器上的加密会话和未读数。要撤销访问权限，还需在 Telegram 的设备列表中移除此设备。
 Remove local session	删除本地会话
+Telegram confirmed a new encryption key. No login was attempted.	Telegram 已确认新的加密密钥。未尝试登录。
+Checking password…	正在验证密码…
+Session only · sign in again after closing	仅限本次使用 · 关闭后需重新登录

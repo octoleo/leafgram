@@ -1,10 +1,41 @@
 # LeafGram on Xteink
 
-## What blocks a fresh sign-in
+## Private publisher preview
 
-**Sign in** and **Check connection** each send Telegram's public `req_pq_multi` request and check the reply type, length, random nonce and production RSA fingerprint. This is the first exchange in [MTProto authorization key creation](https://core.telegram.org/mtproto/auth_key). LeafGram stops there. The remaining exchange must establish and verify a fresh key on the reader for each required Telegram data center.
+The reader creates its own [MTProto key](https://core.telegram.org/mtproto/auth_key) on each production data center. The publisher supplies an app registration. Every account gets its own authorization. No user session, phone number or Telegram password belongs in the project.
 
-A [Telegram login QR](https://core.telegram.org/api/qr-login) needs that key and the app's Telegram registration. The intended flow starts with **Sign in**, displays a short-lived code and lets the user approve the reader in Telegram on their phone. If Telegram requests [two-step verification](https://core.telegram.org/api/srp), the reader must complete it before opening **Chats**. The public build has no embedded credentials. Native sign-in with and without a password remains unverified.
+### Encrypted Studio build
+
+Use the [private GitHub workflow](development.md#encrypted-github-build) to provision a specific simulator. The installed preview opens the encrypted registration in app memory. Choose **Sign in** and follow the phone instructions below. When a separate vault key was included, choose **Unlock chats** on later visits. The simulator does not need the text file, a desktop app, or a Telegram account session from GitHub.
+
+### Developer file import
+
+1. Download [LeafGram-Setup.html](../tools/LeafGram-Setup.html) and open it locally in your browser. It runs offline. Paste the publisher’s Telegram API ID and API hash and choose **Download leafgram.txt**. Leave **Include a new session key** checked for encrypted session restore. Each download with that option checked generates a new random key.
+2. Keep the original file private. In Studio, choose the gear next to **Running**, then **Card folder → Add files**. Select the file named exactly `leafgram.txt`. If the browser added a number to the filename, rename it first.
+3. Press **Sign in** on the reader. LeafGram validates the file and removes the imported copy from the simulated card before contacting Telegram. It keeps the registration in memory for retries until authorization, a rejected registration or exit. Replace or remove invalid files yourself.
+4. To resume after closing, add the **same file** again and choose **Unlock chats**. Only the session key is needed for unlocking. A blank key makes the session temporary.
+
+The file contains plaintext secrets. The simulated card is accessible to an authorized Studio connection. Use a private browser session with trusted access only. Never put this file in the editor, project assets, a Git checkout, chat or a public package. Never include a Telegram password or session. Losing the key requires revoking the reader in Telegram and signing in again.
+
+Alternatively save this as UTF-8 plain text, with the values after the equals signs and no quotation marks.
+
+```ini
+LEAFGRAM_API_ID=
+LEAFGRAM_API_HASH=
+LEAFGRAM_VAULT_KEY=
+```
+
+Use a positive decimal ID, a 32-character hexadecimal hash, and optionally a separate random key of 64 hexadecimal characters.
+
+### Standard development bundle
+
+The standard build uses Studio’s preview configuration instead. Values are injected into the preview copy and can be extracted from a filled package. Never distribute a configured preview.
+
+### Link your account
+
+Choose **Sign in** and let the reader request a [Telegram QR](https://core.telegram.org/api/qr-login). On an already signed-in phone, choose **Telegram → Settings → Devices → Link Desktop Device** and scan the reader. Never share the QR image. If Telegram requires [two-step verification](https://core.telegram.org/api/srp), use the reader’s masked keyboard. The client submits an SRP proof. XTApp's secret input uses the English keyboard and has a 256-byte limit. The portable 100,000-round calculation can take time. Cancelling discards the current attempt.
+
+This is a private development build. A release needs a publisher registration strategy that lets readers sign in without developer setup. Only the private Studio build accepts the registration file.
 
 ## Connecting to production
 
@@ -13,9 +44,10 @@ A [Telegram login QR](https://core.telegram.org/api/qr-login) needs that key and
 1. Send the public `req_pq_multi` packet over HTTPS. A valid response selects HTTPS for that data center.
 2. On an HTTP 403 or 404, timeout, I/O error or invalid frame, try a new public challenge through Telegram’s secure binary WebSocket at `/apiws`. Both addresses belong to Telegram. LeafGram adds no proxy. XTApp Studio can forward requests through its own infrastructure.
 3. For both transports, require a matching nonce and a correctly framed list that includes the production key identifier `d09d1d85de64fd85`. The public key in the test fixture matches [TDLib’s production key](https://github.com/tdlib/td/blob/master/td/telegram/net/PublicRsaKeySharedMain.cpp). This selects a known public key. It does not prove possession of its private counterpart or create a session.
-4. The foreground adapter selects a route with the public request before sending an encrypted operation. Never replay a private request on another transport after an ambiguous failure. Changing DC discards the old route.
+4. LuaGram creates a fresh key on the selected connection, verifies Telegram’s nonces, server parameters and final confirmation, and binds the encrypted stream to the key ID. The dedicated connection check then verifies an encrypted pong. It discards the key without signing in.
+5. The foreground adapter selects a route with the public request before sending an encrypted operation. Never replay a private request on another transport after an ambiguous failure. Changing DC discards the old route.
 
-Studio returned HTTP 404 to a binary POST. Two independent echo checks using an unrelated fixed 40-byte pattern each reported 80 bytes. A WSS request from Studio returned a valid production response. The echo result describes the tested simulator route only. It does not establish how physical readers send binary requests or where the simulator forwards them.
+Studio returned HTTP 404 to a binary POST. Two independent echo checks using an unrelated fixed 40-byte pattern each reported 80 bytes. The Pro simulator completed a production key exchange and received a verified encrypted pong over WSS. The echo result describes the tested simulator route only. It does not establish how physical readers send binary requests or where the simulator forwards them.
 
 ## Session storage and standby
 

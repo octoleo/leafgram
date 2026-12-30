@@ -89,8 +89,6 @@ Could not clear the saved count. Check storage and try again.	Could not clear th
 Checking Telegram…	Checking Telegram…
 Contacting Telegram over Wi-Fi. No account or messages are needed.	Contacting Telegram over Wi-Fi. No account or messages are needed.
 Telegram responded	Telegram responded
-Telegram returned a matching response. No login was attempted.	Telegram returned a matching response. No login was attempted.
-Telegram replied. This build cannot finish the key exchange.	Telegram replied. This build cannot finish the key exchange.
 Secure WebSocket request failed.	Secure WebSocket request failed.
 Check the clock	Check the clock
 Set the reader’s date and time and try again.	Set the reader’s date and time and try again.
@@ -137,3 +135,6 @@ Revoke this reader in Telegram under Settings and Devices.	Revoke this reader in
 Forget this reader?	Forget this reader?
 Delete the encrypted session and unread count from this reader. To revoke access on Telegram, remove this device in Telegram’s Devices menu too.	Delete the encrypted session and unread count from this reader. To revoke access on Telegram, remove this device in Telegram’s Devices menu too.
 Remove local session	Remove local session
+Telegram confirmed a new encryption key. No login was attempted.	Telegram confirmed a new encryption key. No login was attempted.
+Checking password…	Checking password…
+Session only · sign in again after closing	Session only · sign in again after closing

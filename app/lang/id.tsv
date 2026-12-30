@@ -89,8 +89,6 @@ Could not clear the saved count. Check storage and try again.	Gagal menghapus ju
 Checking Telegram…	Memeriksa Telegram…
 Contacting Telegram over Wi-Fi. No account or messages are needed.	Menghubungi Telegram lewat Wi-Fi. Tidak perlu akun atau pesan.
 Telegram responded	Telegram merespons
-Telegram returned a matching response. No login was attempted.	Telegram memberikan respons yang sesuai. Tidak ada upaya masuk.
-Telegram replied. This build cannot finish the key exchange.	Telegram merespons. Versi ini tidak dapat menyelesaikan pertukaran kunci.
 Secure WebSocket request failed.	Permintaan melalui koneksi WebSocket aman gagal.
 Check the clock	Periksa jam
 Set the reader’s date and time and try again.	Atur tanggal dan waktu perangkat lalu coba lagi.
@@ -137,3 +135,6 @@ Revoke this reader in Telegram under Settings and Devices.	Hapus perangkat ini d
 Forget this reader?	Lupakan perangkat ini?
 Delete the encrypted session and unread count from this reader. To revoke access on Telegram, remove this device in Telegram’s Devices menu too.	Hapus sesi terenkripsi dan jumlah pesan belum dibaca dari perangkat. Untuk mencabut akses, hapus juga perangkat dari menu Perangkat di Telegram.
 Remove local session	Hapus sesi lokal
+Telegram confirmed a new encryption key. No login was attempted.	Telegram mengonfirmasi kunci enkripsi baru. Tidak ada upaya masuk.
+Checking password…	Memeriksa kata sandi…
+Session only · sign in again after closing	Hanya sesi ini · masuk lagi setelah ditutup

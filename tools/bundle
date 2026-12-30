@@ -11,7 +11,7 @@ if (( $# )); then
 fi
 source_root=${LUAGRAM_ROOT:-.tools/luagram}
 if [[ ! -f "$source_root/luagram.lua" ]]; then
-    echo "Set LUAGRAM_ROOT to the LuaGram v0.1.0 source directory." >&2
+    echo "Set LUAGRAM_ROOT to the pinned LuaGram source directory." >&2
     exit 1
 fi
 
@@ -19,7 +19,7 @@ mkdir -p dist
 [[ ! -L dist ]] || { echo "Refusing a symlinked dist directory." >&2; exit 1; }
 stage=$(mktemp -d dist/.leafgram.XXXXXXXX)
 trap 'rm -rf -- "$stage"' EXIT
-mkdir "$stage"/{assets,data,luagram,lang}
+mkdir "$stage"/{assets,data,luagram,lang,docs}
 
 copy_file() {
     if [[ ! -f $1 || -L $1 ]]; then
@@ -29,19 +29,40 @@ copy_file() {
     install -m 0644 -- "$1" "$stage/$2"
 }
 
-for module in index screen chats thread compose dialogs login vault probe network socket wire transport stream lock standby layout i18n provider receive; do
+for module in index test_connection screen chats thread compose dialogs login vault probe network socket wire transport stream lock standby layout i18n provider receive; do
     copy_file "app/$module.lua" "$module.lua"
 done
 for locale in zh zh-TW en ja ko ru de es fr it nl pl cs sv pt th id vi; do
     copy_file "app/lang/$locale.tsv" "lang/$locale.tsv"
 done
 copy_file app/manifest.json manifest.json
+version=$(sed -n 's/^ *"version": *"\([0-9][0-9.]*\)",* *$/\1/p' "$stage/manifest.json")
+[[ $version =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Invalid app version" >&2; exit 1; }
+printf 'return "%s"\n' "$version" > "$stage/app_version.lua"
+if [[ ${LEAFGRAM_STUDIO_INPUT:-0} == 1 ]]; then
+    # Omitting the declaration file clears Studio's old modal on sync.
+    copy_file tools/studio-input.lua provider.lua
+    copy_file tools/studio-key.lua studio_key.lua
+    if [[ -n ${LEAFGRAM_SEALED_FILE:-} ]]; then
+        [[ -f $LEAFGRAM_SEALED_FILE && ! -L $LEAFGRAM_SEALED_FILE ]]
+        size=$(stat -c %s "$LEAFGRAM_SEALED_FILE")
+        (( size >= 120 && size <= 8192 && size % 2 == 0 ))
+        envelope=$(<"$LEAFGRAM_SEALED_FILE")
+        [[ ${#envelope} == "$size" && $envelope =~ ^[0-9a-f]+$ ]]
+        sed -i "s/^local envelope = \"\"$/local envelope = \"$envelope\"/" "$stage/provider.lua"
+        grep -qxF "local envelope = \"$envelope\"" "$stage/provider.lua"
+    fi
+else
+    [[ -z ${LEAFGRAM_SEALED_FILE:-} ]] || { echo "Select the private preview build." >&2; exit 2; }
+    copy_file docs/studio.configuration.json docs/studio.configuration.json
+fi
 copy_file app/assets/app_icon_s.png assets/app_icon_s.png
+copy_file app/assets/app_icon_l.png assets/app_icon_l.png
 copy_file app/assets/leaf.png assets/leaf.png
 copy_file tools/credits.txt data/credits.txt
 copy_file LICENSE data/license.txt
 
-# LuaGram v0.1.0. Verify the staged bytes, including generated TL descriptors.
+# Pinned LuaGram. Verify the staged bytes, including generated TL descriptors.
 while read -r digest module; do
     [[ $digest =~ ^[0-9a-f]{64}$ && $module =~ ^luagram(/[a-z_]+)?\.lua$ ]] || exit 1
     copy_file "$source_root/$module" "$module"

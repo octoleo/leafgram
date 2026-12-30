@@ -89,8 +89,6 @@ Could not clear the saved count. Check storage and try again.	Nie usunięto licz
 Checking Telegram…	Test Telegrama…
 Contacting Telegram over Wi-Fi. No account or messages are needed.	Łączenie z Telegramem przez Wi-Fi. Konto i wiadomości nie są potrzebne.
 Telegram responded	Telegram odpowiada
-Telegram returned a matching response. No login was attempted.	Telegram zwrócił oczekiwaną odpowiedź. Nie próbowano się logować.
-Telegram replied. This build cannot finish the key exchange.	Telegram odpowiedział. Ta wersja nie może zakończyć wymiany kluczy.
 Secure WebSocket request failed.	Żądanie przez bezpieczne połączenie WebSocket nie powiodło się.
 Check the clock	Sprawdź zegar
 Set the reader’s date and time and try again.	Ustaw datę i czas na czytniku i spróbuj ponownie.
@@ -137,3 +135,6 @@ Revoke this reader in Telegram under Settings and Devices.	Usuń czytnik w Teleg
 Forget this reader?	Zapomnieć czytnik?
 Delete the encrypted session and unread count from this reader. To revoke access on Telegram, remove this device in Telegram’s Devices menu too.	Usuniesz z czytnika zaszyfrowaną sesję i licznik nieprzeczytanych. Aby odebrać dostęp, usuń też czytnik w sekcji Urządzenia w Telegramie.
 Remove local session	Usuń lokalną sesję
+Telegram confirmed a new encryption key. No login was attempted.	Telegram potwierdził nowy klucz szyfrowania. Nie podjęto próby logowania.
+Checking password…	Sprawdzanie hasła…
+Session only · sign in again after closing	Tylko ta sesja · po zamknięciu zaloguj się ponownie

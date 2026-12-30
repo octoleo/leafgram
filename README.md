@@ -2,15 +2,15 @@
 
 # LeafGram
 
-**Your chats, on paper.** Telegram for Xteink, built with [LuaGram](https://github.com/octoleo/luagram/releases/tag/v0.1.0).
+**Your chats, on paper.** Telegram for Xteink, built with [LuaGram](https://github.com/octoleo/luagram/tree/a169c0ef6f69f310e1260d11f75656117d81afe0).
 
-**A fresh installation cannot sign in to Telegram yet.** The reader needs to establish a new MTProto authorization key before it can request a Telegram login QR. The current build lacks that step. Entering a phone number or supplying account details cannot fix it.
+## Private Studio preview
 
-## What you can try
+The private [Studio](https://inkapp.xteink.com/studio) build can receive its publisher registration from [GitHub Actions](docs/development.md#encrypted-github-build). On an enrolled simulator the reader opens straight to **Sign in**. The [preview guide](docs/reader.md) also covers one-time file import for developers.
 
-Choose **Sign in** in [XTApp Studio](https://inkapp.xteink.com/studio). LeafGram sends a real initial MTProto request to Telegram DC 2. It checks the response structure, the random nonce and the advertised production key fingerprint. A successful first exchange reports that the remaining key exchange is unavailable. **Check connection** repeats the public request. Neither operation signs in or reads messages.
+Choose **Sign in** on the reader and scan the QR code from **Telegram → Settings → Devices → Link Desktop Device**. If Telegram requests two-step verification, enter the password on the reader. Each reader negotiates its own session with Telegram.
 
-The chat interface uses LuaGram for recent conversations, message history, replies and read receipts. Automated tests exercise those paths with simulated Telegram responses. Live QR sign-in, account access after restart and standby synchronization still need verification on a reader.
+The reader lists recent chats and supports history, replies and read receipts. The X4 Pro simulator has verified a new Telegram key and an encrypted pong. Account approval, two-step verification and restart still require live account testing. This build is for private testing.
 
 ## Device and language targets
 
