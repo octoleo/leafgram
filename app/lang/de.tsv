@@ -116,6 +116,7 @@ Session expired	Sitzung abgelaufen
 Remove the local session, then link this reader again.	Lösche die lokale Sitzung und verbinde das Gerät neu.
 Telegram could not confirm the sign-in. Try again.	Telegram konnte die Anmeldung nicht bestätigen. Versuche es erneut.
 Could not link	Kopplung fehlgeschlagen
+Signing in…	Anmeldung läuft…
 Requesting a fresh code…	Fordere neuen Code an…
 Continue	Weiter
 On your phone, open Telegram.\nGo to Settings, then Devices.\nChoose Link Desktop Device and scan.	Öffne Telegram am Handy.\nEinstellungen → Geräte.\n„Desktopgerät verknüpfen“, dann scannen.

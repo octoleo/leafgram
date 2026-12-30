@@ -95,8 +95,10 @@ function M.start(ctx, registration, notify)
         local user = value and value.user
         if not user or value._ ~= "auth.authorization" or user._ ~= "user"
             or not user.self or user.bot or user.deleted then return fail("login_failed") end
-        -- Disconnect the login callbacks before the inbox starts its RPCs.
-        adapter.post = post
+
+        -- The inbox refreshes its visible page. Stop decoding unsolicited
+        -- updates for QR scans once the login is complete.
+        adapter.post, adapter.update = post, nil
         adapter, auth, registration = nil, nil, nil
         flow:cancel()
         notify("authorized", session, client)
@@ -140,7 +142,9 @@ function M.start(ctx, registration, notify)
             local now = network_time()
             if not now then return fail("invalid_clock") end
             if accepted or now >= token.expires or hidden then
-                if not hidden then notify("connecting") end
+                -- A scan can arrive in a poll that outlived the displayed code.
+                if accepted then notify("signing_in")
+                elseif not hidden then notify("refreshing") end
                 hidden = true
                 if not stopped and not polling then
                     accepted = false
@@ -173,6 +177,7 @@ function M.start(ctx, registration, notify)
         if token.expires <= now then
             if stale then return fail("invalid_clock") end
             stale = true
+            notify("refreshing")
             return auth:qr(result)
         end
         stale, expired = false, false
@@ -191,6 +196,7 @@ function M.start(ctx, registration, notify)
         -- Request a new code on the current DC without replaying the import.
         if err == "AUTH_TOKEN_EXPIRED" and not expired then
             expired, accepted = true, false
+            notify("refreshing")
             return auth:qr(result)
         end
         if err == "API_ID_INVALID" or err == "API_ID_PUBLISHED_FLOOD" then return fail("setup_required") end
@@ -207,8 +213,12 @@ function M.start(ctx, registration, notify)
         keys[key.auth_key] = true
         session, accepted = key, false
         adapter.salt = function(salt) key.salt = salt end
-        local options = require("identity")(function(update) accepted = accepted or scanned(update) end)
-        client = require("luagram.client").new(adapter, key, options)
+        local tl = require("luagram.tl")
+        function adapter.update(bytes)
+            local ok, event = pcall(tl.decode, bytes)
+            if ok and scanned(event) then accepted = true end
+        end
+        client = require("luagram.client").new(adapter, key, require("identity")())
         return client:auth(registration.api_hash)
     end
 
@@ -233,7 +243,6 @@ function M.start(ctx, registration, notify)
     if not adapter.now() then fail("invalid_clock")
     else
         if ctx.device and ctx.device.keep_awake then ctx.device:keep_awake(300000) end
-        notify("connecting")
         if not stopped then connect(registration.dc) end
     end
     return flow

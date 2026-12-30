@@ -112,9 +112,11 @@ function link()
         local finished = false
         local function notify(status, value, detail)
             if finished then return end
-            if status == "connecting" or status == "verifying" then
-                ui:show({title = tr("Link with Telegram"),
-                    body = status == "verifying" and tr("Checking password…") or tr("Requesting a fresh code…"),
+            local progress = status == "signing_in" and tr("Signing in…")
+                or status == "refreshing" and tr("Requesting a fresh code…")
+                or status == "verifying" and tr("Checking password…")
+            if progress then
+                ui:show({title = tr("Link with Telegram"), body = progress,
                     actions = {{text = tr("Cancel"), run = home}}, back = home})
                 return
             elseif status == "password" then
@@ -184,7 +186,7 @@ function forget(back)
             return info(tr("Could not remove session"), tr("Check reader storage and try again."), back)
         end
         ctx.state.widgetPreview = nil
-        if not standby.disable(ctx) or not vault.erase(ctx) then
+        if not standby.forget(ctx) or not vault.erase(ctx) then
             return info(tr("Could not remove session"), tr("Check reader storage and try again."), back)
         end
         cancel()

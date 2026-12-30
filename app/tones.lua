@@ -69,10 +69,11 @@ end
 -- Build scanlines outside the draw callback. Diffuse the error between
 -- neighboring samples so subtle gradients survive the e-paper palette.
 local function quantize(layer, item, levels, offset)
-    local below, output = {}, {}
+    local below, down, output, row = {}, {}, {}, {}
     for y = 1, item.h do
         local pixels, shades = item.lines[y], levels[y]
-        local down, carry, row = {}, 0, {}
+        local carry = 0
+        for x = 0, item.w + 1 do down[x] = 0 end
         local first, last, step = 1, item.w, 1
         if y % 2 == 0 then first, last, step = item.w, 1, -1 end
         for x = first, last, step do
@@ -86,7 +87,7 @@ local function quantize(layer, item, levels, offset)
             down[x] = (down[x] or 0) + 5*err
             down[x+step] = err
         end
-        output[#output+1], below = string.char(table.unpack(row,1,item.w)), down
+        output[#output+1], below, down = string.char(table.unpack(row,1,item.w)), down, below
         -- Keep at most sixteen processed rows. Carry the diffusion error
         -- across strip boundaries, even for a full-screen enlargement.
         if #output == 16 or y == item.h then

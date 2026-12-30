@@ -79,7 +79,7 @@ assert(standby.disable(app) and not standby.enabled(app) and state.standbyOptOut
 assert(not standby.default(app) and not state.luagram_standby)
 assert(standby.start(wake(6000, true)).status == "off" and unlocks == 2)
 available = true
-state.standbyOptOut = nil
+assert(standby.forget(app) and not state.standbyOptOut)
 assert(standby.default(app) and not standby.enabled(app))
 assert(standby.decline(app) and not standby.default(app))
 app.lockscreen.selected = true
@@ -88,4 +88,6 @@ state.luagram_standby.attempt = 42
 assert(not standby.default(app) and state.luagram_standby.attempt == 42)
 state.luagram_standby = nil
 assert(not standby.default(app) and standby.enabled(app))
+assert(standby.forget(app) and not state.luagram_standby and not state.standbyOptOut)
+assert(standby.default(app), "Next sign-in must request standby again")
 print("Standby consent, fresh wake, backoff and lock screen passed")

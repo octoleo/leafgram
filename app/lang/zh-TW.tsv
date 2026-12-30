@@ -116,6 +116,7 @@ Session expired	工作階段已過期
 Remove the local session, then link this reader again.	請移除本機工作階段，再重新連結閱讀器。
 Telegram could not confirm the sign-in. Try again.	Telegram 無法確認登入，請重試。
 Could not link	連結失敗
+Signing in…	正在登入…
 Requesting a fresh code…	正在要求新碼…
 Continue	繼續
 On your phone, open Telegram.\nGo to Settings, then Devices.\nChoose Link Desktop Device and scan.	在手機上開啟 Telegram。\n前往「設定」中的「裝置」。\n選「連結桌面裝置」並掃碼。

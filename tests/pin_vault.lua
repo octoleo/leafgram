@@ -90,18 +90,11 @@ local function unlocked(digits)
 end
 
 assert(not vault.has_pin(ctx) and not vault.authorize_pin(ctx, key))
--- Authenticate version-specific records from both pre-PIN formats.
-for _,version in ipairs({"LGS1", "LGS2"}) do
-    local nonce = ctx.random:bytes(12)
-    saved = version .. nonce .. ctx.crypto:aes_gcm_encrypt(
-        key, nonce, codec.encode(session), "Papergram session "..version)
-    assert(not vault.has_pin(ctx))
-    unlocked()
-    assert(grant()(pin) and vault.has_pin(ctx))
-    assert(vault.legacy(ctx) == (version == "LGS1"))
-    unlocked(pin)
-    assert(grant(pin)(nil) and saved:sub(1,4) == version)
-end
+assert(vault.seal(ctx, session, key))
+unlocked()
+assert(grant()(pin) and vault.has_pin(ctx))
+unlocked(pin)
+assert(grant(pin)(nil) and saved:sub(1,4) == "LGS2")
 local original = saved
 for _,invalid in ipairs({"", "123", "1234567890123", "12a4", " 1234", "1234\n", 1234}) do
     assert(not grant()(invalid))

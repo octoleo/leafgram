@@ -116,6 +116,7 @@ Session expired	เซสชันหมดอายุ
 Remove the local session, then link this reader again.	ลบเซสชันในเครื่องแล้วเชื่อมโยงเครื่องอ่านอีกครั้ง
 Telegram could not confirm the sign-in. Try again.	Telegram ยืนยันการเข้าสู่ระบบไม่ได้ ลองอีกครั้ง
 Could not link	เชื่อมโยงไม่ได้
+Signing in…	กำลังเข้าสู่ระบบ…
 Requesting a fresh code…	กำลังขอรหัสใหม่…
 Continue	ดำเนินการต่อ
 On your phone, open Telegram.\nGo to Settings, then Devices.\nChoose Link Desktop Device and scan.	เปิด Telegram บนโทรศัพท์\nไปที่การตั้งค่า → อุปกรณ์\nเลือกเชื่อมโยงคอมพิวเตอร์แล้วสแกน
