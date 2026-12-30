@@ -40,13 +40,14 @@ function open(data, pair = device) {
 
 const dir = mkdtempSync(join(tmpdir(), 'leafgram-seal-'));
 let counter = 0;
-function run(changes = {}, fail = false, output = join(dir, String(++counter))) {
+function run(changes = {}, failure = '', output = join(dir, String(++counter))) {
   const env = { ...input, ...changes };
   const result = spawnSync(process.execPath, [cli, output], { env, encoding: 'utf8' });
-  assert.equal(result.status, fail ? 1 : 0);
+  assert.equal(result.status, failure ? 1 : 0);
   assert.equal(result.stdout, '');
-  if (fail) {
+  if (failure) {
     assert.match(result.stderr, /^Could not seal LeafGram configuration\.[^\n]+\n$/);
+    assert.ok(result.stderr.includes(failure));
     for (const value of Object.values(env)) {
       if (value?.length > 6) assert.ok(!result.stderr.includes(value));
     }
@@ -66,6 +67,11 @@ try {
   assert.equal(open(data), expected + 'f2'.repeat(32) + '\n');
   assert.equal(open(run({ LEAFGRAM_VAULT_KEY: undefined })), expected + '\n');
   assert.equal(open(run({ LEAFGRAM_VAULT_KEY: '' })), expected + '\n');
+  assert.equal(open(run({
+    LEAFGRAM_API_ID: '  "1234567"\r\n',
+    LEAFGRAM_API_HASH: "LEAFGRAM_API_HASH='" + input.LEAFGRAM_API_HASH + "'\n",
+    LEAFGRAM_VAULT_KEY: input.LEAFGRAM_VAULT_KEY + '\r\n',
+  })), expected + 'f2'.repeat(32) + '\n');
   const second = run();
   assert.notDeepEqual(second.subarray(0, 32), data.subarray(0, 32));
   assert.notDeepEqual(second.subarray(32, 44), data.subarray(32, 44));
@@ -77,17 +83,17 @@ try {
   }
   for (const [name, invalid] of Object.entries({
     LEAFGRAM_API_ID: [undefined, '0', '001', '-1', '2147483648', '1\n2'],
-    LEAFGRAM_API_HASH: [undefined, 'a'.repeat(31), 'G'.repeat(32), input.LEAFGRAM_API_HASH + '\n'],
-    LEAFGRAM_VAULT_KEY: ['a'.repeat(63), '0'.repeat(64), 'g'.repeat(64)],
+    LEAFGRAM_API_HASH: [undefined, 'a'.repeat(31), 'G'.repeat(32), 'a'.repeat(16) + '\n' + 'b'.repeat(16)],
+    LEAFGRAM_VAULT_KEY: ['a'.repeat(63), '0'.repeat(64), 'g'.repeat(64), '   ', '""'],
     LEAFGRAM_STUDIO_PUBLIC_KEY: [undefined, 'A'.repeat(64), 'a'.repeat(62), '0'.repeat(64)],
   })) {
     for (const value of invalid) {
-      const filename = run({ [name]: value }, true);
+      const filename = run({ [name]: value }, name);
       assert.equal(existsSync(filename), false);
     }
   }
   const first = join(dir, '1');
-  run({}, true, first);
+  run({}, 'output file', first);
   assert.equal(readFileSync(first, 'utf8'), data.toString('hex'));
   console.log('Studio publisher sealing, validation and authenticated decryption passed');
 } finally {

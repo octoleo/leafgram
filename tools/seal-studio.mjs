@@ -7,13 +7,31 @@ import { writeFileSync } from 'node:fs';
 
 const context = Buffer.from('LeafGram Studio v1', 'ascii');
 
-function registration(env) {
-  const { LEAFGRAM_API_ID: id, LEAFGRAM_API_HASH: hash, LEAFGRAM_VAULT_KEY: vault = '' } = env;
-  if (!/^[1-9][0-9]{0,9}$/.test(id) || Number(id) > 0x7fffffff ||
-      !/^[0-9a-f]{32}$/i.test(hash) ||
-      (vault !== '' && (!/^[0-9a-f]{64}$/i.test(vault) || /^0+$/.test(vault)))) {
-    throw new Error('Invalid registration');
+// Accept the value, or the matching line from leafgram.txt. Never evaluate
+// assignments or strip characters from inside a credential.
+function setting(env, name) {
+  let value = (env[name] ?? '').trim();
+  if (value.startsWith(name + '=')) value = value.slice(name.length + 1).trim();
+  if (value.length >= 2 && (value[0] === '"' || value[0] === "'") && value.at(-1) === value[0]) {
+    value = value.slice(1, -1);
   }
+  return value;
+}
+
+class ConfigurationError extends Error {}
+
+function registration(env) {
+  const id = setting(env, 'LEAFGRAM_API_ID');
+  const hash = setting(env, 'LEAFGRAM_API_HASH');
+  const vault = setting(env, 'LEAFGRAM_VAULT_KEY');
+  const issues = [];
+  if (!/^[1-9][0-9]{0,9}$/.test(id) || Number(id) > 0x7fffffff)
+    issues.push('LEAFGRAM_API_ID must be a positive decimal Telegram app ID.');
+  if (!/^[0-9a-f]{32}$/i.test(hash))
+    issues.push('LEAFGRAM_API_HASH must be 32 hexadecimal characters.');
+  if (env.LEAFGRAM_VAULT_KEY && (!/^[0-9a-f]{64}$/i.test(vault) || /^0+$/.test(vault)))
+    issues.push('LEAFGRAM_VAULT_KEY must be 64 random hexadecimal characters.');
+  if (issues.length) throw new ConfigurationError(issues.join(' '));
   return Buffer.from([
     'LEAFGRAM_API_ID=' + id,
     'LEAFGRAM_API_HASH=' + hash.toLowerCase(),
@@ -50,14 +68,18 @@ function seal(recipientHex, plaintext) {
 }
 
 let plaintext;
+let stage = 'Check the output argument.';
 try {
   if (process.argv.length !== 3) throw new Error('Expected a new output filename');
+  stage = 'Check the publisher settings.';
   plaintext = registration(process.env);
+  stage = 'Check LEAFGRAM_STUDIO_PUBLIC_KEY and the X25519 runtime.';
   const envelope = seal(process.env.LEAFGRAM_STUDIO_PUBLIC_KEY, plaintext);
+  stage = 'Cannot create a new output file. Check runner permissions and filename conflicts.';
   writeFileSync(process.argv[2], envelope, { flag: 'wx', mode: 0o600 });
-} catch {
-  // A dependency error may include user input, so never print its details.
-  console.error('Could not seal LeafGram configuration. Check the recipient, settings and output path.');
+} catch (error) {
+  // Only developer-authored messages are safe to emit in a public job.
+  console.error('Could not seal LeafGram configuration.', error instanceof ConfigurationError ? error.message : stage);
   process.exitCode = 1;
 } finally {
   plaintext?.fill(0);
