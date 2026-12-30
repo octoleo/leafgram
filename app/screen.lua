@@ -103,7 +103,8 @@ local function standard(ctx, g, page, focus, f)
             y, limit = last.y + last.h + 22, f.bottom - 12
         end
         if limit > y + 12 then
-            emoji.text_box(g, x, y, w, limit - y - 12, page.body, {font = page.settings and fonts.small or fonts.medium, line_gap = 5,
+            local font = page.body_font or (page.settings and fonts.small or fonts.medium)
+            emoji.text_box(g, x, y, w, limit - y - 12, page.body, {font = font, line_gap = 5,
                 wrap = "word", align = page.qr and "center" or "left", overflow = "ellipsis"})
         end
     end

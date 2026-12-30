@@ -221,3 +221,16 @@ PIN removed	PIN を削除しました
 Enter your PIN to open chats.	チャットを開くには PIN を入力してください。
 Enter your current PIN.	現在の PIN を入力してください。
 PIN required	PIN が必要です
+About & support	アプリ情報とサポート
+Version {version}	バージョン {version}
+Papergram is an OctoLeo project. OctoLeo is part of Vast Development Method.	Papergram は OctoLeo のプロジェクトです。OctoLeo は Vast Development Method の一部です。
+How it works	使い方
+Link your reader by scanning the QR code with Telegram on your phone.	スマートフォンの Telegram で QR コードを読み取ると、リーダーを連携できます。
+Papergram connects directly to Telegram. Opening a chat fetches the latest messages and marks the messages you view as read.	Papergram は Telegram に直接接続します。チャットを開くと最新のメッセージを取得し、表示したメッセージを既読にします。
+Privacy & security	プライバシーと安全性
+Chats and photos stay in memory. This reader encrypts saved sessions with AES-256-GCM.	チャットと写真はメモリ内にのみ保持されます。リーダーは保存するセッションを AES-256-GCM で暗号化します。
+An optional PIN locks the inbox. Standby can still check unread counts.	PIN を設定するとチャット一覧をロックできます。待機中も未読件数を確認できます。
+Telegram cloud chats are not end-to-end encrypted.	Telegram のクラウドチャットはエンドツーエンドで暗号化されていません。
+Report an issue	問題を報告
+Scan with your phone to open GitHub Issues.	スマートフォンで読み取ると GitHub Issues が開きます。
+Include the app version and reader model. Keep passwords, login codes and private chats out of reports.	アプリのバージョンとリーダーの機種を記載してください。パスワード、ログインコード、個人的な会話は含めないでください。

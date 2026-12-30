@@ -80,18 +80,24 @@ local function open(session, linked_client)
     end)
 end
 
+local function about(back)
+    return function() require("about")(ctx, ui, back) end
+end
+
 local function unavailable(message)
+    local function retry() unavailable(message) end
     ui:show({title = tr("Sign-in unavailable"), back = home,
         body = message,
         actions = {
-            {text = tr("Check connection"), run = function() network(function() unavailable(message) end) end},
+            {text = tr("Check connection"), run = function() network(retry) end},
+            {text = tr("About & support"), run = about(retry)},
             {text = tr("Back"), run = home},
         }})
 end
 
 local function login_error(err)
     local message = provider.guidance and provider.guidance(err)
-    if message then return info(tr("Sign-in unavailable"), message) end
+    if message then return unavailable(message) end
     if err == "setup_required" and provider.reset then provider.reset() end
     if err == "cancelled" then return home() end
     if err == "setup_required" then return unavailable(tr("This build is missing its Telegram app credentials.")) end
@@ -247,6 +253,7 @@ function settings(resume)
         add(tr("Lock Papergram"), "lock", home)
     end
     add(tr("Test connection"), "network", network)
+    add(tr("About & support"), "info", about(settings))
     add(tr("Back to chats"), "back", inbox)
     ui:show({title = tr("Settings"), actions = actions, back = inbox, menu = true, settings = true,
         body = (ctx.state.reverseScroll and tr("Down shows older messages.") or tr("Up shows older messages.")) ..

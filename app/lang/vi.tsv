@@ -221,3 +221,16 @@ PIN removed	Đã xóa mã PIN
 Enter your PIN to open chats.	Nhập mã PIN để mở cuộc trò chuyện.
 Enter your current PIN.	Nhập mã PIN hiện tại.
 PIN required	Cần mã PIN
+About & support	Giới thiệu và hỗ trợ
+Version {version}	Phiên bản {version}
+Papergram is an OctoLeo project. OctoLeo is part of Vast Development Method.	Papergram là dự án của OctoLeo. OctoLeo là một phần của Vast Development Method.
+How it works	Cách sử dụng
+Link your reader by scanning the QR code with Telegram on your phone.	Dùng Telegram trên điện thoại quét mã QR để liên kết máy đọc.
+Papergram connects directly to Telegram. Opening a chat fetches the latest messages and marks the messages you view as read.	Papergram kết nối trực tiếp với Telegram. Khi bạn mở cuộc trò chuyện, ứng dụng tải tin nhắn mới nhất và đánh dấu các tin bạn xem là đã đọc.
+Privacy & security	Quyền riêng tư và bảo mật
+Chats and photos stay in memory. This reader encrypts saved sessions with AES-256-GCM.	Các cuộc trò chuyện và ảnh chỉ được giữ trong RAM. Máy đọc mã hóa các phiên đã lưu bằng AES-256-GCM.
+An optional PIN locks the inbox. Standby can still check unread counts.	Bạn có thể đặt mã PIN để khóa danh sách trò chuyện. Máy vẫn có thể kiểm tra số tin chưa đọc ở chế độ chờ.
+Telegram cloud chats are not end-to-end encrypted.	Trò chuyện đám mây trên Telegram không được mã hóa đầu cuối.
+Report an issue	Báo cáo sự cố
+Scan with your phone to open GitHub Issues.	Quét bằng điện thoại để mở GitHub Issues.
+Include the app version and reader model. Keep passwords, login codes and private chats out of reports.	Hãy ghi rõ phiên bản ứng dụng và mẫu máy đọc. Đừng đưa mật khẩu, mã đăng nhập hay nội dung trò chuyện riêng tư vào báo cáo.

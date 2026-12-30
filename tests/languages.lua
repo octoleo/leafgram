@@ -44,7 +44,7 @@ end
 
 -- Literal tr("...") calls use English text as the lookup key. Lock status,
 -- chat categories and media labels can also select an entry at runtime.
-for _, module in ipairs({"index", "login", "provider", "network", "lock", "screen", "compose", "chats", "thread", "receive", "pin", "keypad"}) do
+for _, module in ipairs({"index", "login", "provider", "network", "lock", "screen", "compose", "chats", "thread", "receive", "pin", "keypad", "about"}) do
     local source = read(module .. ".lua")
     for key in source:gmatch('%f[%a]tr%s*%(%s*"([^"]+)"') do
         assert(english[key], module .. " missing key " .. key)
