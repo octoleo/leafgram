@@ -1,7 +1,7 @@
 {
   "app_id": "octoleo.leafgram",
   "display_name": "LeafGram",
-  "description": "Telegram for Xteink. Your chats, on paper. Try offline conversations or pair a trusted reader for direct text chats using the Telegram API.",
+  "description": "Telegram for Xteink. Your chats, on paper. Link your account by QR code to read and reply to Telegram messages.",
   "author": "OctoLeo",
   "version": "0.1.0",
   "api": "2.40",

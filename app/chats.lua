@@ -1,4 +1,4 @@
--- The client is absent in preview mode. Only explicit confirmation can send.
+-- The inbox, history and send confirmations all come from LuaGram.
 local tr = require("i18n").tr
 local M = {}
 local page_size = 5 -- Reserve three controls below the five list rows.
@@ -28,8 +28,8 @@ local function summary(message)
     return line:find("%S") and line or tr(message.kind)
 end
 
-local function subtitle(item, icon, sample)
-    local msg = sample and item.messages[1] or item.latest
+local function subtitle(item, icon)
+    local msg = item.latest
     if not msg then return item.peer.self and tr("Personal notes") or tr(categories[icon]) end
     local line = summary(msg)
     if msg.outgoing and not item.peer.self then return tr("You") .. " · " .. line end
@@ -46,14 +46,10 @@ local function timestamp(now, date)
 end
 
 function M.open(ctx, ui, client, home, settings, receiver)
-    local sample
-    if not client then
-        local now = ctx.clock and ctx.clock:now()
-        sample = require("sample").new(now and now.epoch_sec)
-    end
-    local label = sample and tr("Preview") or "LeafGram"
+    assert(client, "Telegram client required")
+    local label = "LeafGram"
     local inbox
-    local dialogs = client and require("dialogs").new(client)
+    local dialogs = require("dialogs").new(client)
     local busy, queued
 
     local function notice(title, body, back)
@@ -77,7 +73,7 @@ function M.open(ctx, ui, client, home, settings, receiver)
             local waiting = queued
             finished, busy, queued = true, false, nil
             if receiver and not receiver:observe(value ~= nil, reason) then return end
-            complete(value)
+            complete(value, reason)
             if waiting then waiting() end
         end
         if ctx.budget then ctx.budget:extend() end
@@ -87,10 +83,10 @@ function M.open(ctx, ui, client, home, settings, receiver)
 
     local function request(title, back, start, success)
         local page = ui:show({label = label, title = title, back = back, hint = tr("Back to cancel")})
-        run(page, start, function(value)
+        run(page, start, function(value, reason)
             if not ui:active(page) then return end
             if value then return success(value) end
-            notice(tr("Could not load"), tr("Check Wi-Fi and try again. If your session expired, link this reader again."), back)
+            notice(tr("Could not load"), require("network")(reason), back)
         end)
     end
 
@@ -103,10 +99,6 @@ function M.open(ctx, ui, client, home, settings, receiver)
     end
 
     local function mark_read(page, chat, id)
-        if sample then
-            chat.read_id, chat.unread = id, 0
-            return
-        end
         run(page, function(done)
             if id <= (chat.read_id or 0) then return done(true) end
             client:read(chat.peer, id, done)
@@ -123,11 +115,10 @@ function M.open(ctx, ui, client, home, settings, receiver)
     local function history(chat)
         local peer = chat.peer
         local function back() inbox() end
-        if peer.broadcast and client then
+        if peer.broadcast then
             return notice(tr("Broadcast channel"), tr("Open this channel in Telegram. Channel support is in development."), back)
         end
         local function fetch(before, done)
-            if sample then return done(sample.history(peer)) end
             client:history(peer, {limit = page_size, before = before}, done)
         end
         local function show(batch)
@@ -140,7 +131,6 @@ function M.open(ctx, ui, client, home, settings, receiver)
                 end,
                 send = function(page, text, reply_to, complete)
                     run(page, function(done)
-                        if sample then return done(sample.send(peer, text, reply_to)) end
                         client:send(peer, text, {reply_to = reply_to}, done)
                     end, complete)
                 end,
@@ -151,7 +141,6 @@ function M.open(ctx, ui, client, home, settings, receiver)
                 end)
             end
         end
-        if sample then return show(sample.history(peer)) end
         request(tr("Opening chat…"), back, function(done) fetch(nil, done) end, show)
     end
 
@@ -163,17 +152,13 @@ function M.open(ctx, ui, client, home, settings, receiver)
                 local p = item.peer
                 local icon = p.broadcast and "channel" or p.kind == "user" and "private" or "group"
                 local count = item.unread and item.unread > 0 and tostring(item.unread) or nil
-                add(actions, caption(p), function() history(item) end, icon, subtitle(item, icon, sample), count)
+                add(actions, caption(p), function() history(item) end, icon, subtitle(item, icon), count)
                 actions[#actions].stamp = timestamp(now, item.date)
                 actions[#actions].key = p.kind .. ":" .. p.id
             end
             local rows = #actions
             if page.next_page then add(actions, tr("More"), function() inbox(page.next_page) end) end
-            if client then
-                add(actions, cursor and tr("First") or tr("Refresh"), function() inbox() end)
-            else
-                add(actions, tr("Exit preview"), home)
-            end
+            add(actions, cursor and tr("First") or tr("Refresh"), function() inbox() end)
             if settings then add(actions, tr("Settings"), function() settings(function() listing(page) end) end) end
             local visible = ui:show({label = label, title = tr("Chats"), actions = actions, back = home,
                 list = "chats", rows = rows, more = page.next_page and function() inbox(page.next_page) end,
@@ -189,7 +174,6 @@ function M.open(ctx, ui, client, home, settings, receiver)
                 end)
             end
         end
-        if sample then return listing(sample.dialogs()) end
         request(tr("Refreshing chats…"), home, function(done) dialogs(cursor, done) end, listing)
     end
 

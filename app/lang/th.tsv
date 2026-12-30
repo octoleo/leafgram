@@ -3,12 +3,8 @@ Back to cancel	กดย้อนกลับเพื่อยกเลิก
 Cancel	ยกเลิก
 Your chats, on paper.	แชตของคุณบนกระดาษ
 Telegram for Xteink	Telegram สำหรับ Xteink
-Open preview	ดูตัวอย่าง
-Preview	ตัวอย่าง
-Exit preview	ออก
 Link with Telegram	เชื่อมต่อ Telegram
 Unlock chats	ปลดล็อกแชต
-Unlock code	รหัสปลดล็อก
 Settings	ตั้งค่า
 Back to chats	กลับไปยังแชต
 Scrolling · Normal	เลื่อนแบบปกติ
@@ -21,7 +17,6 @@ Test connection	ทดสอบการเชื่อมต่อ
 LeafGram uses the Telegram API.	LeafGram ใช้ API ของ Telegram
 Down shows older messages.	กดลงเพื่อดูข้อความเก่า
 Up shows older messages.	กดขึ้นเพื่อดูข้อความเก่า
-Preview replies stay here until you exit.	คำตอบจะหายไปเมื่อออกจากตัวอย่าง
 Standby checks the unread count every ten minutes when enabled.	โหมดสแตนด์บายตรวจจำนวนข้อความที่ยังไม่อ่านทุก 10 นาที
 
 Private chat	แชตส่วนตัว
@@ -34,7 +29,6 @@ You	คุณ
 {days}d	{days}ว
 Disappearing message	ข้อความที่หายไป
 Could not load	โหลดไม่ได้
-Check Wi-Fi and try again. If your session expired, link this reader again.	ตรวจสอบ Wi-Fi แล้วลองอีกครั้ง หากเซสชันหมดอายุ ให้เชื่อมโยงเครื่องอ่านอีกครั้ง
 QR unavailable	ไม่มีคิวอาร์โค้ด
 Open the chat on your phone.	เปิดแชตบนโทรศัพท์
 Open in Telegram	เปิดใน Telegram
@@ -88,43 +82,54 @@ Could not refresh	รีเฟรชไม่ได้
 Could not save update	บันทึกการอัปเดตไม่ได้
 {count} unread	ยังไม่อ่าน {count}
 Last update {time}	อัปเดตล่าสุด {time}
-A sleeping reader needs secure access to its session. This build keeps the key off the reader and refreshes chats when you unlock.	โหมดสแตนด์บายต้องเข้าถึงเซสชันอย่างปลอดภัย รุ่นนี้ไม่เก็บคีย์ในเครื่องและจะรีเฟรชแชตเมื่อปลดล็อก
+Standby needs secure access to the saved session.	โหมดสแตนด์บายต้องเข้าถึงเซสชันที่บันทึกไว้ได้อย่างปลอดภัย
 Check lock screen	ตรวจหน้าจอล็อก
 Could not clear the saved count. Check storage and try again.	ล้างจำนวนที่บันทึกไว้ไม่ได้ ตรวจพื้นที่จัดเก็บแล้วลองใหม่
 
 Checking Telegram…	กำลังตรวจสอบ Telegram…
 Contacting Telegram over Wi-Fi. No account or messages are needed.	กำลังติดต่อ Telegram ผ่าน Wi-Fi ไม่ต้องใช้บัญชีหรือข้อความ
 Telegram responded	Telegram ตอบกลับแล้ว
-This reader reached Telegram directly and received a matching response. No login was attempted.	เครื่องอ่านได้รับคำตอบที่ถูกต้องจาก Telegram โดยตรง ไม่ได้พยายามเข้าสู่ระบบ
+Telegram returned a matching response. No login was attempted.	Telegram ส่งคำตอบที่ตรงกับคำขอแล้ว ยังไม่ได้พยายามเข้าสู่ระบบ
+Telegram replied. This build cannot finish the key exchange.	Telegram ตอบกลับแล้ว เวอร์ชันนี้ไม่สามารถแลกเปลี่ยนกุญแจให้เสร็จสมบูรณ์ได้
+Secure WebSocket request failed.	ส่งคำขอผ่านการเชื่อมต่อ WebSocket ที่ปลอดภัยไม่สำเร็จ
 Check the clock	ตรวจสอบนาฬิกา
 Set the reader’s date and time and try again.	ตั้งวันที่และเวลาของเครื่องอ่านแล้วลองใหม่
 Could not connect	เชื่อมต่อไม่ได้
-Check your saved Wi-Fi network and try again.	ตรวจสอบเครือข่าย Wi-Fi ที่บันทึกไว้แล้วลองใหม่
+Telegram request failed	ส่งคำขอไปยัง Telegram ไม่สำเร็จ
+HTTP status {status}	สถานะ HTTP {status}
+The Telegram response was incomplete or invalid.	การตอบกลับจาก Telegram ไม่สมบูรณ์หรือไม่ถูกต้อง
+The request timed out.	คำขอหมดเวลา
+The reader reported no network.	เครื่องอ่านแจ้งว่าไม่มีเครือข่าย
+The reader is busy. Try again.	เครื่องอ่านกำลังทำงานอยู่ โปรดลองอีกครั้ง
+The reader could not complete the HTTPS request.	เครื่องอ่านดำเนินการตามคำขอ HTTPS ไม่สำเร็จ
 Check the date and time on your reader.	ตรวจวันที่และเวลาของเครื่องอ่าน
 No connection	ไม่ได้เชื่อมต่อ
 Retry	ลองอีกครั้ง
-Reconnect to Wi-Fi and try again.	เชื่อมต่อ Wi-Fi ใหม่แล้วลองอีกครั้ง
 New messages	ข้อความใหม่
+
+Sign in	เข้าสู่ระบบ
+Telegram password	รหัสผ่าน Telegram
+Enter your two-step verification password.	ป้อนรหัสผ่านสำหรับการยืนยันแบบสองขั้นตอน
+Incorrect password. Try again.	รหัสผ่านไม่ถูกต้อง โปรดลองอีกครั้ง
+Sign-in unavailable	ไม่สามารถเข้าสู่ระบบได้
+LeafGram could not start a secure Telegram connection.	LeafGram ไม่สามารถเชื่อมต่อกับ Telegram ได้อย่างปลอดภัย
+Try again	ลองอีกครั้ง
+This build is missing its Telegram app credentials.	เวอร์ชันนี้ไม่มีข้อมูลยืนยันตัวตนของแอปสำหรับ Telegram
+This reader cannot complete Telegram sign-in.	เครื่องอ่านนี้ไม่สามารถเข้าสู่ระบบ Telegram ให้เสร็จสมบูรณ์ได้
+This reader cannot protect a saved session.	เครื่องอ่านนี้ไม่สามารถปกป้องเซสชันที่บันทึกไว้ได้
+Signed out	ออกจากระบบแล้ว
+Check Telegram Devices and remove this sign-in.	เปิดเมนูอุปกรณ์ใน Telegram แล้วสิ้นสุดเซสชันนี้
 
 Session expired	เซสชันหมดอายุ
 Remove the local session, then link this reader again.	ลบเซสชันในเครื่องแล้วเชื่อมโยงเครื่องอ่านอีกครั้ง
-The development reader needs a new transport key for data center {dc}.	เครื่องทดสอบต้องใช้คีย์การรับส่งใหม่สำหรับศูนย์ข้อมูล {dc}
-The private development file is missing from this reader.	ไม่พบไฟล์พัฒนาส่วนตัวในเครื่องอ่าน
 Telegram could not confirm the sign-in. Try again.	Telegram ยืนยันการเข้าสู่ระบบไม่ได้ ลองอีกครั้ง
-Check the unlock code and try again. A damaged file also prevents access.	ตรวจรหัสปลดล็อกแล้วลองใหม่ ไฟล์เสียหายก็อาจทำให้เข้าไม่ได้
 Could not link	เชื่อมโยงไม่ได้
-Check Wi-Fi and try again. If you already scanned a code, check Devices in Telegram.	ตรวจ Wi-Fi แล้วลองอีกครั้ง หากสแกนแล้ว ให้ดูอุปกรณ์ใน Telegram
 Requesting a fresh code…	กำลังขอรหัสใหม่…
-Finish on your computer	ทำต่อบนคอมพิวเตอร์
-Run tools/confirm on your computer for data center {dc}. Then choose Continue.	เรียกใช้ tools/confirm บนคอมพิวเตอร์สำหรับศูนย์ข้อมูล {dc} แล้วเลือกดำเนินการต่อ
 Continue	ดำเนินการต่อ
-Finish setup	ตั้งค่าให้เสร็จ
+Check connection	ตรวจสอบการเชื่อมต่อ
 On your phone, open Telegram.\nGo to Settings, then Devices.\nChoose Link Desktop Device and scan.	เปิด Telegram บนโทรศัพท์\nไปที่การตั้งค่า → อุปกรณ์\nเลือกเชื่อมโยงคอมพิวเตอร์แล้วสแกน
 
 Session not saved	ไม่ได้บันทึกเซสชัน
-Revoke the new session under Telegram’s Settings and Devices. Remove any remaining development file.	สิ้นสุดเซสชันใหม่ใน Telegram ที่การตั้งค่า → อุปกรณ์ แล้วลบไฟล์พัฒนาที่เหลือ
-Remove development file	ลบไฟล์พัฒนา
-Delete leafgram.dev from this reader before opening the saved session.	ลบ leafgram.dev จากเครื่องอ่านก่อนเปิดเซสชันที่บันทึกไว้
 Could not remove session	ลบเซสชันไม่ได้
 Check reader storage and try again.	ตรวจพื้นที่จัดเก็บของเครื่องอ่านแล้วลองใหม่
 Session removed	ลบเซสชันแล้ว
@@ -132,22 +137,3 @@ Revoke this reader in Telegram under Settings and Devices.	นำเครื่
 Forget this reader?	ลืมเครื่องอ่านนี้ไหม
 Delete the encrypted session and unread count from this reader. To revoke access on Telegram, remove this device in Telegram’s Devices menu too.	ลบเซสชันที่เข้ารหัสและจำนวนที่ยังไม่อ่านออกจากเครื่องนี้ หากต้องการเพิกถอนสิทธิ์ ให้ลบเครื่องนี้จากเมนูอุปกรณ์ใน Telegram ด้วย
 Remove local session	ลบเซสชันในเครื่อง
-
-Weekend walks	เดินเล่นวันหยุด
-The reading room	ห้องอ่านหนังสือ
-I saved your place in the book. Look for the pressed leaf on page 47.	ฉันคั่นหน้าให้แล้ว ลองหาใบไม้ทับแห้งที่หน้า 47 นะ
-Did I leave my bookmark at your place?	ฉันลืมที่คั่นหนังสือไว้บ้านเธอหรือเปล่า
-The jacarandas are flowering again.	ต้นศรีตรังออกดอกอีกแล้ว
-Under the trees by the gate?	ใต้ต้นไม้ข้างประตูไหม
-How about the garden this time?	คราวนี้เจอกันในสวนดีไหม
-Where shall we meet?	เจอกันที่ไหนดี
-I have your book. I’ll bring it this afternoon.	หนังสือเธออยู่กับฉัน เดี๋ยวบ่ายนี้เอาไปให้
-Meet at the trailhead at six? We should catch the sunrise over Windhoek.	เจอกันหกโมงที่ต้นทางเดินไหม น่าจะทันดูพระอาทิตย์ขึ้นเหนือวินด์ฮุก
-The ridge trail is open.	ทางเดินสันเขาเปิดแล้ว
-I’ll bring coffee for everyone.	ฉันจะเอากาแฟไปเผื่อทุกคน
-This week’s question\n\nWhich book felt completely different the second time you read it?	คำถามประจำสัปดาห์\n\nหนังสือเล่มไหนให้ความรู้สึกต่างไปอย่างสิ้นเชิงเมื่ออ่านรอบสอง
-Our next meeting is at the library on Saturday at ten.	นัดครั้งต่อไปที่ห้องสมุดวันเสาร์สิบโมง
-Found the map! I’ll bring it tomorrow.	เจอแผนที่แล้ว พรุ่งนี้จะเอาไป
-Do you still have that old trail map?	ยังมีแผนที่ทางเดินเก่าอยู่ไหม
-Packing list\n\nWater, hat, binoculars, coffee and a spare mug.	ของที่ต้องเอาไป\n\nน้ำ หมวก กล้องส่องทางไกล กาแฟ และแก้วสำรอง
-Unknown preview chat	ไม่รู้จักแชตตัวอย่าง

@@ -20,7 +20,8 @@ end
 local function targets(page, f)
     if page.welcome then
         local inset = f.w // 9
-        return {{x = f.x + inset, y = f.y + f.h * 5 // 7, w = f.w - 2 * inset, h = f.h // 10}}
+        local button = {x = f.x + inset, y = f.y + f.h * 5 // 7, w = f.w - 2 * inset, h = f.h // 10}
+        return {button}
     end
     local result, total = {}, #page.actions
     local step = math.min(100, f.h * 76 // 800)
@@ -50,16 +51,17 @@ end
 
 local function welcome(ctx, g, page, title, f)
     local icon, fonts = ctx.package:image("leaf"), ctx.fonts
+    local top = f.y
     if icon then
-        g:image(icon, f.x + (f.w - icon.width) // 2, f.y + f.h * 19 // 80 - (icon.height or icon.width) // 2)
+        g:image(icon, f.x + (f.w - icon.width) // 2, top + f.h * 19 // 80 - (icon.height or icon.width) // 2)
     end
     local x, w = f.x + 20, f.w - 40
-    M.line(g, title, x, f.y + f.h * 37 // 100, w, f.h // 9, "LeafGram", {bold = true, align = "center"})
+    M.line(g, title, x, top + f.h * 37 // 100, w, f.h // 9, "LeafGram", {bold = true, align = "center"})
     local center = {align = "center"}
-    M.line(g, fonts.medium, x, f.y + f.h * 49 // 100, w, 48, tr("Your chats, on paper."), center)
-    local r = page.targets[1]
+    M.line(g, fonts.medium, x, top + f.h * 49 // 100, w, 48, tr("Your chats, on paper."), center)
+    local r = page.targets[#page.actions]
     g:rect(r.x, r.y, r.w, r.h, {radius = r.h // 2, fill = true})
-    button_label(g, fonts.medium, r, page.actions[1].text, true, true)
+    button_label(g, fonts.medium, r, page.actions[#page.actions].text, true, true)
     local ax, ay = r.x + r.w - 40, r.y + r.h // 2
     g:polyline({ax-22,ay,ax,ay,ax-10,ay-10,ax,ay,ax-10,ay+10}, {color = 0, line_width = 3})
     M.line(g, fonts.small, x, r.y + r.h + 22, w, 44, tr("Telegram for Xteink"), center)

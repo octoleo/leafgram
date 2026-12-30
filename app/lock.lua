@@ -33,6 +33,6 @@ function on_draw(ctx, g)
     local now = ctx.clock:now()
     if view.at and now.valid then
         local minute = (view.at // 60 + now.offset_minutes) % 1440
-        line(96, tr("Last update {time}", {time = string.format("%02d:%02d", minute // 60, minute % 60)}), ctx.fonts.small)
+        line(96, tr("Last update {time}", {time = string.format("%02d:%02d", minute // 60, minute % 60)}), ctx.fonts.medium)
     end
 end

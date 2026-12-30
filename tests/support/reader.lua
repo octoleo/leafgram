@@ -2,7 +2,7 @@
 -- clock are doubles. The separate dialogs suite exercises real TL projection.
 local screen, chats = require("screen"), require("chats")
 local function noop() end
-local function fixture(live, pointer, connected, profile)
+local function fixture(pointer, connected, profile)
     local font = {line_height = 24}
     function font:measure(text) return utf8.len(text) * 12 end
     function font:layout(text, w, h, opts)
@@ -78,9 +78,9 @@ local function fixture(live, pointer, connected, profile)
     local ui = screen.new(t)
     t.ui = ui
     local show = ui.show
-    function ui:show(page)
+    function ui:show(page, preserve)
         t.page = page
-        return show(self, page)
+        return show(self, page, preserve)
     end
     function t:draw()
         self.drawn = {}
@@ -113,7 +113,7 @@ local function fixture(live, pointer, connected, profile)
         self.pending = nil
         job[method == "request" and 2 or #job](value, "PRIVATE_ERROR")
     end
-    chats.open(t, ui, connected or (live and client or nil), function()
+    chats.open(t, ui, connected or client, function()
         t.closed = true
         ui:close()
     end, function(resume) t.resume = resume end)

@@ -1,4 +1,5 @@
--- Smoke-test the packaged entry point, both input paths and direct probe.
+-- Drive the packaged entry point on a new installation with no credentials.
+-- Only the reader and the HTTP responses are simulated.
 require("index")
 local function noop() end
 local ctx = {input = {}, clock = {}, device = {}, state = {}, storage = {}, fonts = {},
@@ -7,27 +8,82 @@ function ctx.storage:exists() return false end
 function ctx.package:image(key) assert(key == "leaf") return {width = 184} end
 function ctx.clock:now() return {valid = true, epoch_sec = 1700000000} end
 function ctx.random:bytes(n) return ("r"):rep(n) end
+function ctx.input:text() error("Unexpected keyboard prompt before QR login") end
+
+local zero, nonce = ("\0"):rep(8), ("r"):rep(16)
+local fields = "\x63\x24\x16\x05" .. nonce .. ("s"):rep(16)
+local pq = "\8abcdefgh\0\0\0"
+local vector = "\x15\xc4\xb5\x1c"
+local production = "\x85\xfd\x64\xde\x85\x1d\x9d\xd0"
+local fingerprints = vector .. string.pack("<i4", 2) .. "12345678" .. production
+local function frame(payload)
+    return zero .. string.pack("<I4I4I4", 1, 1700000000, #payload) .. payload
+end
+local valid = frame(fields .. pq .. fingerprints)
+
 function ctx.net:request(req, callback)
-    assert(req.method == "POST" and req.url == "https://venus.web.telegram.org/apiw1")
-    assert(#req.body == 40 and string.unpack("<I4", req.body, 21) == 0xbe7e8ef1)
-    local nonce = req.body:sub(25)
-    local reply = ("\0"):rep(16) .. string.pack("<I4I4", 36, 0x05162463) .. nonce .. nonce
-    self.finish = function(valid)
-        callback(ctx, {ok = true, status = 200, body = valid and reply or reply:gsub("r", "x")})
+    assert(not self.finish and req.method == "POST" and req.url == "https://venus.web.telegram.org/apiw1")
+    assert(#req.body == 40 and req.body:sub(1, 8) == zero)
+    local fraction, seconds, length = string.unpack("<I4I4I4", req.body, 9)
+    assert(fraction ~= 0 and fraction % 4 == 0 and seconds == 1700000000 and length == 20)
+    assert(req.body:sub(21) == "\xf1\x8e\x7e\xbe" .. nonce)
+    self.finish = function(result)
+        self.finish = nil
+        callback(ctx, result or {ok = true, status = 200, body = valid})
     end
     return {cancel = function() self.cancelled = true end}
 end
+
+-- Exercise the real adapter with binary response fixtures. No malformed
+-- frame may throw, even when the supplied vector count would overflow.
+local probe = require("probe")
+local function expect(body, expected)
+    local result
+    probe(ctx, function(ok, err)
+        assert(result == nil)
+        result = ok or err
+    end)
+    ctx.net.finish({ok = true, status = 200, body = body})
+    assert(result == expected, tostring(result))
+end
+local function reject(body) expect(body, "unexpected_response") end
+local mismatched = valid:sub(1, 24) .. ("x"):rep(16) .. valid:sub(41)
+expect(valid, true)
+expect(frame(fields .. "\7abcdefg" .. fingerprints), true)
+expect(frame(fields .. "\3abc" .. vector .. string.pack("<i4", 1) .. production), true)
+expect(frame(fields .. pq .. vector .. string.pack("<i4", 64) .. zero:rep(63) .. production), true)
+reject(frame(fields .. pq .. vector .. string.pack("<i4", 1) .. "12345678"))
+reject(frame(fields .. pq .. vector .. string.pack("<i4", 1) .. production:reverse()))
+for i = 1, #valid - 1 do reject(valid:sub(1, i)) end
+reject(mismatched)
+reject("\1" .. valid:sub(2))                              -- nonzero auth_key_id
+reject(zero .. "\4" .. valid:sub(10))                    -- client message ID
+reject(frame("\0\0\0\0" .. fields:sub(5) .. pq .. fingerprints))
+reject(frame(fields))                                   -- nonce echo alone
+reject(frame(fields .. "\0\0\0\0" .. fingerprints))
+reject(frame(fields .. "\9abcdefghi\0\0" .. fingerprints))
+reject(frame(fields .. "\8abcdefgh\0\0!" .. fingerprints))
+reject(frame(fields .. pq .. "\0\0\0\0" .. fingerprints:sub(5)))
+for _, count in ipairs({-1, 0, 1, 3, 0x20000002}) do
+    reject(frame(fields .. pq .. vector .. string.pack("<i4", count) .. fingerprints:sub(9)))
+end
+reject(frame(fields .. pq .. vector .. string.pack("<i4", 65) .. zero:rep(65)))
+reject(valid .. "\0\0\0\0")
+
 local g = {clear = noop, line = noop, rect = noop, image = noop, polyline = noop, circle = noop}
 local drawn
-function g:text(_, _, value) drawn[value] = true end
 function g:text_box(x, y, w, h, value)
     assert(x >= 0 and y >= 0 and x + w <= 480 and y + h <= 800)
+    for _, banned in ipairs({"Phone number", "Waiting for setup", "computer", "tools/", "leafgram.dev",
+            "Unlock code", "Open preview", "PRIVATE_ERROR"}) do
+        assert(not value:find(banned, 1, true), "Unexpected text on sign-in screen")
+    end
     drawn[value] = true
 end
-local function see(value)
+local function see(...)
     drawn = {}
     on_draw(ctx, g)
-    assert(drawn[value], value)
+    for _, value in ipairs({...}) do assert(drawn[value], value) end
 end
 local function press(key)
     assert(on_input(ctx, {type = "key", key = key, phase = "down"}))
@@ -37,54 +93,52 @@ local function tap(y)
     assert(on_input(ctx, {type = "pointer", x = 240, y = y, phase = "up", gesture = "tap"}))
 end
 
--- A public build opens directly into the preview. Hidden developer actions
--- cannot be triggered by old touch coordinates or an extra keypress.
-ctx.device.model = "x4_classic"
-on_load(ctx)
-see("LeafGram")
-see("Your chats, on paper.")
-see("Telegram for Xteink")
-see("Open preview")
-assert(not drawn["Test connection"] and not drawn["Session and standby"])
+local function launch(model, pointer)
+    ctx.device.model, ctx.input.pointer = model, pointer
+    on_load(ctx)
+    see("LeafGram", "Your chats, on paper.", "Telegram for Xteink", "Sign in")
+    if pointer then tap(600) else press("ok") end
+    see("Checking Telegram…")
+    ctx.net.finish()
+    see("Telegram replied. This build cannot finish the key exchange.\n\nHTTPS")
+    see("Sign-in unavailable", "Check connection", "Back")
+    assert(not ctx.net.finish and not next(ctx.state))
+end
+
+-- A connection check is a public MTProto probe. The result must not imply
+-- that an account was authorized or contain the server's raw response.
+local function check(result, ...)
+    press("ok")
+    see("Checking Telegram…")
+    ctx.net.finish(result)
+    see(...)
+    assert(not drawn["Chats"] and not next(ctx.state))
+    press("back")
+    see("Sign-in unavailable", "Check connection", "Back")
+end
+
+launch("x4_classic", false)
+check({ok = true, status = 403, body = "PRIVATE_ERROR"}, "Telegram request failed", "HTTP status 403")
+check({ok = false, err = "no_network"}, "The reader reported no network.")
+local invalid = "The Telegram response was incomplete or invalid."
+check({ok = true, status = 200, body = "PRIVATE_ERROR", bytes = 56}, invalid)
+check({ok = true, status = 200, body = mismatched}, invalid)
+check(nil, "Telegram responded")
+press("down")
 press("ok")
-see("Preview")
-see("Anna")
-assert(not ctx.net.finish)
-press("back")
+see("Sign in")
 on_leave(ctx)
 
-ctx.device.model, ctx.input.pointer = "x4_pro", true
-on_load(ctx)
-assert(not on_input(ctx, {type = "pointer", x = 240, y = 470, phase = "up", gesture = "tap"}))
-tap(614)
-see("Anna")
-assert(on_input(ctx, {type = "pointer", x = 352, y = 728, phase = "up", gesture = "tap"}))
-see("Settings")
+-- On Pro, the only welcome target opens sign-in. A cancelled network check
+-- must not replace that screen if its completion arrives late.
+launch("x4_pro", true)
 tap(600)
-assert(ctx.state.reverseScroll)
+see("Checking Telegram…")
 press("back")
-see("Chats")
-press("back")
-see("LeafGram")
-assert(not ctx.net.finish)
+assert(ctx.net.cancelled)
+ctx.net.finish()
+see("Sign-in unavailable", "Check connection", "Back")
+tap(684)
+see("Sign in")
 on_leave(ctx)
-
--- The same package recognizes a file on the trusted reader.
-ctx.files = {size = function(_, name) assert(name == "leafgram.dev") return 1394 end}
-on_load(ctx)
-see("Link with Telegram")
-ctx.files = nil
-function ctx.storage:exists() return true end
-on_load(ctx)
-see("Unlock chats")
-on_leave(ctx)
-
-local probe = require("probe")
-local result
-probe(ctx, function(ok) result = ok end)
-ctx.net.finish(true)
-assert(result)
-probe(ctx, function(ok, err) result = ok or err end)
-ctx.net.finish(false)
-assert(result == "unexpected_response")
-print("Classic keys, Pro taps, launch modes and direct probe passed")
+print("Single-action sign-in, Classic keys, Pro taps and Telegram probe outcomes passed")

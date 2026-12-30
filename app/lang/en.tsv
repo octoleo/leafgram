@@ -3,12 +3,8 @@ Back to cancel	Back to cancel
 Cancel	Cancel
 Your chats, on paper.	Your chats, on paper.
 Telegram for Xteink	Telegram for Xteink
-Open preview	Open preview
-Preview	Preview
-Exit preview	Exit preview
 Link with Telegram	Link with Telegram
 Unlock chats	Unlock chats
-Unlock code	Unlock code
 Settings	Settings
 Back to chats	Back to chats
 Scrolling · Normal	Scrolling · Normal
@@ -21,7 +17,6 @@ Test connection	Test connection
 LeafGram uses the Telegram API.	LeafGram uses the Telegram API.
 Down shows older messages.	Down shows older messages.
 Up shows older messages.	Up shows older messages.
-Preview replies stay here until you exit.	Preview replies stay here until you exit.
 Standby checks the unread count every ten minutes when enabled.	Standby checks the unread count every ten minutes when enabled.
 
 Private chat	Private chat
@@ -34,7 +29,6 @@ You	You
 {days}d	{days}d
 Disappearing message	Disappearing message
 Could not load	Could not load
-Check Wi-Fi and try again. If your session expired, link this reader again.	Check Wi-Fi and try again. If your session expired, link this reader again.
 QR unavailable	QR unavailable
 Open the chat on your phone.	Open the chat on your phone.
 Open in Telegram	Open in Telegram
@@ -88,43 +82,54 @@ Could not refresh	Could not refresh
 Could not save update	Could not save update
 {count} unread	{count} unread
 Last update {time}	Last update {time}
-A sleeping reader needs secure access to its session. This build keeps the key off the reader and refreshes chats when you unlock.	A sleeping reader needs secure access to its session. This build keeps the key off the reader and refreshes chats when you unlock.
+Standby needs secure access to the saved session.	Standby needs secure access to the saved session.
 Check lock screen	Check lock screen
 Could not clear the saved count. Check storage and try again.	Could not clear the saved count. Check storage and try again.
 
 Checking Telegram…	Checking Telegram…
 Contacting Telegram over Wi-Fi. No account or messages are needed.	Contacting Telegram over Wi-Fi. No account or messages are needed.
 Telegram responded	Telegram responded
-This reader reached Telegram directly and received a matching response. No login was attempted.	This reader reached Telegram directly and received a matching response. No login was attempted.
+Telegram returned a matching response. No login was attempted.	Telegram returned a matching response. No login was attempted.
+Telegram replied. This build cannot finish the key exchange.	Telegram replied. This build cannot finish the key exchange.
+Secure WebSocket request failed.	Secure WebSocket request failed.
 Check the clock	Check the clock
 Set the reader’s date and time and try again.	Set the reader’s date and time and try again.
 Could not connect	Could not connect
-Check your saved Wi-Fi network and try again.	Check your saved Wi-Fi network and try again.
+Telegram request failed	Telegram request failed
+HTTP status {status}	HTTP status {status}
+The Telegram response was incomplete or invalid.	The Telegram response was incomplete or invalid.
+The request timed out.	The request timed out.
+The reader reported no network.	The reader reported no network.
+The reader is busy. Try again.	The reader is busy. Try again.
+The reader could not complete the HTTPS request.	The reader could not complete the HTTPS request.
 Check the date and time on your reader.	Check the date and time on your reader.
 No connection	No connection
 Retry	Retry
-Reconnect to Wi-Fi and try again.	Reconnect to Wi-Fi and try again.
 New messages	New messages
+
+Sign in	Sign in
+Telegram password	Telegram password
+Enter your two-step verification password.	Enter your two-step verification password.
+Incorrect password. Try again.	Incorrect password. Try again.
+Sign-in unavailable	Sign-in unavailable
+LeafGram could not start a secure Telegram connection.	LeafGram could not start a secure Telegram connection.
+Try again	Try again
+This build is missing its Telegram app credentials.	This build is missing its Telegram app credentials.
+This reader cannot complete Telegram sign-in.	This reader cannot complete Telegram sign-in.
+This reader cannot protect a saved session.	This reader cannot protect a saved session.
+Signed out	Signed out
+Check Telegram Devices and remove this sign-in.	Check Telegram Devices and remove this sign-in.
 
 Session expired	Session expired
 Remove the local session, then link this reader again.	Remove the local session, then link this reader again.
-The development reader needs a new transport key for data center {dc}.	The development reader needs a new transport key for data center {dc}.
-The private development file is missing from this reader.	The private development file is missing from this reader.
 Telegram could not confirm the sign-in. Try again.	Telegram could not confirm the sign-in. Try again.
-Check the unlock code and try again. A damaged file also prevents access.	Check the unlock code and try again. A damaged file also prevents access.
 Could not link	Could not link
-Check Wi-Fi and try again. If you already scanned a code, check Devices in Telegram.	Check Wi-Fi and try again. If you already scanned a code, check Devices in Telegram.
 Requesting a fresh code…	Requesting a fresh code…
-Finish on your computer	Finish on your computer
-Run tools/confirm on your computer for data center {dc}. Then choose Continue.	Run tools/confirm on your computer for data center {dc}. Then choose Continue.
 Continue	Continue
-Finish setup	Finish setup
+Check connection	Check connection
 On your phone, open Telegram.\nGo to Settings, then Devices.\nChoose Link Desktop Device and scan.	On your phone, open Telegram.\nGo to Settings, then Devices.\nChoose Link Desktop Device and scan.
 
 Session not saved	Session not saved
-Revoke the new session under Telegram’s Settings and Devices. Remove any remaining development file.	Revoke the new session under Telegram’s Settings and Devices. Remove any remaining development file.
-Remove development file	Remove development file
-Delete leafgram.dev from this reader before opening the saved session.	Delete leafgram.dev from this reader before opening the saved session.
 Could not remove session	Could not remove session
 Check reader storage and try again.	Check reader storage and try again.
 Session removed	Session removed
@@ -132,22 +137,3 @@ Revoke this reader in Telegram under Settings and Devices.	Revoke this reader in
 Forget this reader?	Forget this reader?
 Delete the encrypted session and unread count from this reader. To revoke access on Telegram, remove this device in Telegram’s Devices menu too.	Delete the encrypted session and unread count from this reader. To revoke access on Telegram, remove this device in Telegram’s Devices menu too.
 Remove local session	Remove local session
-
-Weekend walks	Weekend walks
-The reading room	The reading room
-I saved your place in the book. Look for the pressed leaf on page 47.	I saved your place in the book. Look for the pressed leaf on page 47.
-Did I leave my bookmark at your place?	Did I leave my bookmark at your place?
-The jacarandas are flowering again.	The jacarandas are flowering again.
-Under the trees by the gate?	Under the trees by the gate?
-How about the garden this time?	How about the garden this time?
-Where shall we meet?	Where shall we meet?
-I have your book. I’ll bring it this afternoon.	I have your book. I’ll bring it this afternoon.
-Meet at the trailhead at six? We should catch the sunrise over Windhoek.	Meet at the trailhead at six? We should catch the sunrise over Windhoek.
-The ridge trail is open.	The ridge trail is open.
-I’ll bring coffee for everyone.	I’ll bring coffee for everyone.
-This week’s question\n\nWhich book felt completely different the second time you read it?	This week’s question\n\nWhich book felt completely different the second time you read it?
-Our next meeting is at the library on Saturday at ten.	Our next meeting is at the library on Saturday at ten.
-Found the map! I’ll bring it tomorrow.	Found the map! I’ll bring it tomorrow.
-Do you still have that old trail map?	Do you still have that old trail map?
-Packing list\n\nWater, hat, binoculars, coffee and a spare mug.	Packing list\n\nWater, hat, binoculars, coffee and a spare mug.
-Unknown preview chat	Unknown preview chat

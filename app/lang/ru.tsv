@@ -3,12 +3,8 @@ Back to cancel	Назад для отмены
 Cancel	Отмена
 Your chats, on paper.	Ваши чаты на бумаге.
 Telegram for Xteink	Telegram для Xteink
-Open preview	Открыть демо
-Preview	Демо
-Exit preview	Выйти из демо
 Link with Telegram	Связать с Telegram
 Unlock chats	Открыть чаты
-Unlock code	Код разблокировки
 Settings	Настройки
 Back to chats	К чатам
 Scrolling · Normal	Прокрутка · Обычная
@@ -21,7 +17,6 @@ Test connection	Проверить связь
 LeafGram uses the Telegram API.	LeafGram использует API Telegram.
 Down shows older messages.	Вниз — к старым сообщениям.
 Up shows older messages.	Вверх — к старым сообщениям.
-Preview replies stay here until you exit.	Ответы в демо исчезнут при выходе.
 Standby checks the unread count every ten minutes when enabled.	В режиме ожидания проверка непрочитанных идёт каждые 10 минут.
 
 Private chat	Личный чат
@@ -34,7 +29,6 @@ You	Вы
 {days}d	{days}д
 Disappearing message	Исчезающее сообщение
 Could not load	Ошибка загрузки
-Check Wi-Fi and try again. If your session expired, link this reader again.	Проверьте Wi-Fi и повторите попытку. Если сеанс истёк, привяжите устройство заново.
 QR unavailable	Нет QR-кода
 Open the chat on your phone.	Откройте чат на телефоне.
 Open in Telegram	Открыть в Telegram
@@ -88,43 +82,54 @@ Could not refresh	Сбой обновления
 Could not save update	Не удалось сохранить данные
 {count} unread	Непрочитано {count}
 Last update {time}	Обновлено в {time}
-A sleeping reader needs secure access to its session. This build keeps the key off the reader and refreshes chats when you unlock.	В режиме сна нужен защищённый доступ к сеансу. Ключ не хранится на устройстве. Чаты обновляются при разблокировке.
+Standby needs secure access to the saved session.	В режиме ожидания нужен защищённый доступ к сохранённому сеансу.
 Check lock screen	Проверьте экран блокировки
 Could not clear the saved count. Check storage and try again.	Число не удалено. Проверьте хранилище и повторите попытку.
 
 Checking Telegram…	Проверка Telegram…
 Contacting Telegram over Wi-Fi. No account or messages are needed.	Связь с Telegram по Wi-Fi. Аккаунт и сообщения не нужны.
 Telegram responded	Telegram ответил
-This reader reached Telegram directly and received a matching response. No login was attempted.	Получен верный ответ напрямую от Telegram. Вход не выполнялся.
+Telegram returned a matching response. No login was attempted.	Telegram вернул ожидаемый ответ. Попытки входа не было.
+Telegram replied. This build cannot finish the key exchange.	Telegram ответил. Эта версия не может завершить обмен ключами.
+Secure WebSocket request failed.	Не удалось выполнить запрос по защищённому соединению WebSocket.
 Check the clock	Проверьте часы
 Set the reader’s date and time and try again.	Настройте дату и время на устройстве и повторите попытку.
 Could not connect	Нет подключения
-Check your saved Wi-Fi network and try again.	Проверьте сохранённую сеть Wi-Fi и повторите попытку.
+Telegram request failed	Ошибка запроса к Telegram
+HTTP status {status}	Код состояния HTTP {status}
+The Telegram response was incomplete or invalid.	Ответ Telegram неполный или некорректный.
+The request timed out.	Время ожидания ответа истекло.
+The reader reported no network.	Устройство сообщает об отсутствии сети.
+The reader is busy. Try again.	Устройство занято. Повторите попытку.
+The reader could not complete the HTTPS request.	Устройству не удалось завершить HTTPS-запрос.
 Check the date and time on your reader.	Проверьте дату и время на устройстве.
 No connection	Нет связи
 Retry	Повторить
-Reconnect to Wi-Fi and try again.	Подключитесь к Wi-Fi заново и повторите попытку.
 New messages	Новые сообщения
+
+Sign in	Войти
+Telegram password	Пароль Telegram
+Enter your two-step verification password.	Введите пароль двухэтапной аутентификации.
+Incorrect password. Try again.	Неверный пароль. Попробуйте ещё раз.
+Sign-in unavailable	Вход недоступен
+LeafGram could not start a secure Telegram connection.	Не удалось установить защищённое соединение между LeafGram и Telegram.
+Try again	Повторить
+This build is missing its Telegram app credentials.	В этой версии отсутствуют данные для доступа приложения к API Telegram.
+This reader cannot complete Telegram sign-in.	На этом устройстве невозможно завершить вход в Telegram.
+This reader cannot protect a saved session.	Это устройство не может защитить сохранённый сеанс.
+Signed out	Вы вышли из аккаунта
+Check Telegram Devices and remove this sign-in.	Откройте раздел «Устройства» в Telegram и завершите этот сеанс.
 
 Session expired	Сеанс истёк
 Remove the local session, then link this reader again.	Удалите локальный сеанс и заново привяжите устройство.
-The development reader needs a new transport key for data center {dc}.	Для тестового устройства нужен новый транспортный ключ для центра данных {dc}.
-The private development file is missing from this reader.	На устройстве нет закрытого файла разработки.
 Telegram could not confirm the sign-in. Try again.	Telegram не подтвердил вход. Повторите попытку.
-Check the unlock code and try again. A damaged file also prevents access.	Проверьте код и повторите попытку. Повреждённый файл тоже блокирует доступ.
 Could not link	Сбой привязки
-Check Wi-Fi and try again. If you already scanned a code, check Devices in Telegram.	Проверьте Wi-Fi и повторите попытку. Если код уже отсканирован, проверьте «Устройства» в Telegram.
 Requesting a fresh code…	Запрос нового кода…
-Finish on your computer	Завершите на ПК
-Run tools/confirm on your computer for data center {dc}. Then choose Continue.	На компьютере запустите tools/confirm для центра данных {dc}. Затем нажмите «Продолжить».
 Continue	Продолжить
-Finish setup	Завершить настройку
+Check connection	Проверить подключение
 On your phone, open Telegram.\nGo to Settings, then Devices.\nChoose Link Desktop Device and scan.	Откройте Telegram на телефоне.\nНастройки → Устройства.\nПодключите устройство и сканируйте код.
 
 Session not saved	Сеанс не сохранён
-Revoke the new session under Telegram’s Settings and Devices. Remove any remaining development file.	Завершите новый сеанс в Telegram в разделе «Настройки → Устройства». Удалите оставшийся файл разработки.
-Remove development file	Удалите файл разработки
-Delete leafgram.dev from this reader before opening the saved session.	Перед открытием сеанса удалите leafgram.dev с устройства.
 Could not remove session	Сбой удаления сеанса
 Check reader storage and try again.	Проверьте хранилище и повторите попытку.
 Session removed	Сеанс удалён
@@ -132,22 +137,3 @@ Revoke this reader in Telegram under Settings and Devices.	Отключите у
 Forget this reader?	Забыть устройство?
 Delete the encrypted session and unread count from this reader. To revoke access on Telegram, remove this device in Telegram’s Devices menu too.	С устройства будут удалены зашифрованный сеанс и счётчик непрочитанных. Для отзыва доступа удалите его и в разделе «Устройства» в Telegram.
 Remove local session	Удалить локальный сеанс
-
-Weekend walks	Прогулки в выходные
-The reading room	Читальный зал
-I saved your place in the book. Look for the pressed leaf on page 47.	Страница отмечена. Ищи засушенный листок на странице 47.
-Did I leave my bookmark at your place?	Моя закладка у тебя осталась?
-The jacarandas are flowering again.	Жакаранды снова цветут.
-Under the trees by the gate?	Под деревьями у ворот?
-How about the garden this time?	Может, в этот раз в саду?
-Where shall we meet?	Где встретимся?
-I have your book. I’ll bring it this afternoon.	Твоя книга у меня. Принесу её после обеда.
-Meet at the trailhead at six? We should catch the sunrise over Windhoek.	В шесть у начала тропы? Успеем увидеть рассвет над Виндхуком.
-The ridge trail is open.	Тропа по хребту открыта.
-I’ll bring coffee for everyone.	Принесу кофе на всех.
-This week’s question\n\nWhich book felt completely different the second time you read it?	Вопрос недели\n\nКакая книга при втором прочтении показалась совсем другой?
-Our next meeting is at the library on Saturday at ten.	Следующая встреча в субботу в десять в библиотеке.
-Found the map! I’ll bring it tomorrow.	Карта нашлась! Принесу завтра.
-Do you still have that old trail map?	У тебя ещё есть та старая карта троп?
-Packing list\n\nWater, hat, binoculars, coffee and a spare mug.	Что взять\n\nВода, шляпа, бинокль, кофе и запасная кружка.
-Unknown preview chat	Неизвестный демочат

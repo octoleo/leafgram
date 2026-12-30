@@ -1,9 +1,45 @@
--- Exercise the packaged entry point through two realistic login paths and
--- a restart. Replace only MTProto I/O, the hardware and its secure primitives.
+-- Offline test of the reader UI and Telegram RPC sequence. The release
+-- lacks a native transport-key and SRP proof provider. These test doubles
+-- exercise the provider boundary only and cannot establish a live session.
 local tl = require("luagram.tl")
 local list, add = dofile("tests/support/dialogs.lua")
-local code, key = ("a"):rep(26), ("K"):rep(32)
+local key, hash = ("K"):rep(32), ("f"):rep(32)
 local user = { _ = "user", self = true, id = tl.long("42") }
+local authorization = { _ = "auth.authorization", user = user }
+local success = { _ = "auth.loginTokenSuccess", authorization = authorization }
+local password = "PRIVATE_TEST_PASSWORD"
+local function parameters(id)
+    local unknown = { _ = "passwordKdfAlgoUnknown" }
+    return {
+        _ = "account.password", has_password = true, current_algo = unknown,
+        srp_B = ("B"):rep(256), srp_id = tl.long(id or "8"), new_algo = unknown,
+        new_secure_algo = { _ = "securePasswordKdfAlgoUnknown" }, secure_random = "fixture",
+    }
+end
+
+package.loaded["provider"] = {
+    open = function(ctx, saved, done)
+        assert(ctx.files == nil)
+        assert(saved == (ctx.storage.saved ~= nil))
+        if saved then
+            ctx.reopened = true
+            return done({key = key})
+        end
+        done({key = key, login = {
+            api_id = 123, api_hash = hash, dc = 2,
+            key = function(dc, ready)
+                assert(dc == 2 or dc == 4)
+                ready({api_id = 123, dc = dc, auth_key = string.char(dc):rep(256)})
+            end,
+            proof = function(challenge, entered)
+                assert(entered == password and challenge.srp_id ~= ctx.proved)
+                ctx.proved = challenge.srp_id
+                return { _ = "inputCheckPasswordSRP", srp_id = challenge.srp_id,
+                    A = ("A"):rep(256), M1 = ("M"):rep(32) }
+            end,
+        }})
+    end,
+}
 local pending, active
 package.loaded["luagram.mtproto"] = {new = function(io, session)
     local current = active
@@ -11,6 +47,7 @@ package.loaded["luagram.mtproto"] = {new = function(io, session)
     return {
         call = function(_, bytes, done)
             assert(not pending)
+            assert(not bytes:find(password, 1, true), "cleartext password in an RPC")
             local query = tl.decode(bytes)
             if query._ == "invokeWithLayer" then query = query.query.query end
             pending = {dc = session.dc, query = query, done = done}
@@ -35,16 +72,20 @@ local function answer(kind, value, err, dc)
 end
 
 local function reader()
-    local t = {clock = {}, input = {}, files = {}, storage = {}, device = {model = "x4_classic"},
-        state = {}, fonts = {}, package = {}, hash = {}, crypto = {}, random = {}, qr = {}, tasks = {}}
+    local t = {clock = {}, input = {}, storage = {}, device = {model = "x4_classic"},
+        state = {}, fonts = {}, package = {}, crypto = {}, random = {}, qr = {}, tasks = {}}
     function t:invalidate() end
     function t.clock:now() return {epoch_sec = 100, valid = true} end
     function t.device:keep_awake(ms) t.awake = ms end
     function t.device:display() return {dark = false} end
     function t.package:image() end
     function t.input:text(opts, done)
-        assert(opts.secret)
-        t.submit = function(text) done(t, text) end
+        assert(not t.prompt, "overlapping keyboard prompts")
+        t.prompt = opts
+        t.submit = function(text)
+            t.prompt, t.submit = nil, nil
+            done(t, text)
+        end
     end
     function t:after(delay, fn)
         assert(not self.tasks[delay])
@@ -58,24 +99,6 @@ local function reader()
         timer:cancel()
         timer.fn(self)
     end
-    local raw = {}
-    for _, dc in ipairs({2, 1, 3, 4, 5}) do
-        raw[#raw + 1] = require("luagram.session").encode({
-            api_id = 123, auth_key = string.char(dc):rep(256), dc = dc,
-        })
-    end
-    local plain = table.concat(raw) .. ("f"):rep(32)
-    local transfer = "LGD2" .. ("n"):rep(12) .. ("z"):rep(#plain + 16)
-    function t.files:size() return transfer and #transfer end
-    function t.files:read() return transfer end
-    function t.files:remove()
-        assert(t.verified, "transfer removed before vault readback")
-        transfer = nil
-        return true
-    end
-    function t.hash:sha256(text)
-        return text == "LeafGram unlock v1:" .. code and key or ("x"):rep(32)
-    end
     function t.random:bytes(n) return ("r"):rep(n) end
     function t.storage:exists() return self.saved ~= nil end
     function t.storage:write(_, data)
@@ -85,13 +108,14 @@ local function reader()
     end
     function t.storage:read() return self.saved end
     function t.crypto:aes_gcm_encrypt(k, _, data)
-        assert(k == key)
+        assert(k == key and not data:find(password, 1, true))
+        assert(not data:find(hash, 1, true), "API hash persisted")
         self.saved = data
         return ("c"):rep(#data + 16)
     end
     function t.crypto:aes_gcm_decrypt(k, _, _, aad)
         if k ~= key then return nil end
-        if aad == "LeafGram developer LGD2" then return plain end
+        assert(aad == "LeafGram session LGS1")
         t.verified = true
         return self.saved
     end
@@ -104,7 +128,10 @@ local function reader()
     end
     local function noop() end
     local g = {clear = noop, line = noop, polyline = noop, image = noop, circle = noop, rect = noop}
-    function g:text_box(_, _, _, _, text) t.drawn[text] = true end
+    function g:text_box(_, _, _, _, text)
+        assert(not text:find(password, 1, true))
+        t.drawn[text] = true
+    end
     function t:see(text)
         self.drawn = {}
         on_draw(self, g)
@@ -117,9 +144,9 @@ end
 local function scan()
     local t = reader()
     on_load(t)
-    t:see("Link with Telegram")
+    t:see("Sign in")
     t:press()
-    t.submit(code)
+    assert(not t.prompt and pending.query.api_id == 123 and pending.query.api_hash == hash)
     assert(t.awake == 300000)
     answer("auth.exportLoginToken", { _ = "auth.loginToken", expires = 125, token = "abc" }, nil, 2)
     t:see("Link with Telegram")
@@ -130,10 +157,18 @@ local function scan()
 end
 
 local function linked(t, dc)
-    assert(t.awake == 0 and not t.files:size() and not next(t.state))
+    assert(t.awake == 0 and not next(t.state) and not t.prompt)
+    assert(t.verified and t.storage.saved:sub(1, 4) == "LGS1")
     local page = list()
     add(page, 1, 95)
     answer("messages.getDialogs", page, nil, dc)
+    t:see("Person 1")
+    t:press("up")
+    t:press()
+    t:see("Settings")
+    t:press()
+    assert(t.state.reverseScroll)
+    t:press("back")
     t:see("Person 1")
     -- A new chat arrives on the foreground timer, with no tap or menu.
     t:tick(12000)
@@ -145,7 +180,7 @@ local function linked(t, dc)
     on_load(t)
     t:see("Unlock chats")
     t:press()
-    t.submit(code)
+    assert(t.reopened and not t.prompt)
     answer("messages.getDialogs", page, nil, dc)
     t:see("Person 2")
     t:tick(12000)
@@ -155,33 +190,82 @@ local function linked(t, dc)
     on_leave(t)
 end
 
+local function challenge(migrate)
+    local t = scan()
+    if migrate then
+        answer("auth.exportLoginToken", { _ = "auth.loginTokenMigrateTo", dc_id = 4, token = "new" }, nil, 2)
+        assert(pending.query.token == "new")
+        answer("auth.importLoginToken", nil, "SESSION_PASSWORD_NEEDED", 4)
+    else
+        answer("auth.exportLoginToken", nil, "SESSION_PASSWORD_NEEDED", 2)
+    end
+    assert(t.prompt.title == "Telegram password" and t.prompt.secret == true)
+    assert(not pending and not t.storage.saved and not t.proved and not next(t.tasks))
+    return t
+end
+
+local function submit(t, dc, challenge_id)
+    local previous = t.proved
+    t.submit(password)
+    assert(t.proved == previous and not t.prompt)
+    local params = parameters(challenge_id)
+    answer("account.getPassword", params, nil, dc)
+    local check = pending.query.password
+    assert(t.proved == params.srp_id and check._ == "inputCheckPasswordSRP" and check.srp_id == t.proved)
+    assert(check.A == ("A"):rep(256) and check.M1 == ("M"):rep(32))
+    assert(not t.storage.saved and not next(t.state))
+end
+
+-- A regular scan opens Chats directly without any text prompt.
 local t = scan()
-local success = { _ = "auth.loginTokenSuccess", authorization = { _ = "auth.authorization", user = user } }
 answer("auth.exportLoginToken", success, nil, 2)
+assert(not t.proved)
 linked(t, 2)
 
-t = scan()
-answer("auth.exportLoginToken", { _ = "auth.loginTokenMigrateTo", dc_id = 4, token = "new" }, nil, 2)
-answer("auth.importLoginToken", nil, "SESSION_PASSWORD_NEEDED", 4)
-t:see("Finish on your computer")
-assert(not pending and not next(t.tasks) and t.state.pending_link.dc == 4)
-on_leave(t)
-on_load(t)
-t:press()
-t.submit(code)
-t:see("Finish on your computer")
-assert(not pending)
-t:press()
-answer("users.getUsers", nil, "AUTH_KEY_UNREGISTERED", 4)
-t:see("Finish on your computer")
-t:press()
-answer("users.getUsers", {user}, nil, 4)
+-- Two-step verification stays on the reader, including on the migrated DC.
+t = challenge(true)
+submit(t, 4)
+answer("auth.checkPassword", nil, "PASSWORD_HASH_INVALID", 4)
+assert(t.prompt.secret and not pending and not t.storage.saved)
+submit(t, 4, "9")
+answer("auth.checkPassword", authorization, nil, 4)
 linked(t, 4)
+
+-- A cancelled challenge must never request a proof or leave a timer running.
+t = challenge(false)
+t.submit(nil)
+assert(not pending and not t.proved and not t.storage.saved and not next(t.tasks))
+on_leave(t)
+
+-- A delayed challenge after the app closes must not generate or submit a proof.
+t = challenge(false)
+t.submit(password)
+on_leave(t)
+answer("account.getPassword", parameters(), nil, 2)
+assert(not pending and not t.proved and not t.storage.saved and not next(t.tasks))
+
+-- Refuse an authorization for a user other than self after either path.
+local invalid = { _ = "auth.authorization", user = { _ = "user", id = tl.long("57") } }
+local function refused(t)
+    t:see("Could not link")
+    assert(not pending and not t.verified and not t.storage.saved and not next(t.tasks))
+    assert(not t.drawn["Chats"] and not next(t.state))
+    on_leave(t)
+end
+
+t = scan()
+answer("auth.exportLoginToken", { _ = "auth.loginTokenSuccess", authorization = invalid }, nil, 2)
+refused(t)
+
+t = challenge(false)
+submit(t, 2)
+answer("auth.checkPassword", invalid, nil, 2)
+refused(t)
 
 t = scan()
 t.storage.full = true
 answer("auth.exportLoginToken", success, nil, 2)
 t:see("Session not saved")
-assert(t.files:size() and not t.storage.saved and not pending)
+assert(not t.storage.saved and not pending)
 on_leave(t)
-print("Reader QR with and without two-step verification, resume, live refresh, revocation and full storage passed")
+print("Offline reader QR and password flow, identity checks, restart, refresh, revocation and full storage passed")
