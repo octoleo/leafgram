@@ -208,7 +208,7 @@ function M.start(ctx, registration, notify)
         session, accepted = key, false
         adapter.salt = function(salt) key.salt = salt end
         client = require("luagram.client").new(adapter, key, {
-            device = "LeafGram", system = "XTApp",
+            device = "LeafGram", system = "XTApp", version = require("app_version"),
             on_update = function(update) accepted = accepted or scanned(update) end,
         })
         return client:auth(registration.api_hash)

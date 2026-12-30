@@ -61,7 +61,7 @@ local function open(session, linked_client)
         end)
     end
     local client = linked_client or require("luagram.client").new(io, session, {
-        device = "LeafGram / " .. ctx.device.model, system = "XTApp", version = "0.1.0",
+        device = "LeafGram / " .. ctx.device.model, system = "XTApp", version = require("app_version"),
     })
     receiver = require("receive").new(ctx, ui, function()
         cancel()
@@ -242,6 +242,7 @@ end
 
 function on_load(context)
     ctx = context
+    if provider.prepare then provider.prepare(ctx) end
     require("i18n").init(ctx)
     ui = require("screen").new(ctx)
     home()

@@ -2,11 +2,11 @@
 
 # LeafGram
 
-**Your chats, on paper.** Telegram for Xteink, built with [LuaGram](https://github.com/octoleo/luagram/tree/e6e31dd7bf17b8bea240eaee1e44bd32b98b08b0).
+**Your chats, on paper.** Telegram for Xteink, built with [LuaGram](https://github.com/octoleo/luagram/tree/a169c0ef6f69f310e1260d11f75656117d81afe0).
 
 ## Private Studio preview
 
-In the private [Studio](https://inkapp.xteink.com/studio) preview, the publisher adds one local registration file to the simulator’s **Card folder**. The [offline setup page](tools/LeafGram-Setup.html) generates that file. See the [preview guide](docs/reader.md) for instructions and the plain-text format.
+The private [Studio](https://inkapp.xteink.com/studio) build can receive its publisher registration from [GitHub Actions](docs/development.md#encrypted-github-build). On an enrolled simulator the reader opens straight to **Sign in**. The [preview guide](docs/reader.md) also covers one-time file import for developers.
 
 Choose **Sign in** on the reader and scan the QR code from **Telegram → Settings → Devices → Link Desktop Device**. If Telegram requests two-step verification, enter the password on the reader. Each reader negotiates its own session with Telegram.
 

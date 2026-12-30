@@ -3,6 +3,14 @@
 local M = {}
 local filename, limit = "leafgram.txt", 1024
 local cached
+-- The private build embeds only authenticated ciphertext. An empty string
+-- allows initial enrollment and the developer's one-time file import.
+local envelope = ""
+
+function M.prepare(ctx)
+    if ctx.lock or not ctx.storage or not ctx.storage.read then return end
+    return require("studio_key").prepare(ctx)
+end
 
 local function parse(text, saved)
     local fields = {}
@@ -38,6 +46,12 @@ end
 
 function M.open(ctx, saved, done)
     if ctx.lock then return done(nil, "inactive") end
+    if envelope ~= "" then
+        local text = require("studio_key").open(ctx, envelope)
+        if not text then return done(nil, "preview_recipient") end
+        local access, reason = parse(text, saved)
+        return done(access, reason)
+    end
     if not ctx.files then return done(nil, "preview_read") end
     local size, err = ctx.files:size(filename)
     if not size then
@@ -60,6 +74,7 @@ end
 
 -- English-only publisher guidance. No path or submitted value is echoed.
 local guidance = {
+    preview_recipient = "This private build could not be opened by this simulator. Rebuild it for this preview.",
     preview_missing = "Add leafgram.txt in Studio’s Card folder, then choose Sign in again.",
     preview_unlock = "Add your original leafgram.txt in Studio’s Card folder to unlock chats.",
     preview_format = "Check leafgram.txt. Use a numeric app ID and a 32-character hexadecimal app hash. Replace the file and try again.",

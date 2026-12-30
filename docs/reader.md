@@ -4,7 +4,11 @@
 
 The reader creates its own [MTProto key](https://core.telegram.org/mtproto/auth_key) on each production data center. The publisher supplies an app registration. Every account gets its own authorization. No user session, phone number or Telegram password belongs in the project.
 
-### Private Studio build
+### Encrypted Studio build
+
+Use the [private GitHub workflow](development.md#encrypted-github-build) to provision a specific simulator. The installed preview opens the encrypted registration in app memory. Choose **Sign in** and follow the phone instructions below. When a separate vault key was included, choose **Unlock chats** on later visits. The simulator does not need the text file, a desktop app, or a Telegram account session from GitHub.
+
+### Developer file import
 
 1. Download [LeafGram-Setup.html](../tools/LeafGram-Setup.html) and open it locally in your browser. It runs offline. Paste the publisher’s Telegram API ID and API hash and choose **Download leafgram.txt**. Leave **Include a new session key** checked for encrypted session restore. Each download with that option checked generates a new random key.
 2. Keep the original file private. In Studio, choose the gear next to **Running**, then **Card folder → Add files**. Select the file named exactly `leafgram.txt`. If the browser added a number to the filename, rename it first.

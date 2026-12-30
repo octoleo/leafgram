@@ -36,10 +36,24 @@ for locale in zh zh-TW en ja ko ru de es fr it nl pl cs sv pt th id vi; do
     copy_file "app/lang/$locale.tsv" "lang/$locale.tsv"
 done
 copy_file app/manifest.json manifest.json
+version=$(sed -n 's/^ *"version": *"\([0-9][0-9.]*\)",* *$/\1/p' "$stage/manifest.json")
+[[ $version =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Invalid app version" >&2; exit 1; }
+printf 'return "%s"\n' "$version" > "$stage/app_version.lua"
 if [[ ${LEAFGRAM_STUDIO_INPUT:-0} == 1 ]]; then
     # Omitting the declaration file clears Studio's old modal on sync.
     copy_file tools/studio-input.lua provider.lua
+    copy_file tools/studio-key.lua studio_key.lua
+    if [[ -n ${LEAFGRAM_SEALED_FILE:-} ]]; then
+        [[ -f $LEAFGRAM_SEALED_FILE && ! -L $LEAFGRAM_SEALED_FILE ]]
+        size=$(stat -c %s "$LEAFGRAM_SEALED_FILE")
+        (( size >= 120 && size <= 8192 && size % 2 == 0 ))
+        envelope=$(<"$LEAFGRAM_SEALED_FILE")
+        [[ ${#envelope} == "$size" && $envelope =~ ^[0-9a-f]+$ ]]
+        sed -i "s/^local envelope = \"\"$/local envelope = \"$envelope\"/" "$stage/provider.lua"
+        grep -qxF "local envelope = \"$envelope\"" "$stage/provider.lua"
+    fi
 else
+    [[ -z ${LEAFGRAM_SEALED_FILE:-} ]] || { echo "Select the private preview build." >&2; exit 2; }
     copy_file docs/studio.configuration.json docs/studio.configuration.json
 fi
 copy_file app/assets/app_icon_s.png assets/app_icon_s.png

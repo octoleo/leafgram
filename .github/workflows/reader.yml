@@ -20,7 +20,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: octoleo/luagram
-          ref: e6e31dd7bf17b8bea240eaee1e44bd32b98b08b0
+          ref: a169c0ef6f69f310e1260d11f75656117d81afe0
           path: .tools/luagram
           persist-credentials: false
       - name: Fetch Lua 5.5.0
@@ -42,9 +42,73 @@ jobs:
           "$RUNNER_TEMP/lua" -e 'assert(math.maxinteger == 2147483647 and string.packsize("n") == 4)'
       - name: Test the LeafGram reader package
         run: LUA="$RUNNER_TEMP/lua" LUAGRAM_ROOT=.tools/luagram bash tools/check
+      - name: Test encrypted Studio provisioning without credentials
+        run: |
+          node tests/seal-studio.mjs
+          LUA="$RUNNER_TEMP/lua" LUAGRAM_ROOT=.tools/luagram bash tests/private-preview.sh
       - name: Upload public Studio source
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: leafgram-studio-source
           path: dist/leafgram/
+          if-no-files-found: error
+
+  preview:
+    name: Encrypt the private publisher build for Studio
+    needs: reader
+    if: github.repository == 'octoleo/leafgram' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: leafgram-studio
+    steps:
+      - name: Check for an enrolled preview
+        id: recipient
+        env:
+          PUBLIC_KEY: ${{ vars.LEAFGRAM_STUDIO_PUBLIC_KEY }}
+        run: |
+          if [[ -z $PUBLIC_KEY && $GITHUB_EVENT_NAME == push ]]; then
+            echo "Private preview skipped. Set LEAFGRAM_STUDIO_PUBLIC_KEY in leafgram-studio." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          [[ $PUBLIC_KEY =~ ^[a-f0-9]{64}$ ]] || { echo "Set LEAFGRAM_STUDIO_PUBLIC_KEY in leafgram-studio."; exit 1; }
+          echo "enrolled=true" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: steps.recipient.outputs.enrolled == 'true'
+        with:
+          persist-credentials: false
+      - name: Fetch the tested LuaGram checkout
+        if: steps.recipient.outputs.enrolled == 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: octoleo/luagram
+          ref: a169c0ef6f69f310e1260d11f75656117d81afe0
+          path: .tools/luagram
+          persist-credentials: false
+      - name: Encrypt only the publisher registration and optional preview key
+        if: steps.recipient.outputs.enrolled == 'true'
+        env:
+          LEAFGRAM_STUDIO_PUBLIC_KEY: ${{ vars.LEAFGRAM_STUDIO_PUBLIC_KEY }}
+          LEAFGRAM_API_ID: ${{ secrets.LEAFGRAM_API_ID }}
+          LEAFGRAM_API_HASH: ${{ secrets.LEAFGRAM_API_HASH }}
+          LEAFGRAM_VAULT_KEY: ${{ secrets.LEAFGRAM_VAULT_KEY }}
+        run: |
+          ulimit -c 0
+          node tools/seal-studio.mjs "$RUNNER_TEMP/leafgram.sealed"
+      - name: Stage and validate the encrypted preview
+        if: steps.recipient.outputs.enrolled == 'true'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y lua5.4
+          LEAFGRAM_STUDIO_INPUT=1 LEAFGRAM_SEALED_FILE="$RUNNER_TEMP/leafgram.sealed" \
+            LUA=lua5.4 LUAGRAM_ROOT=.tools/luagram bash tools/bundle
+          test ! -e dist/leafgram/docs/studio.configuration.json
+          lua5.4 -e 'assert(loadfile("dist/leafgram/provider.lua", "t"))'
+          sha256sum dist/leafgram/provider.lua >> "$GITHUB_STEP_SUMMARY"
+      - name: Keep only the encrypted Studio source for one day
+        if: steps.recipient.outputs.enrolled == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: leafgram-studio-encrypted
+          path: dist/leafgram/
+          retention-days: 1
           if-no-files-found: error
