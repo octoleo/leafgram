@@ -129,7 +129,6 @@ Forget this reader?	Quên máy đọc này?
 Delete the encrypted session and unread count from this reader. To revoke access on Telegram, remove this device in Telegram’s Devices menu too.	Xóa phiên mã hóa và số tin chưa đọc trên máy này. Để thu hồi quyền truy cập, hãy gỡ máy khỏi mục Thiết bị trong Telegram.
 Remove local session	Xóa phiên cục bộ
 Checking password…	Đang kiểm tra mật khẩu…
-Session only · sign in again after closing	Chỉ phiên này · đăng nhập lại sau khi đóng
 Reactions	Cảm xúc
 Reaction unavailable	Không thể dùng cảm xúc này
 Select again to remove	Chọn lại để gỡ
@@ -232,8 +231,6 @@ Set a PIN?	Đặt mã PIN?
 A PIN protects chats on this reader only. It is separate from your Telegram password.	Mã PIN chỉ bảo vệ cuộc trò chuyện trên máy đọc này và tách biệt với mật khẩu Telegram.
 No, exit without a PIN	Thoát không đặt mã PIN
 Exit	Thoát
-Reader activation	Kích hoạt máy đọc
-Scan this public key with your phone camera and send it to the publisher of this private build.	Dùng camera điện thoại quét khóa công khai này rồi gửi cho nhà phát hành phiên bản riêng này.
 Open Papergram	Mở Papergram
 Latest message	Tin nhắn mới nhất
 Widget previews	Xem trước trên tiện ích

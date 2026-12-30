@@ -1,9 +1,9 @@
--- A private installation owns one device identity across app updates.
--- ctx.storage isolates the private key from other apps and card transfers.
+-- Publisher tools only. No reader uses the publisher's build key.
+-- This context cannot open envelopes used for older private previews.
 local M = {}
 local private_file = "studio-x25519.key"
 local public_file = "papergram-public.txt"
-local context = "Papergram Studio v1"
+local context = "Papergram distribution v1"
 local zero = ("\0"):rep(32)
 
 local function valid_key(key)
@@ -32,8 +32,7 @@ local function keypair(ctx, create)
     return private, public
 end
 
--- Always derive activation data from app-private storage. A stale or
--- replaced Card folder export must never redirect a publisher build.
+-- Initial setup of a publisher workspace is independent of app installation.
 function M.public(ctx)
     if ctx.lock then return nil, "inactive" end
     local private, public = keypair(ctx, true)

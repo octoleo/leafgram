@@ -129,7 +129,6 @@ Forget this reader?	この端末を削除しますか？
 Delete the encrypted session and unread count from this reader. To revoke access on Telegram, remove this device in Telegram’s Devices menu too.	端末の暗号化セッションと未読数を削除します。アクセスを取り消すには Telegram の「デバイス」からも削除してください。
 Remove local session	端末のセッションを削除
 Checking password…	パスワードを確認中…
-Session only · sign in again after closing	今回のみ · 閉じると再ログインが必要です
 Reactions	リアクション
 Reaction unavailable	このリアクションは利用できません
 Select again to remove	もう一度選ぶと取り消せます
@@ -232,8 +231,6 @@ Set a PIN?	PIN を設定しますか？
 A PIN protects chats on this reader only. It is separate from your Telegram password.	PIN はこの端末のチャットのみを保護します。Telegram のパスワードとは別です。
 No, exit without a PIN	PIN なしで閉じる
 Exit	閉じる
-Reader activation	リーダーの有効化
-Scan this public key with your phone camera and send it to the publisher of this private build.	スマホのカメラでこの公開鍵を読み取り、この非公開版の配布元に送ってください。
 Open Papergram	Papergram を開く
 Latest message	最新のメッセージ
 Widget previews	ウィジェットのプレビュー

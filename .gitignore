@@ -4,6 +4,8 @@
 __pycache__/
 .env*
 papergram.txt
+app_registration.lua
+*.sealed
 *.dev
 *.lgs
 *.gpg

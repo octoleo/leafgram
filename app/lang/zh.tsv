@@ -129,7 +129,6 @@ Forget this reader?	忘记此阅读器？
 Delete the encrypted session and unread count from this reader. To revoke access on Telegram, remove this device in Telegram’s Devices menu too.	删除此阅读器上的加密会话和未读数。要撤销访问权限，还需在 Telegram 的设备列表中移除此设备。
 Remove local session	删除本地会话
 Checking password…	正在验证密码…
-Session only · sign in again after closing	仅限本次使用 · 关闭后需重新登录
 Reactions	表情回应
 Reaction unavailable	无法使用此表情回应
 Select again to remove	再次选择即可移除
@@ -232,8 +231,6 @@ Set a PIN?	设置 PIN 码？
 A PIN protects chats on this reader only. It is separate from your Telegram password.	PIN 码仅保护此阅读器上的聊天，与 Telegram 密码无关。
 No, exit without a PIN	不设置，直接退出
 Exit	退出
-Reader activation	激活阅读器
-Scan this public key with your phone camera and send it to the publisher of this private build.	用手机相机扫描此公钥，并将公钥发送给此非公开版本的发布者。
 Open Papergram	打开 Papergram
 Latest message	最新消息
 Widget previews	小组件预览

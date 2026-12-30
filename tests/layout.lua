@@ -8,6 +8,8 @@ local profiles = {
     {width = 552, height = 768, keyboard = 394},
     {width = 758, height = 1024, keyboard = 400},
     {width = 758, height = 1024, keyboard = 630},
+    {width = 688, height = 1144, keyboard = 480},
+    {width = 688, height = 1144, keyboard = 0, keys = true},
     {width = 1080, height = 1440, keyboard = 645, occlusion = {left = 11, top = 20, right = 23, bottom = 29}},
 }
 

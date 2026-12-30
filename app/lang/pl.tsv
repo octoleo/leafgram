@@ -129,7 +129,6 @@ Forget this reader?	Zapomnieć czytnik?
 Delete the encrypted session and unread count from this reader. To revoke access on Telegram, remove this device in Telegram’s Devices menu too.	Usuniesz z czytnika zaszyfrowaną sesję i licznik nieprzeczytanych. Aby odebrać dostęp, usuń też czytnik w sekcji Urządzenia w Telegramie.
 Remove local session	Usuń lokalną sesję
 Checking password…	Sprawdzanie hasła…
-Session only · sign in again after closing	Tylko ta sesja · po zamknięciu zaloguj się ponownie
 Reactions	Reakcje
 Reaction unavailable	Reakcja niedostępna
 Select again to remove	Wybierz ponownie, aby usunąć
@@ -232,8 +231,6 @@ Set a PIN?	Ustawić PIN?
 A PIN protects chats on this reader only. It is separate from your Telegram password.	PIN chroni czaty tylko na tym czytniku. Jest niezależny od hasła do Telegrama.
 No, exit without a PIN	Nie, zamknij bez PIN-u
 Exit	Zamknij
-Reader activation	Aktywacja czytnika
-Scan this public key with your phone camera and send it to the publisher of this private build.	Zeskanuj ten klucz publiczny aparatem telefonu i wyślij go wydawcy tej prywatnej wersji.
 Open Papergram	Otwórz Papergram
 Latest message	Ostatnia wiadomość
 Widget previews	Podgląd w widżecie

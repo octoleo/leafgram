@@ -1,47 +1,22 @@
 # Papergram on Xteink
 
-## Private publisher preview
+## Sign in with Telegram
 
-The reader creates its own [MTProto key](https://core.telegram.org/mtproto/auth_key) on each production data center. The publisher supplies an app registration. Every account gets its own authorization. No user session, phone number or Telegram password belongs in the project.
+The standalone Xteink package and the Studio simulator use the same sign-in flow. Papergram targets X4 Pro, X4 Classic, NEO, X6 and X4 Ultra. Physical device testing is still pending.
 
-### Encrypted Studio build
+1. Connect to Wi-Fi, open Papergram and choose **Sign in**. Papergram requests a [login QR code](https://core.telegram.org/api/qr-login) from Telegram.
+2. On a phone already signed in to Telegram, open **Telegram → Settings → Devices → Link Desktop Device**. Scan the code on the reader with Telegram. Keep the QR image private.
+3. If Telegram requests your [two-step verification password](https://core.telegram.org/api/srp), enter it on the reader. Otherwise your inbox opens after approval. Papergram never asks you to create an app PIN during sign-in.
 
-The [private GitHub workflow](development.md#encrypted-github-build) seals the publisher registration separately for the simulator and an optional hardware reader. Each installation keeps its own private key and Telegram session. A sealed build never imports credentials from the card.
+The masked password field uses XTApp’s English keyboard and accepts up to 256 bytes. The client calculates an SRP proof on the reader. The 100,000 rounds of computation can take time. Cancelling discards the current attempt.
 
-On a new reader, choose **Sign in**. If **Reader activation** appears, scan it with your phone camera. This QR contains only the reader’s public key, 64 lowercase hexadecimal characters. Send that value to the publisher for [private enrollment](development.md#enroll-a-private-reader). Install the updated build on the same reader without clearing app data, then choose **Sign in** again. Scan the subsequent Telegram login QR inside Telegram.
+On your next visit, Papergram opens and refreshes the inbox automatically. If you have enabled an [app PIN](#app-pin), choose **Unlock** and enter it first.
 
-If the build includes a vault key, reopening Papergram loads the saved session and refreshes the inbox immediately. With an app PIN, choose **Unlock** first. A session without a vault key lasts only until you close the app.
+### What the package contains
 
-### Developer file import
+The only credentials shared across installations are the publisher’s Telegram app ID and API hash. They identify Papergram to Telegram. You never need to supply developer credentials, send a key to the publisher or use a separate service. Each reader creates its own [MTProto authorization key](https://core.telegram.org/mtproto/auth_key) for each production data center it uses and links its own Telegram session.
 
-This alternative is available only in the unsealed private Studio template.
-
-1. Download [Papergram-Setup.html](../tools/Papergram-Setup.html) and open it locally in your browser. It runs offline. Paste the publisher’s Telegram API ID and API hash and choose **Download papergram.txt**. Leave **Include a new session key** checked for encrypted session restore. Each download with that option checked generates a new random key.
-2. Keep the original file private. In Studio, choose the gear next to **Running**, then **Card folder → Add files**. Select the file named exactly `papergram.txt`. If the browser added a number to the filename, rename it first.
-3. Press **Sign in** on the reader. Papergram validates the file and removes the imported copy from the simulated card before contacting Telegram. It keeps the registration in memory for retries until authorization, a rejected registration or exit. Replace or remove invalid files yourself.
-4. To resume after closing, add the **same file** before reopening the app. If you set an app PIN, choose **Unlock**. Only the session key is needed for restoring the session. A blank key makes the session temporary.
-
-The file contains plaintext secrets. The simulated card is accessible to an authorized Studio connection. Use a private browser session with trusted access only. Never put this file in the editor, project assets, a Git checkout, chat or a public package. Never include a Telegram password or session. Losing the key requires revoking the reader in Telegram and signing in again.
-
-Alternatively save this as UTF-8 plain text, with the values after the equals signs and no quotation marks.
-
-```ini
-PAPERGRAM_API_ID=
-PAPERGRAM_API_HASH=
-PAPERGRAM_VAULT_KEY=
-```
-
-Use a positive decimal ID, a 32-character hexadecimal hash, and optionally a separate random key of 64 hexadecimal characters.
-
-### Standard development bundle
-
-The standard build uses Studio’s preview configuration instead. Values are injected into the preview copy and can be extracted from a filled package. Never distribute a configured preview.
-
-### Link your account
-
-Choose **Sign in** and let the reader request a [Telegram QR](https://core.telegram.org/api/qr-login). On an already signed-in phone, choose **Telegram → Settings → Devices → Link Desktop Device** and scan the reader. Never share the QR image. If Telegram requires [two-step verification](https://core.telegram.org/api/srp), use the reader’s masked keyboard. The client submits an SRP proof. XTApp's secret input uses the English keyboard and has a 256-byte limit. The portable 100,000-round calculation can take time. Cancelling discards the current attempt.
-
-These enrollment steps are for private development. Never distribute the enrolled package as a general release.
+Anyone who obtains the package can recover the app ID and API hash and use them to identify another client as Papergram. The registration alone cannot open your account. The package contains no user session, password or local encryption key.
 
 ## Connecting to production
 
@@ -51,7 +26,9 @@ Papergram selects [Telegram’s production endpoints](https://core.telegram.org/
 
 ## Session storage and standby
 
-The saved session uses AES-256-GCM with a fresh nonce for each write. The enrolled installation opens its publisher envelope with its private key. Papergram keeps conversations, drafts and photos in memory. If you enable [widget previews](#dynamic-desk), Xteink also saves a short excerpt outside the vault. Anyone who controls the device or its running code could use the session.
+On first sign-in, each installation generates a random 32-byte key. Papergram encrypts the saved session with AES-256-GCM and a fresh nonce for every write. XTApp stores the key and the encrypted session in separate app-private files on the same reader. This storage has no hardware keystore protection. Anyone who obtains both files can recover the session. If you lose the reader, end its session in **Telegram → Settings → Devices** on your phone.
+
+Papergram keeps conversations, drafts and photos in memory. If you enable [widget previews](#dynamic-desk), Xteink also saves a short excerpt outside the vault. Anyone who controls the device or its running code could use the session.
 
 ### App PIN
 
@@ -59,13 +36,13 @@ With no app PIN, **Back** from the inbox closes Papergram immediately. Anyone us
 
 In a saved session, open **Settings → App PIN**, choose 4 to 12 digits and enter them twice. Leading zeros count. The eye shows or hides the current entry. **Settings → Lock Papergram** closes the inbox and disconnects. After locking or reopening Papergram, select **Unlock** and enter the PIN. Changing or removing it requires the current PIN.
 
-The PIN protects the foreground interface. The vault stores a salted verifier inside the encrypted session. Telegram two-step verification and the session encryption key remain independent. The third incorrect attempt starts a five-second delay. Further failures double it up to five minutes. The delay survives reopening the app. A forgotten PIN requires clearing the app’s private data, re-enrolling the device and signing in again. Revoke the previous session in Telegram’s **Settings → Devices**.
+The PIN protects the foreground interface. The vault stores a salted verifier inside the encrypted session. Telegram two-step verification and the session encryption key remain independent. The third incorrect attempt starts a five-second delay. Further failures double it up to five minutes. The delay survives reopening the app. A forgotten PIN requires clearing the app’s private data and signing in again. Revoke the previous session in Telegram’s **Settings → Devices**.
 
 ### Standby
 
 The separate lock-screen process can still open the encrypted session to refresh the unread count while the app is locked. The lock screen only displays counts and times.
 
-On a timer-capable reader with a sealed session, the inbox requests the system lock-screen confirmation once. Accept it to start standby. Declining or switching **Settings → Standby** off preserves the choice across restarts. To enable it later, use that switch and approve the system prompt. If another app becomes the lock screen, Papergram does not reclaim it automatically. Sessions held only in memory, manual card imports and public template builds lack unattended key access.
+On a timer-capable reader with a saved session, the inbox requests the system lock-screen confirmation once. Accept it to start standby. Declining or switching **Settings → Standby** off preserves the choice across restarts. To enable it later, use that switch and approve the system prompt. If another app becomes the lock screen, Papergram does not reclaim it automatically.
 
 On eligible wakes the scheduler requests a count over HTTPS at most once per ten minutes. Network errors increase the delay. The host may skip a wake when Wi-Fi or power is unavailable. See the [XTApp contract](https://github.com/linchuanXu/xtapp-studio-mcp-intl/blob/main/knowledge/index.json), sections 9, 15 and 26.
 
@@ -88,7 +65,7 @@ The header uses the signed-in Telegram peer. If the dialog response omits it, on
 
 ## Live checks before release
 
-1. Start with a clean install and verify the reader creates a new key, renews expired QR codes and handles a data center change. Use dedicated accounts with and without two-step verification. Confirm the correct account opens.
+1. Install the same package on two fresh readers. Verify that each creates a distinct session key and that **Sign in** goes straight to Telegram’s login QR. Check that the reader renews expired QR codes and handles a data center change. Use dedicated accounts with and without two-step verification. Confirm the correct account opens.
 2. Verify recent chats against a second Telegram client. Send and receive a reply, check read status, interrupt a send and reconnect. Confirm restart restores the session and revocation stops further access.
 3. Exercise each device with its own controls. Verify saved Wi-Fi reconnects with standby off, then test timer wakes, backoff and opt-out with standby enabled. Measure memory use, response time and battery drain.
 4. Check all three Dynamic Desk sizes. Verify a partial count, preview consent, sensitive-content filtering and preview removal after enabling a PIN.

@@ -69,22 +69,6 @@ local function unavailable(message)
 end
 
 local function login_error(err)
-    -- Only the publisher's private build requires enrollment. The QR
-    -- represents this installation's public key, never a Telegram session.
-    if err == "preview_recipient" and provider.public_key and not vault.exists(ctx) then
-        local key = provider.public_key(ctx)
-        if type(key) == "string" and #key == 64 and key:match("^[a-f0-9]+$") then
-            local code = ctx.qr and ctx.qr:encode(key, {size = 272})
-            if code then
-                return ui:show({title = tr("Reader activation"), qr = code, back = home,
-                    body = tr("Scan this public key with your phone camera and send it to the publisher of this private build."),
-                    actions = {{text = tr("Back"), run = home}}})
-            end
-        end
-    end
-    local message = provider.guidance and provider.guidance(err)
-    if message then return unavailable(message) end
-    if err == "setup_required" and provider.reset then provider.reset() end
     if err == "cancelled" then return home() end
     if err == "setup_required" then return unavailable(tr("This build is missing its Telegram app credentials.")) end
     if err == "invalid_key" then return unavailable(tr("This reader cannot protect a saved session.")) end
@@ -153,7 +137,6 @@ function link()
                 local ok, code = pcall(xtapp.new(ctx).qr, value.url, 312)
                 if ok and code then
                     ui:show({title = tr("Link with Telegram"), qr = code, back = home,
-                        hint = not access.key and tr("Session only · sign in again after closing") or nil,
                         body = tr("On your phone, open Telegram.\nGo to Settings, then Devices.\nChoose Link Desktop Device and scan."),
                         actions = {{text = tr("Cancel"), run = home}}})
                     return
@@ -163,8 +146,6 @@ function link()
             end
             finished, flow = true, nil
             if status ~= "authorized" then return login_error(value) end
-            if provider.reset then provider.reset() end
-            if not access.key then return open(value, detail) end
             -- Verify the saved bytes before fetching personal data.
             local saved_session = vault.seal(ctx, value, access.key) and vault.load(ctx, access.key)
             if not saved_session or saved_session.auth_key ~= value.auth_key or saved_session.dc ~= value.dc
@@ -207,7 +188,6 @@ function forget(back)
             return info(tr("Could not remove session"), tr("Check reader storage and try again."), back)
         end
         cancel()
-        if provider.reset then provider.reset() end
         info(tr("Session removed"), tr("Revoke this reader in Telegram under Settings and Devices."))
     end
     ui:show({title = tr("Forget this reader?"), back = back,
@@ -282,7 +262,6 @@ end
 
 function on_load(context)
     ctx = context
-    if provider.prepare then provider.prepare(ctx) end
     require("i18n").init(ctx)
     require("emoji").init(ctx)
     ui = require("screen").new(ctx)
@@ -332,7 +311,6 @@ function on_resume()
 end
 
 function on_leave()
-    if provider.reset then provider.reset() end
     cancel()
     ui:close()
 end

@@ -129,7 +129,6 @@ Forget this reader?	Glöm läsplattan?
 Delete the encrypted session and unread count from this reader. To revoke access on Telegram, remove this device in Telegram’s Devices menu too.	Den krypterade sessionen och antalet olästa tas bort här. För att återkalla åtkomsten, ta också bort läsplattan under Enheter i Telegram.
 Remove local session	Ta bort lokal session
 Checking password…	Kontrollerar lösenord…
-Session only · sign in again after closing	Endast denna session · logga in igen efter stängning
 Reactions	Reaktioner
 Reaction unavailable	Reaktionen är inte tillgänglig
 Select again to remove	Välj igen för att ta bort
@@ -232,8 +231,6 @@ Set a PIN?	Ange en PIN-kod?
 A PIN protects chats on this reader only. It is separate from your Telegram password.	PIN-koden skyddar bara chattarna på den här läsplattan. Den är separat från ditt Telegram-lösenord.
 No, exit without a PIN	Nej, stäng utan PIN-kod
 Exit	Stäng
-Reader activation	Aktivera läsplattan
-Scan this public key with your phone camera and send it to the publisher of this private build.	Skanna den här öppna nyckeln med mobilkameran och skicka den till utgivaren av den privata versionen.
 Open Papergram	Öppna Papergram
 Latest message	Senaste meddelandet
 Widget previews	Förhandsvisning i widgeten

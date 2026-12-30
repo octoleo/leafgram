@@ -12,12 +12,12 @@ local private = raw("77076d0a7318a57d3c16c17251b26645df4c2f87ebc0992ab177fba51db
 local public = raw("8520f0098930a754748b7ddcb43ef75a0dbf3a0d26381af4eba4a98eaa9b4e6a")
 local sender = raw("de9edb7d7b7dc1b4d35b61c2ece435373f8343c85b78674dadfc7e146f882b4f")
 local shared = raw("4a5d9d5ba4ce2de1728e3bf480350f25e07e21c947d19e3376f09b3c1e161742")
-local prk = raw("752132486d9b54b3606b2785d9d1f13357cff05598a2b6a6c6013b4afddf3292")
-local key = raw("6db7df23e8868131b9237866cdb9ab361ab7043ead5f97f54336dbc67bc616a7")
+local prk = raw("a0cc74dc5be2f9aa5606dd0b665edd3d0c948550bf2c821fa25f8ffba811b968")
+local key = raw("5a28ee7a5c19b555380c1dfd4482f8de9457c08bbdede5a10cb97e922cb3d578")
 local iv = raw("000102030405060708090a0b")
-local ciphertext = raw("f34bc38ee72828f9b488fe50fedd3701893a4fa50ef03fccf3bb47945c")
+local ciphertext = raw("90e8a5263c5121f709e1454aa8b2e5c29bf4a6caf3af744316290738d9ff")
 local envelope = hex(sender .. iv .. ciphertext)
-local context = "Papergram Studio v1"
+local context = "Papergram distribution v1"
 
 local ctx = {storage = {}, files = {}, crypto = {}, hash = {}, hex = {}, budget = {}}
 local saved, card, fault
@@ -90,29 +90,27 @@ end
 local function fails(expected, value, err)
     assert(value == nil and err == expected, tostring(err))
 end
-local provider = dofile("tools/studio-input.lua")
 package.loaded.studio_key = studio
 fails("not_found", studio.open(ctx, envelope))
 assert(created == 0 and not card)
 ctx.lock = {}
-fails("inactive", provider.public_key(ctx))
 fails("inactive", studio.public(ctx))
 ctx.lock = nil
 for _, issue in ipairs({"read", "generate", "short", "write", "dropped"}) do
     fault = issue
-    assert(not provider.public_key(ctx) and not saved and not card)
+    assert(not studio.public(ctx) and not saved and not card)
 end
--- Activation works without a card. The public key must correspond to
+-- Build key generation works without a card. The public key must correspond to
 -- the stored identity, even if a different public key is on the card.
 fault = nil
 local files = ctx.files
 ctx.files = nil
-assert(provider.public_key(ctx) == hex(public))
+assert(studio.public(ctx) == hex(public))
 assert(saved == private and writes == 1 and not card)
 ctx.files, card = files, hex(sender)
-assert(provider.public_key(ctx) == hex(public) and card == hex(sender))
+assert(studio.public(ctx) == hex(public) and card == hex(sender))
 fault = "encode"
-fails("invalid_key", provider.public_key(ctx))
+fails("invalid_key", studio.public(ctx))
 card = nil
 fault = "export"
 fails("io_error", studio.prepare(ctx))
@@ -123,7 +121,7 @@ assert(studio.prepare(ctx) and exports == 1)
 -- A fresh module instance must recover its identity from private storage.
 studio = dofile("tools/studio-key.lua")
 package.loaded.studio_key = studio
-assert(provider.public_key(ctx) == hex(public))
+assert(studio.public(ctx) == hex(public))
 assert(studio.prepare(ctx) and exports == 1)
 card = nil
 assert(studio.prepare(ctx) and exports == 2)
@@ -134,7 +132,7 @@ for _, issue in ipairs({"read", "card_read", "public"}) do
     assert(not studio.prepare(ctx))
 end
 fault, saved = nil, "truncated"
-fails("invalid_key", provider.public_key(ctx))
+fails("invalid_key", studio.public(ctx))
 fails("invalid_key", studio.prepare(ctx))
 fails("invalid_key", studio.open(ctx, envelope))
 saved = private
@@ -145,7 +143,7 @@ for _, input in ipairs({false, "", ("0"):rep(118), envelope:upper(), envelope ..
 end
 fails("invalid_key", studio.open(ctx, "ff" .. envelope:sub(3)))
 fails("auth_failed", studio.open(ctx, envelope:sub(1, 64) .. "ff" .. envelope:sub(67)))
-fails("auth_failed", studio.open(ctx, envelope:sub(1, -3) .. "ff"))
+fails("auth_failed", studio.open(ctx, envelope:sub(1, -3) .. ("%02x"):format(ciphertext:byte(-1) ~ 1)))
 for _, issue in ipairs({"zero", "extract", "expand", "public"}) do
     fault = issue
     fails("invalid_key", studio.open(ctx, envelope))

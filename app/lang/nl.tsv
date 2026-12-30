@@ -129,7 +129,6 @@ Forget this reader?	E-reader vergeten?
 Delete the encrypted session and unread count from this reader. To revoke access on Telegram, remove this device in Telegram’s Devices menu too.	De versleutelde sessie en teller worden hier gewist. Verwijder de e-reader ook bij Apparaten in Telegram om de toegang in te trekken.
 Remove local session	Lokale sessie wissen
 Checking password…	Wachtwoord controleren…
-Session only · sign in again after closing	Alleen deze sessie · meld je na het sluiten opnieuw aan
 Reactions	Reacties
 Reaction unavailable	Reactie niet beschikbaar
 Select again to remove	Kies opnieuw om te verwijderen
@@ -232,8 +231,6 @@ Set a PIN?	Pincode instellen?
 A PIN protects chats on this reader only. It is separate from your Telegram password.	De pincode beschermt je chats alleen op deze e-reader. De code staat los van je Telegram-wachtwoord.
 No, exit without a PIN	Nee, sluiten zonder pincode
 Exit	Sluiten
-Reader activation	E-reader activeren
-Scan this public key with your phone camera and send it to the publisher of this private build.	Scan deze openbare sleutel met de camera van je telefoon en stuur hem naar de uitgever van deze privéversie.
 Open Papergram	Papergram openen
 Latest message	Laatste bericht
 Widget previews	Voorvertoning in widget
