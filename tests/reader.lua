@@ -6,7 +6,7 @@ local function noop() end
 local ctx = {input = {}, clock = {}, device = {}, state = {}, storage = {}, fonts = {},
     net = {}, package = {}, random = {}, invalidate = noop}
 function ctx.storage:exists() return false end
-function ctx.package:image(key) assert(key == "leaf") return {width = 184} end
+function ctx.package:image(key) assert(key == "plane") return {width = 184} end
 function ctx.clock:now() return {valid = true, epoch_sec = 1700000000} end
 function ctx.random:bytes(n) return ("r"):rep(n) end
 function ctx.input:text() error("Unexpected keyboard prompt before QR login") end
@@ -75,7 +75,7 @@ local g = {clear = noop, line = noop, rect = noop, image = noop, polyline = noop
 local drawn
 function g:text_box(x, y, w, h, value)
     assert(x >= 0 and y >= 0 and x + w <= 480 and y + h <= 800)
-    for _, banned in ipairs({"Phone number", "Waiting for setup", "computer", "tools/", "leafgram.dev",
+    for _, banned in ipairs({"Phone number", "Waiting for setup", "computer", "tools/", "papergram.dev",
             "Unlock code", "Open preview", "PRIVATE_ERROR"}) do
         assert(not value:find(banned, 1, true), "Unexpected text on sign-in screen")
     end
@@ -109,7 +109,10 @@ package.loaded["luagram.authorize"] = {
 local function launch(model, pointer)
     ctx.device.model, ctx.input.pointer = model, pointer
     on_load(ctx)
-    see("LeafGram", "Your chats, on paper.", "Telegram for Xteink", "Sign in")
+    see("Papergram", "Your chat on paper.", "Telegram for Xteink", "Sign in")
+    local count = 0
+    for _ in pairs(drawn) do count = count + 1 end
+    assert(count == 4, "Unexpected welcome copy")
     if pointer then tap(600) else press("ok") end
     see("This build is missing its Telegram app credentials.")
     see("Sign-in unavailable", "Check connection", "Back")
@@ -133,7 +136,7 @@ check("http_403", "Telegram request failed", "HTTP status 403")
 check("no_network", "The reader reported no network.")
 local invalid = "The Telegram response was incomplete or invalid."
 check("unexpected_response", invalid)
-check("key_exchange_failed", "LeafGram could not start a secure Telegram connection.")
+check("key_exchange_failed", "Papergram could not start a secure Telegram connection.")
 check("ping_failed", invalid)
 check("PRIVATE_ERROR", "Telegram request failed")
 check(nil, "Telegram responded", "Telegram confirmed a new encryption key. No login was attempted.\n\nHTTPS")

@@ -46,18 +46,15 @@ local function button_label(g, font, r, text, active, arrow)
 end
 
 local function welcome(ctx, g, page, title, f)
-    local icon, fonts = ctx.package:image("leaf"), ctx.fonts
+    local icon, fonts = ctx.package:image("plane"), ctx.fonts
     local top = f.y
     if icon then
         g:image(icon, f.x + (f.w - icon.width) // 2, top + f.h * 19 // 80 - (icon.height or icon.width) // 2)
     end
     local x, w = f.x + 20, f.w - 40
-    M.line(g, title, x, top + f.h * 37 // 100, w, f.h // 9, "LeafGram", {bold = true, align = "center"})
+    M.line(g, title, x, top + f.h * 37 // 100, w, f.h // 9, "Papergram", {bold = true, align = "center"})
     local center = {align = "center"}
-    M.line(g, fonts.medium, x, top + f.h * 49 // 100, w, 48, tr("Your chats, on paper."), center)
-    if page.intro then
-        M.line(g, fonts.small, x, top + f.h * 56 // 100, w, 48, tr("LeafGram uses the Telegram API."), center)
-    end
+    M.line(g, fonts.medium, x, top + f.h * 49 // 100, w, 48, tr("Your chat on paper."), center)
     local r = page.targets[#page.actions]
     g:rect(r.x, r.y, r.w, r.h, {radius = r.h // 2, fill = true})
     button_label(g, fonts.medium, r, page.actions[#page.actions].text, true, true)
@@ -131,6 +128,7 @@ function M.new(ctx)
     local title, title_size
 
     function ui:show(page, preserve)
+        if current and current ~= page and current.clear then current.clear() end
         if current and current.qr then current.qr:release() end
         local selected = preserve and current and current.actions[focus]
         current, focus = page, 1
@@ -161,9 +159,14 @@ function M.new(ctx)
 
     function ui:close()
         self:release_thread()
+        if current and current.clear then current.clear() end
         if current and current.qr then current.qr:release() end
         if avatars then avatars:clear(); avatars = nil end
         current = nil
+    end
+
+    function ui:mask()
+        if current and current.mask then current.mask() end
     end
 
     function ui:input(ev)
@@ -212,7 +215,7 @@ function M.new(ctx)
         if current.welcome then
             local size = math.min(80, f.w * 56 // 480)
             if title_size ~= size then
-                title = ctx.fonts.size and ctx.fonts:size(size, "LeafGram") or ctx.fonts.large
+                title = ctx.fonts.size and ctx.fonts:size(size, "Papergram") or ctx.fonts.large
                 title_size = size
                 if title and title.line_height and title.line_height > f.h // 9 then title = ctx.fonts.large end
             end

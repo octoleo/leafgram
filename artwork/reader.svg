@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="52 52 408 408" role="img" aria-labelledby="title">
-  <title id="title">LeafGram paper plane for a one-bit display</title>
+  <title id="title">Papergram paper plane for a one-bit display</title>
   <!-- Leave white space between the tail and the lower wing at 88 px. -->
   <rect width="512" height="512" fill="white"/>
   <path transform="translate(3 -7)" fill="black" d="M159 310L77 277C62 271 62 254 80 248L421 142C435 138 439 147 432 160L307 371C300 383 290 385 277 378L189 326 390 170Q393 167 388 169ZM159 324L203 347 164 380Q159 384 159 377Z"/>

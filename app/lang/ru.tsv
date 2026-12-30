@@ -1,7 +1,7 @@
 Back	Назад
 Back to cancel	Назад для отмены
 Cancel	Отмена
-Your chats, on paper.	Ваши чаты на бумаге.
+Your chat on paper.	Ваш чат на бумаге.
 Telegram for Xteink	Telegram для Xteink
 Link with Telegram	Связать с Telegram
 Unlock chats	Открыть чаты
@@ -11,9 +11,8 @@ Scrolling · Normal	Прокрутка · Обычная
 Scrolling · Reversed	Обратная прокрутка
 Standby	Синхронизация в режиме ожидания
 Forget this reader	Забыть устройство
-Lock LeafGram	Заблокировать LeafGram
+Lock Papergram	Заблокировать Papergram
 Test connection	Проверить связь
-LeafGram uses the Telegram API.	LeafGram использует API Telegram.
 Down shows older messages.	Вниз — к старым сообщениям.
 Up shows older messages.	Вверх — к старым сообщениям.
 Standby checks the unread count every ten minutes when enabled.	В режиме ожидания проверка непрочитанных идёт каждые 10 минут.
@@ -109,7 +108,7 @@ Telegram password	Пароль Telegram
 Enter your two-step verification password.	Введите пароль двухэтапной аутентификации.
 Incorrect password. Try again.	Неверный пароль. Попробуйте ещё раз.
 Sign-in unavailable	Вход недоступен
-LeafGram could not start a secure Telegram connection.	Не удалось установить защищённое соединение между LeafGram и Telegram.
+Papergram could not start a secure Telegram connection.	Не удалось установить защищённое соединение между Papergram и Telegram.
 Try again	Повторить
 This build is missing its Telegram app credentials.	В этой версии отсутствуют данные для доступа приложения к API Telegram.
 This reader cannot complete Telegram sign-in.	На этом устройстве невозможно завершить вход в Telegram.
@@ -198,3 +197,27 @@ Chat background changed	Фон чата изменён
 Auto-delete enabled	Автоудаление включено
 Auto-delete disabled	Автоудаление выключено
 Screenshot taken	Сделан снимок экрана
+App PIN	ПИН-код приложения
+Set PIN	Задать ПИН-код
+Enter PIN	Введите ПИН-код
+Confirm PIN	Повторите ПИН-код
+Current PIN	Текущий ПИН-код
+New PIN	Новый ПИН-код
+Change PIN	Сменить ПИН-код
+Remove PIN	Удалить ПИН-код
+Remove PIN?	Удалить ПИН-код?
+You will no longer need a PIN to open chats.	Чаты можно будет открыть без ПИН-кода.
+Use 4 to 12 digits.	От 4 до 12 цифр.
+Enter the same PIN again.	Введите тот же ПИН-код ещё раз.
+PINs do not match. Try again.	Коды не совпадают. Попробуйте ещё раз.
+Incorrect PIN. Try again.	Неверный ПИН-код. Попробуйте ещё раз.
+Try again in {seconds} s.	Повторите через {seconds} с.
+PIN unavailable	ПИН-код недоступен
+Unlock	Разблокировать
+Save	Сохранить
+PIN enabled	ПИН-код включён
+PIN changed	ПИН-код изменён
+PIN removed	ПИН-код удалён
+Enter your PIN to open chats.	Введите ПИН-код, чтобы открыть чаты.
+Enter your current PIN.	Введите текущий ПИН-код.
+PIN required	Нужен ПИН-код

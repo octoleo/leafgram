@@ -1,7 +1,7 @@
 -- Private Studio build only. The publisher imports one small file into
 -- the simulator. No source injection or browser configuration is needed.
 local M = {}
-local filename, limit = "leafgram.txt", 1024
+local filename, limit = "papergram.txt", 1024
 local cached
 -- The private build embeds only authenticated ciphertext. An empty string
 -- allows initial enrollment and the developer's one-time file import.
@@ -17,7 +17,7 @@ local function parse(text, saved)
     text = text:gsub("^\239\187\191", "") -- UTF-8 BOM from a text editor
     for line in text:gmatch("[^\r\n]+") do
         if line:find("%S") then
-            local key, value = line:match("^%s*LEAFGRAM_([A-Z_]+)%s*=%s*(%x*)%s*$")
+            local key, value = line:match("^%s*PAPERGRAM_([A-Z_]+)%s*=%s*(%x*)%s*$")
             if (key ~= "API_ID" and key ~= "API_HASH" and key ~= "VAULT_KEY")
                 or fields[key] then return nil, "preview_format" end
             fields[key] = value
@@ -75,11 +75,11 @@ end
 -- English-only publisher guidance. No path or submitted value is echoed.
 local guidance = {
     preview_recipient = "This private build could not be opened by this simulator. Rebuild it for this preview.",
-    preview_missing = "Add leafgram.txt in Studio’s Card folder, then choose Sign in again.",
-    preview_unlock = "Add your original leafgram.txt in Studio’s Card folder to unlock chats.",
-    preview_format = "Check leafgram.txt. Use a numeric app ID and a 32-character hexadecimal app hash. Replace the file and try again.",
+    preview_missing = "Add papergram.txt in Studio’s Card folder, then choose Sign in again.",
+    preview_unlock = "Add your original papergram.txt in Studio’s Card folder to unlock chats.",
+    preview_format = "Check papergram.txt. Use a numeric app ID and a 32-character hexadecimal app hash. Replace the file and try again.",
     preview_key = "Use the original 64-character hexadecimal session key to unlock chats. For a new login, you can leave the key blank.",
-    preview_read = "Studio could not read leafgram.txt. Check the Card folder and try again.",
+    preview_read = "Studio could not read papergram.txt. Check the Card folder and try again.",
     preview_remove = "Studio could not clear the imported file. Remove it from the Card folder before trying again.",
 }
 

@@ -108,7 +108,7 @@ local function reader()
     end
     function t.crypto:aes_gcm_decrypt(k, _, _, aad)
         if k ~= key then return nil end
-        assert(aad == "LeafGram session LGS2")
+        assert(aad == "Papergram session LGS2")
         t.verified = true
         return self.saved
     end

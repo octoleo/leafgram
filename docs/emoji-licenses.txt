@@ -1,4 +1,4 @@
-The LeafGram monochrome glyph sheets emoji_0 through emoji_3 were rendered
+The Papergram monochrome glyph sheets emoji_0 through emoji_3 were rendered
 from Noto Emoji 2.001, Copyright 2013, 2022 Google Inc. All Rights Reserved.
 The following license applies to these glyphs.
 
@@ -99,7 +99,7 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 
 The code point and sequence lists in emoji_map.lua were adapted from
-emoji-test.txt, Unicode Emoji 15.1. LeafGram groups display variants,
+emoji-test.txt, Unicode Emoji 15.1. Papergram groups display variants,
 omits unavailable glyphs and adds aliases for related glyphs.
 
 UNICODE LICENSE V3

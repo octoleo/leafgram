@@ -13,10 +13,10 @@ const cli = fileURLToPath(new URL('../tools/seal-studio.mjs', import.meta.url));
 const device = generateKeyPairSync('x25519');
 const rawPublic = pair => pair.publicKey.export({ type: 'spki', format: 'der' }).subarray(-32);
 const input = {
-  LEAFGRAM_STUDIO_PUBLIC_KEY: rawPublic(device).toString('hex'),
-  LEAFGRAM_API_ID: '1234567',
-  LEAFGRAM_API_HASH: 'AbCd'.repeat(8),
-  LEAFGRAM_VAULT_KEY: 'F2'.repeat(32),
+  PAPERGRAM_STUDIO_PUBLIC_KEY: rawPublic(device).toString('hex'),
+  PAPERGRAM_API_ID: '1234567',
+  PAPERGRAM_API_HASH: 'AbCd'.repeat(8),
+  PAPERGRAM_VAULT_KEY: 'F2'.repeat(32),
 };
 
 // Decode raw X25519 keys via SPKI, independently of the publisher's JWK encoder.
@@ -28,7 +28,7 @@ function open(data, pair = device) {
   });
   const secret = diffieHellman({ privateKey: pair.privateKey, publicKey });
   const parties = Buffer.concat([sender, rawPublic(pair)]);
-  const label = Buffer.from('LeafGram Studio v1');
+  const label = Buffer.from('Papergram Studio v1');
   const key = hkdfSync('sha256', secret, label, parties, 32);
   const decipher = createDecipheriv('aes-256-gcm', key, data.subarray(32, 44));
   decipher.setAAD(Buffer.concat([label, parties]));
@@ -38,7 +38,7 @@ function open(data, pair = device) {
   ]).toString('ascii');
 }
 
-const dir = mkdtempSync(join(tmpdir(), 'leafgram-seal-'));
+const dir = mkdtempSync(join(tmpdir(), 'papergram-seal-'));
 let counter = 0;
 function run(changes = {}, failure = '', output = join(dir, String(++counter))) {
   const env = { ...input, ...changes };
@@ -46,7 +46,7 @@ function run(changes = {}, failure = '', output = join(dir, String(++counter))) 
   assert.equal(result.status, failure ? 1 : 0);
   assert.equal(result.stdout, '');
   if (failure) {
-    assert.match(result.stderr, /^Could not seal LeafGram configuration\.[^\n]+\n$/);
+    assert.match(result.stderr, /^Could not seal Papergram configuration\.[^\n]+\n$/);
     assert.ok(result.stderr.includes(failure));
     for (const value of Object.values(env)) {
       if (value?.length > 6) assert.ok(!result.stderr.includes(value));
@@ -61,16 +61,16 @@ function run(changes = {}, failure = '', output = join(dir, String(++counter))) 
 }
 
 try {
-  const expected = 'LEAFGRAM_API_ID=1234567\nLEAFGRAM_API_HASH=' + 'abcd'.repeat(8) +
-    '\nLEAFGRAM_VAULT_KEY=';
+  const expected = 'PAPERGRAM_API_ID=1234567\nPAPERGRAM_API_HASH=' + 'abcd'.repeat(8) +
+    '\nPAPERGRAM_VAULT_KEY=';
   const data = run();
   assert.equal(open(data), expected + 'f2'.repeat(32) + '\n');
-  assert.equal(open(run({ LEAFGRAM_VAULT_KEY: undefined })), expected + '\n');
-  assert.equal(open(run({ LEAFGRAM_VAULT_KEY: '' })), expected + '\n');
+  assert.equal(open(run({ PAPERGRAM_VAULT_KEY: undefined })), expected + '\n');
+  assert.equal(open(run({ PAPERGRAM_VAULT_KEY: '' })), expected + '\n');
   assert.equal(open(run({
-    LEAFGRAM_API_ID: '  "1234567"\r\n',
-    LEAFGRAM_API_HASH: "LEAFGRAM_API_HASH='" + input.LEAFGRAM_API_HASH + "'\n",
-    LEAFGRAM_VAULT_KEY: input.LEAFGRAM_VAULT_KEY + '\r\n',
+    PAPERGRAM_API_ID: '  "1234567"\r\n',
+    PAPERGRAM_API_HASH: "PAPERGRAM_API_HASH='" + input.PAPERGRAM_API_HASH + "'\n",
+    PAPERGRAM_VAULT_KEY: input.PAPERGRAM_VAULT_KEY + '\r\n',
   })), expected + 'f2'.repeat(32) + '\n');
   const second = run();
   assert.notDeepEqual(second.subarray(0, 32), data.subarray(0, 32));
@@ -82,10 +82,10 @@ try {
     assert.throws(() => open(modified));
   }
   for (const [name, invalid] of Object.entries({
-    LEAFGRAM_API_ID: [undefined, '0', '001', '-1', '2147483648', '1\n2'],
-    LEAFGRAM_API_HASH: [undefined, 'a'.repeat(31), 'G'.repeat(32), 'a'.repeat(16) + '\n' + 'b'.repeat(16)],
-    LEAFGRAM_VAULT_KEY: ['a'.repeat(63), '0'.repeat(64), 'g'.repeat(64), '   ', '""'],
-    LEAFGRAM_STUDIO_PUBLIC_KEY: [undefined, 'A'.repeat(64), 'a'.repeat(62), '0'.repeat(64)],
+    PAPERGRAM_API_ID: [undefined, '0', '001', '-1', '2147483648', '1\n2'],
+    PAPERGRAM_API_HASH: [undefined, 'a'.repeat(31), 'G'.repeat(32), 'a'.repeat(16) + '\n' + 'b'.repeat(16)],
+    PAPERGRAM_VAULT_KEY: ['a'.repeat(63), '0'.repeat(64), 'g'.repeat(64), '   ', '""'],
+    PAPERGRAM_STUDIO_PUBLIC_KEY: [undefined, 'A'.repeat(64), 'a'.repeat(62), '0'.repeat(64)],
   })) {
     for (const value of invalid) {
       const filename = run({ [name]: value }, name);

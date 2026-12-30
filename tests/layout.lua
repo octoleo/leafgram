@@ -25,7 +25,7 @@ local function check_menu(profile)
     local function restored() t.ui:show(chats) end
     t.ui:show({welcome = true, actions = {{text = "Sign in", run = restored}}})
     local welcome = t:draw()
-    assert(welcome:find("LeafGram") and t.image_x == (left + right - 184) // 2)
+    assert(welcome:find("Papergram") and t.image_x == (left + right - 184) // 2)
     assert(welcome:find("Sign in") and #t.page.targets == 1)
     if profile.keys then
         t:key("ok")
@@ -43,7 +43,7 @@ local function check_menu(profile)
     t.ui:show({title = "Settings", actions = actions})
     assert(t:draw():find("Action 8"))
     local qr = {width = 312, height = 312, release = function() end}
-    t.ui:show({title = "LeafGram", body = "Scan", qr = qr, actions = {{text = "Cancel", run = restored}}})
+    t.ui:show({title = "Papergram", body = "Scan", qr = qr, actions = {{text = "Cancel", run = restored}}})
     assert(t:draw():find("Scan") and t.image_x == (left + right - qr.width) // 2)
 end
 

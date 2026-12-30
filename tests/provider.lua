@@ -47,7 +47,7 @@ ctx.input = {text = function(_, opts, done)
     done(ctx, ("a"):rep(26))
 end}
 ctx.hash = {sha256 = function(_, data)
-    assert(data == "LeafGram unlock v1:" .. ("a"):rep(26))
+    assert(data == "Papergram unlock v1:" .. ("a"):rep(26))
     return ("z"):rep(32)
 end}
 assert(open(fill(), true).key == ("z"):rep(32))

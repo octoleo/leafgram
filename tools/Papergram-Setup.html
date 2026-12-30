@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-EmKgGAumQFAEhSjoZhRc6EmBmgSbAJlERtjJbqFfoOw='; style-src 'unsafe-inline'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>LeafGram · Private Studio setup</title>
+  <title>Papergram · Private Studio setup</title>
   <style>
     * { box-sizing: border-box }
     body {
@@ -51,7 +51,7 @@
           <circle cx="256" cy="256" r="256" fill="#087bbf"/>
           <path transform="translate(3 -7)" fill="white" d="M159 310L77 277C62 271 62 254 80 248L421 142C435 138 439 147 432 160L307 371C300 383 290 385 277 378L189 326 390 170Q393 167 388 169ZM159 324L203 347 164 380Q159 384 159 377Z"/>
         </svg>
-        LeafGram
+        Papergram
       </div>
       <span class="badge">Works offline</span>
     </header>
@@ -67,17 +67,17 @@
       </div>
       <label class="check"><input id="persist" type="checkbox" checked> Include a new session key</label>
       <p>Keep this file private. To unlock saved chats, reuse the same file. Each new download creates a different key when enabled.</p>
-      <button id="save" type="button">Download leafgram.txt</button>
+      <button id="save" type="button">Download papergram.txt</button>
       <p id="status" role="status" aria-live="polite"></p>
     </section>
     <footer>
       <strong>In Studio</strong>
       <ol>
         <li>Click the gear next to <strong>Running</strong>.</li>
-        <li>Under <strong>Card folder</strong>, choose <strong>Add files</strong> and select <strong>leafgram.txt</strong>.</li>
+        <li>Under <strong>Card folder</strong>, choose <strong>Add files</strong> and select <strong>papergram.txt</strong>.</li>
         <li>Choose <strong>Sign in</strong> on the reader and scan the QR code with Telegram.</li>
       </ol>
-      <p>LeafGram removes the file from the simulated card after import. Your original stays on your computer.</p>
+      <p>Papergram removes the file from the simulated card after import. Your original stays on your computer.</p>
     </footer>
   </main>
   <script>
@@ -111,14 +111,14 @@
       }
 
       try {
-        const lines = ['LEAFGRAM_API_ID=' + id, 'LEAFGRAM_API_HASH=' + digest.toLowerCase(), 'LEAFGRAM_VAULT_KEY='];
+        const lines = ['PAPERGRAM_API_ID=' + id, 'PAPERGRAM_API_HASH=' + digest.toLowerCase(), 'PAPERGRAM_VAULT_KEY='];
         if (byId('persist').checked) {
           const bytes = crypto.getRandomValues(new Uint8Array(32));
           lines[2] += Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('');
         }
         const file = new Blob([lines.join('\n') + '\n'], {type: 'text/plain'});
         const link = document.createElement('a');
-        link.download = 'leafgram.txt';
+        link.download = 'papergram.txt';
         link.href = URL.createObjectURL(file);
         document.body.append(link);
         link.click();
@@ -127,7 +127,7 @@
         appId.value = hash.value = '';
         mask(true);
         statusLine.className = '';
-        statusLine.textContent = 'Check your downloads for leafgram.txt. Keep that exact filename for Studio.';
+        statusLine.textContent = 'Check your downloads for papergram.txt. Keep that exact filename for Studio.';
       } catch {
         fail(byId('save'), 'Could not create the file. Open this page locally in a modern browser.');
       }

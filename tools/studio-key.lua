@@ -2,8 +2,8 @@
 -- ctx.storage isolates the private key from other apps and card transfers.
 local M = {}
 local private_file = "studio-x25519.key"
-local public_file = "leafgram-public.txt"
-local context = "LeafGram Studio v1"
+local public_file = "papergram-public.txt"
+local context = "Papergram Studio v1"
 local zero = ("\0"):rep(32)
 
 local function valid_key(key)

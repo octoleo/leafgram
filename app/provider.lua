@@ -1,9 +1,9 @@
 -- XTApp substitutes these markers in the private Studio preview copy only.
 -- The cloud project and repository contain the unfilled template. A filled
 -- package contains plaintext credentials and must never be distributed.
-local api_id = "__APP_CONFIG_LEAFGRAM_API_ID__"
-local api_hash = "__APP_CONFIG_LEAFGRAM_API_HASH__"
-local vault_key = "__APP_CONFIG_LEAFGRAM_VAULT_KEY__"
+local api_id = "__APP_CONFIG_PAPERGRAM_API_ID__"
+local api_hash = "__APP_CONFIG_PAPERGRAM_API_HASH__"
+local vault_key = "__APP_CONFIG_PAPERGRAM_VAULT_KEY__"
 
 local tr = require("i18n").tr
 local M = {}
@@ -33,7 +33,7 @@ local function unlock_legacy(ctx, done)
             if not text then return done(nil, "cancelled") end
             local code = text:lower():gsub("[%s%-]", "")
             if #code ~= 26 or code:find("[^a-z2-7]") then return done(nil, "locked") end
-            local key = ctx.hash:sha256("LeafGram unlock v1:" .. code)
+            local key = ctx.hash:sha256("Papergram unlock v1:" .. code)
             if not key or #key ~= 32 then return done(nil, "locked") end
             done({key = key})
         end)

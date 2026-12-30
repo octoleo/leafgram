@@ -1,7 +1,7 @@
 Back	Kembali
 Back to cancel	Kembali untuk membatalkan
 Cancel	Batal
-Your chats, on paper.	Obrolanmu di atas kertas.
+Your chat on paper.	Obrolanmu di atas kertas.
 Telegram for Xteink	Telegram untuk Xteink
 Link with Telegram	Hubungkan Telegram
 Unlock chats	Buka kunci obrolan
@@ -11,9 +11,8 @@ Scrolling · Normal	Gulir normal
 Scrolling · Reversed	Gulir terbalik
 Standby	Siaga
 Forget this reader	Lupakan perangkat ini
-Lock LeafGram	Kunci LeafGram
+Lock Papergram	Kunci Papergram
 Test connection	Uji koneksi
-LeafGram uses the Telegram API.	LeafGram memakai API Telegram.
 Down shows older messages.	Tekan bawah untuk pesan lama.
 Up shows older messages.	Tekan atas untuk pesan lama.
 Standby checks the unread count every ten minutes when enabled.	Saat siaga, jumlah pesan belum dibaca diperiksa tiap 10 menit.
@@ -109,7 +108,7 @@ Telegram password	Kata sandi Telegram
 Enter your two-step verification password.	Masukkan kata sandi verifikasi dua langkah Anda.
 Incorrect password. Try again.	Kata sandi salah. Coba lagi.
 Sign-in unavailable	Tidak dapat masuk
-LeafGram could not start a secure Telegram connection.	LeafGram tidak dapat membuat koneksi aman ke Telegram.
+Papergram could not start a secure Telegram connection.	Papergram tidak dapat membuat koneksi aman ke Telegram.
 Try again	Coba lagi
 This build is missing its Telegram app credentials.	Versi ini tidak memiliki kredensial aplikasi untuk Telegram.
 This reader cannot complete Telegram sign-in.	Perangkat ini tidak dapat menyelesaikan proses masuk ke Telegram.
@@ -198,3 +197,27 @@ Chat background changed	Latar obrolan diubah
 Auto-delete enabled	Hapus otomatis aktif
 Auto-delete disabled	Hapus otomatis nonaktif
 Screenshot taken	Tangkapan layar diambil
+App PIN	PIN aplikasi
+Set PIN	Atur PIN
+Enter PIN	Masukkan PIN
+Confirm PIN	Konfirmasi PIN
+Current PIN	PIN saat ini
+New PIN	PIN baru
+Change PIN	Ubah PIN
+Remove PIN	Hapus PIN
+Remove PIN?	Hapus PIN?
+You will no longer need a PIN to open chats.	Anda bisa membuka obrolan tanpa PIN.
+Use 4 to 12 digits.	Gunakan 4 hingga 12 digit.
+Enter the same PIN again.	Masukkan lagi PIN yang sama.
+PINs do not match. Try again.	PIN tidak cocok. Coba lagi.
+Incorrect PIN. Try again.	PIN salah. Coba lagi.
+Try again in {seconds} s.	Coba lagi dalam {seconds} detik.
+PIN unavailable	PIN tidak tersedia
+Unlock	Buka kunci
+Save	Simpan
+PIN enabled	PIN diaktifkan
+PIN changed	PIN diubah
+PIN removed	PIN dihapus
+Enter your PIN to open chats.	Masukkan PIN untuk membuka obrolan.
+Enter your current PIN.	Masukkan PIN saat ini.
+PIN required	PIN diperlukan

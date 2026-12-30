@@ -48,7 +48,7 @@ local function paint(g, fonts, f, x, y, item, focus)
     if item.mine then
         g:polyline({x+w-20,y+14,x+w-16,y+18,x+w-9,y+10}, {line_width = 2})
     elseif not item.enabled then
-        -- Display-only (e.g. Stars). No purchase flow exists in LeafGram.
+        -- Display-only (e.g. Stars). No purchase flow exists in Papergram.
         local cx = x + w - 13
         g:polyline({cx-3,y+14,cx-3,y+10,cx+3,y+10,cx+3,y+14}, {line_width = 1})
         g:rect(cx-5,y+14,11,8,{radius=2, line_width=1})

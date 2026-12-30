@@ -17,7 +17,7 @@ local key = raw("6db7df23e8868131b9237866cdb9ab361ab7043ead5f97f54336dbc67bc616a
 local iv = raw("000102030405060708090a0b")
 local ciphertext = raw("f34bc38ee72828f9b488fe50fedd3701893a4fa50ef03fccf3bb47945c")
 local envelope = hex(sender .. iv .. ciphertext)
-local context = "LeafGram Studio v1"
+local context = "Papergram Studio v1"
 
 local ctx = {storage = {}, files = {}, crypto = {}, hash = {}, hex = {}, budget = {}}
 local saved, card, fault
@@ -35,13 +35,13 @@ function ctx.storage:write(name, bytes)
     return true
 end
 function ctx.files:read(name, offset, count)
-    assert(name == "leafgram-public.txt" and offset == 0 and count == 65)
+    assert(name == "papergram-public.txt" and offset == 0 and count == 65)
     if fault == "card_read" then return nil, "io_error" end
     if not card then return nil, "not_found" end
     return card:sub(1, count)
 end
 function ctx.files:write(name, text)
-    assert(name == "leafgram-public.txt" and text == hex(public))
+    assert(name == "papergram-public.txt" and text == hex(public))
     assert(saved == private and text ~= hex(private))
     if fault == "export" then return nil, "io_error" end
     card, exports = text, exports + 1
@@ -80,7 +80,7 @@ end
 function ctx.crypto:aes_gcm_decrypt(k, nonce, ct, aad)
     assert(k == key and aad == context .. sender .. public)
     if nonce ~= iv or ct ~= ciphertext then return nil, "auth_failed" end
-    return "LeafGram test"
+    return "Papergram test"
 end
 
 local function fails(expected, value, err)
@@ -113,7 +113,7 @@ fault, saved = nil, "truncated"
 fails("invalid_key", studio.prepare(ctx))
 fails("invalid_key", studio.open(ctx, envelope))
 saved = private
-assert(studio.open(ctx, envelope) == "LeafGram test")
+assert(studio.open(ctx, envelope) == "Papergram test")
 for _, input in ipairs({false, "", ("0"):rep(118), envelope:upper(), envelope .. "0",
     envelope .. "\n\n", ("a"):rep(8194), ("0"):rep(64) .. envelope:sub(65)}) do
     fails("invalid_envelope", studio.open(ctx, input))

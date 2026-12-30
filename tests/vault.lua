@@ -32,7 +32,7 @@ function ctx.random:bytes(n)
 end
 function ctx.crypto:aes_gcm_encrypt(k, nonce, data, aad)
     assert(k == key and #nonce == 12 and not records[nonce])
-    assert(aad == "LeafGram session LGS2" and data:sub(1, 4) == "LG01")
+    assert(aad == "Papergram session LGS2" and data:sub(1, 4) == "LG01")
     local blob = string.rep("C", #data) .. string.rep("T", 16)
     records[nonce] = { plain = data, sealed = blob, aad = aad }
     return blob
@@ -68,10 +68,10 @@ assert(not vault.legacy(ctx))
 -- A correctly authenticated legacy record remains readable. Relabeling an
 -- LGS2 record by itself failed above because the old tag binds the version.
 local record = records[original:sub(5,16)]
-record.aad = "LeafGram session LGS1"
+record.aad = "Papergram session LGS1"
 saved = "LGS1" .. original:sub(5)
 assert(vault.legacy(ctx) and vault.load(ctx, key).auth_key == session.auth_key)
-saved, record.aad = original, "LeafGram session LGS2"
+saved, record.aad = original, "Papergram session LGS2"
 assert(select(2, vault.load(ctx, string.rep("X", 32))) == "auth_failed")
 ctx.storage.full = true
 assert(not vault.seal(ctx, session, key) and saved == original)

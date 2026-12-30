@@ -1,7 +1,7 @@
 Back	Voltar
 Back to cancel	Voltar para cancelar
 Cancel	Cancelar
-Your chats, on paper.	Suas conversas no papel.
+Your chat on paper.	Sua conversa no papel.
 Telegram for Xteink	Telegram para Xteink
 Link with Telegram	Vincular Telegram
 Unlock chats	Desbloquear
@@ -11,9 +11,8 @@ Scrolling · Normal	Rolagem normal
 Scrolling · Reversed	Rolagem invertida
 Standby	Modo de espera
 Forget this reader	Esquecer este leitor
-Lock LeafGram	Bloquear LeafGram
+Lock Papergram	Bloquear Papergram
 Test connection	Testar conexão
-LeafGram uses the Telegram API.	LeafGram usa a API do Telegram.
 Down shows older messages.	Para baixo mostra mensagens antigas.
 Up shows older messages.	Para cima mostra mensagens antigas.
 Standby checks the unread count every ten minutes when enabled.	Em espera, a contagem de não lidas é verificada a cada 10 minutos.
@@ -109,7 +108,7 @@ Telegram password	Senha do Telegram
 Enter your two-step verification password.	Digite sua senha de verificação em duas etapas.
 Incorrect password. Try again.	Senha incorreta. Tente novamente.
 Sign-in unavailable	Login indisponível
-LeafGram could not start a secure Telegram connection.	O LeafGram não conseguiu estabelecer uma conexão segura com o Telegram.
+Papergram could not start a secure Telegram connection.	O Papergram não conseguiu estabelecer uma conexão segura com o Telegram.
 Try again	Tentar novamente
 This build is missing its Telegram app credentials.	Esta versão não contém as credenciais do aplicativo para o Telegram.
 This reader cannot complete Telegram sign-in.	Este leitor não consegue concluir o login no Telegram.
@@ -198,3 +197,27 @@ Chat background changed	Fundo da conversa alterado
 Auto-delete enabled	Exclusão automática ativada
 Auto-delete disabled	Exclusão automática desativada
 Screenshot taken	Captura de tela feita
+App PIN	PIN do aplicativo
+Set PIN	Definir PIN
+Enter PIN	Digite o PIN
+Confirm PIN	Confirme o PIN
+Current PIN	PIN atual
+New PIN	Novo PIN
+Change PIN	Alterar PIN
+Remove PIN	Remover PIN
+Remove PIN?	Remover o PIN?
+You will no longer need a PIN to open chats.	Você poderá abrir as conversas sem PIN.
+Use 4 to 12 digits.	Use de 4 a 12 dígitos.
+Enter the same PIN again.	Digite o mesmo PIN de novo.
+PINs do not match. Try again.	Os PINs não coincidem. Tente de novo.
+Incorrect PIN. Try again.	PIN incorreto. Tente de novo.
+Try again in {seconds} s.	Tente de novo em {seconds} s.
+PIN unavailable	PIN indisponível
+Unlock	Desbloquear
+Save	Salvar
+PIN enabled	PIN ativado
+PIN changed	PIN alterado
+PIN removed	PIN removido
+Enter your PIN to open chats.	Digite o PIN para abrir as conversas.
+Enter your current PIN.	Digite o PIN atual.
+PIN required	PIN obrigatório

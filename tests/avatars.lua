@@ -69,7 +69,7 @@ local function page()
     for i,p in ipairs({user,chat,channel,other,{kind="user", id="6"}}) do
         actions[i]={peer=p,icon="group",text="Alice",subtitle="Test",key=tostring(i)}
     end
-    return {list="chats",label="LeafGram",title="Chats",actions=actions,rows=5,dc=2,
+    return {list="chats",label="Papergram",title="Chats",actions=actions,rows=5,dc=2,
         avatar=function(target,p,done)
             assert(ui:active(target) and p==channel)
             jobs=jobs+1

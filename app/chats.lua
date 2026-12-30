@@ -48,7 +48,7 @@ end
 
 function M.open(ctx, ui, client, home, settings, receiver, on_ready)
     assert(client, "Telegram client required")
-    local label = "LeafGram"
+    local label = "Papergram"
     local inbox, account
     local profile = require("account")
     local dialogs = require("dialogs").new(client)

@@ -1,7 +1,7 @@
 Back	Tillbaka
 Back to cancel	Tillbaka för att avbryta
 Cancel	Avbryt
-Your chats, on paper.	Dina chattar på papper.
+Your chat on paper.	Din chatt på papper.
 Telegram for Xteink	Telegram för Xteink
 Link with Telegram	Anslut Telegram
 Unlock chats	Lås upp chattar
@@ -11,9 +11,8 @@ Scrolling · Normal	Normal rullning
 Scrolling · Reversed	Omvänd rullning
 Standby	Viloläge
 Forget this reader	Glöm läsplattan
-Lock LeafGram	Lås LeafGram
+Lock Papergram	Lås Papergram
 Test connection	Testa anslutning
-LeafGram uses the Telegram API.	LeafGram använder Telegrams API.
 Down shows older messages.	Ned visar äldre meddelanden.
 Up shows older messages.	Upp visar äldre meddelanden.
 Standby checks the unread count every ten minutes when enabled.	I viloläge kontrolleras antalet olästa var tionde minut.
@@ -109,7 +108,7 @@ Telegram password	Telegram-lösenord
 Enter your two-step verification password.	Ange lösenordet för tvåstegsverifiering.
 Incorrect password. Try again.	Fel lösenord. Försök igen.
 Sign-in unavailable	Inloggning ej tillgänglig
-LeafGram could not start a secure Telegram connection.	LeafGram kunde inte upprätta en säker anslutning till Telegram.
+Papergram could not start a secure Telegram connection.	Papergram kunde inte upprätta en säker anslutning till Telegram.
 Try again	Försök igen
 This build is missing its Telegram app credentials.	Den här versionen saknar appens behörighetsuppgifter för Telegram.
 This reader cannot complete Telegram sign-in.	Det går inte att slutföra inloggningen på Telegram på den här läsplattan.
@@ -198,3 +197,27 @@ Chat background changed	Chattbakgrund ändrad
 Auto-delete enabled	Automatisk radering på
 Auto-delete disabled	Automatisk radering av
 Screenshot taken	Skärmbild tagen
+App PIN	Appens PIN-kod
+Set PIN	Välj PIN-kod
+Enter PIN	Ange PIN-kod
+Confirm PIN	Bekräfta PIN-kod
+Current PIN	Nuvarande PIN-kod
+New PIN	Ny PIN-kod
+Change PIN	Ändra PIN-kod
+Remove PIN	Ta bort PIN-kod
+Remove PIN?	Ta bort PIN-koden?
+You will no longer need a PIN to open chats.	Du kan då öppna chattar utan PIN-kod.
+Use 4 to 12 digits.	Använd 4 till 12 siffror.
+Enter the same PIN again.	Ange samma PIN-kod igen.
+PINs do not match. Try again.	Koderna matchar inte. Försök igen.
+Incorrect PIN. Try again.	Fel PIN-kod. Försök igen.
+Try again in {seconds} s.	Försök igen om {seconds} s.
+PIN unavailable	PIN-kod ej tillgänglig
+Unlock	Lås upp
+Save	Spara
+PIN enabled	PIN-kod aktiverad
+PIN changed	PIN-kod ändrad
+PIN removed	PIN-kod borttagen
+Enter your PIN to open chats.	Ange din PIN-kod för att öppna chattar.
+Enter your current PIN.	Ange din nuvarande PIN-kod.
+PIN required	PIN-kod krävs

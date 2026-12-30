@@ -2,8 +2,18 @@
 # Export the editable vectors in the sizes required by InkApp.
 set -euo pipefail
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
-inkscape leafgram.svg --export-filename=leafgram.png
-for asset in app_icon_s:88 leaf:184; do
-    inkscape reader.svg --export-width="${asset#*:}" --export-type=png --export-filename=- |
-        convert png:- -alpha off -threshold 50% -depth 1 -strip "../app/assets/${asset%:*}.png"
-done
+
+reader_icon() {
+    inkscape "$1.svg" --export-width="$2" --export-type=png --export-filename=- |
+        convert png:- -alpha off -threshold 50% -depth 1 -strip "../app/assets/$3.png"
+}
+
+if [[ $# == 0 ]]; then
+    inkscape papergram.svg --export-filename=papergram.png
+    reader_icon reader 88 app_icon_s
+    reader_icon reader 184 plane
+elif [[ $# != 1 || $1 != --launcher ]]; then
+    echo "Usage: artwork/render [--launcher]" >&2
+    exit 2
+fi
+reader_icon launcher 200 app_icon_l

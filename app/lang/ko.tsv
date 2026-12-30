@@ -1,7 +1,7 @@
 Back	뒤로
 Back to cancel	뒤로 가면 취소됩니다
 Cancel	취소
-Your chats, on paper.	종이 위의 대화.
+Your chat on paper.	종이 위의 대화.
 Telegram for Xteink	Xteink용 Telegram
 Link with Telegram	Telegram 연결
 Unlock chats	대화 잠금 해제
@@ -11,9 +11,8 @@ Scrolling · Normal	스크롤 · 기본
 Scrolling · Reversed	스크롤 · 반대
 Standby	대기 중 동기화
 Forget this reader	이 기기 삭제
-Lock LeafGram	LeafGram 잠금
+Lock Papergram	Papergram 잠금
 Test connection	연결 테스트
-LeafGram uses the Telegram API.	LeafGram은 Telegram API를 사용합니다.
 Down shows older messages.	아래로 이전 메시지를 봅니다.
 Up shows older messages.	위로 이전 메시지를 봅니다.
 Standby checks the unread count every ten minutes when enabled.	대기 모드에서 10분마다 안 읽은 수를 확인합니다.
@@ -109,7 +108,7 @@ Telegram password	Telegram 비밀번호
 Enter your two-step verification password.	2단계 인증 비밀번호를 입력하세요.
 Incorrect password. Try again.	비밀번호가 올바르지 않습니다. 다시 시도하세요.
 Sign-in unavailable	로그인할 수 없음
-LeafGram could not start a secure Telegram connection.	LeafGram에서 Telegram에 안전하게 연결할 수 없습니다.
+Papergram could not start a secure Telegram connection.	Papergram에서 Telegram에 안전하게 연결할 수 없습니다.
 Try again	다시 시도
 This build is missing its Telegram app credentials.	이 버전에는 Telegram용 앱 인증 정보가 없습니다.
 This reader cannot complete Telegram sign-in.	이 기기에서는 Telegram 로그인을 완료할 수 없습니다.
@@ -198,3 +197,27 @@ Chat background changed	대화 배경 변경
 Auto-delete enabled	자동 삭제 켜짐
 Auto-delete disabled	자동 삭제 꺼짐
 Screenshot taken	스크린샷 촬영
+App PIN	앱 PIN
+Set PIN	PIN 설정
+Enter PIN	PIN 입력
+Confirm PIN	PIN 확인
+Current PIN	현재 PIN
+New PIN	새 PIN
+Change PIN	PIN 변경
+Remove PIN	PIN 삭제
+Remove PIN?	PIN을 삭제할까요?
+You will no longer need a PIN to open chats.	이제 PIN 없이 대화를 열 수 있습니다.
+Use 4 to 12 digits.	숫자 4~12자리를 입력하세요.
+Enter the same PIN again.	같은 PIN을 다시 입력하세요.
+PINs do not match. Try again.	PIN이 일치하지 않습니다. 다시 입력하세요.
+Incorrect PIN. Try again.	PIN이 틀렸습니다. 다시 입력하세요.
+Try again in {seconds} s.	{seconds}초 후 다시 시도하세요.
+PIN unavailable	PIN을 사용할 수 없음
+Unlock	잠금 해제
+Save	저장
+PIN enabled	PIN 설정됨
+PIN changed	PIN 변경됨
+PIN removed	PIN 삭제됨
+Enter your PIN to open chats.	대화를 열려면 PIN을 입력하세요.
+Enter your current PIN.	현재 PIN을 입력하세요.
+PIN required	PIN 필요

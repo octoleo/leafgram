@@ -1,6 +1,7 @@
 -- Consistent line icons in a 24-unit square. Each stroke is an open path
 -- or a circle, with the same visual weight in menus and navigation bars.
 local paths = {
+    pin = {{3,4,21,4,21,20,3,20,3,4},{7,9,1},{12,9,1},{17,9,1},{7,15,1},{12,15,1},{17,15,1}},
     more = {{5,8,12,15,19,8}},
     first = {{5,16,12,9,19,16},{5,4,19,4}},
     back = {{15,4,7,12,15,20}},

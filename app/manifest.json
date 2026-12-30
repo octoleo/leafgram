@@ -1,7 +1,7 @@
 {
-  "app_id": "octoleo.leafgram",
-  "display_name": "LeafGram",
-  "description": "Telegram for Xteink. Your chats, on paper. LeafGram uses the Telegram API. Standby checks unread counts over Wi-Fi every ten minutes.",
+  "app_id": "octoleo.papergram",
+  "display_name": "Papergram",
+  "description": "Telegram for Xteink. Your chat on paper. Papergram uses the Telegram API. Standby checks unread counts over Wi-Fi every ten minutes.",
   "author": "OctoLeo",
   "version": "0.1.0",
   "api": "2.40",

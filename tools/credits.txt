@@ -1,8 +1,8 @@
-LeafGram by OctoLeo
-https://github.com/octoleo/leafgram
+Papergram by OctoLeo
+https://github.com/octoleo/papergram
 
 Includes LuaGram by OctoLeo under the Apache License 2.0.
 https://github.com/octoleo/luagram
 See license.txt for both projects.
 
-LeafGram uses the Telegram API and is independent of Telegram and Xteink.
+Papergram uses the Telegram API and is independent of Telegram and Xteink.
