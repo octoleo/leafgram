@@ -145,6 +145,11 @@ for _, change in ipairs({
     function(_,m) m.noforwards = true end,
     function(r) r.users[1].deleted = true end,
     function(r) r.users[1].min = true end,
+    function(r) r.users[1].restricted = true end,
+    function(r,m)
+        r.users[2].restriction_reason = {{reason="secret"}}
+        m.from_id = r.messages[2].peer_id
+    end,
     function(_,m) m.restriction_reason = {{reason="secret"}} end,
     function(_,m) m.entities = {{_="messageEntitySpoiler",offset=1,length=3}} end,
     function(_,m) m.media = {_="messageMediaWebPage",spoiler=true} end,
@@ -169,6 +174,9 @@ raw = list()
 add(raw,777000,100,nil,true)
 update(raw)
 expect("News","09:18","Channel text","1")
+raw.chats[1].restricted = true
+update(raw)
+expect("1 unread")
 raw = list()
 add(raw,42,100).message = "  hi\n\tthere  "
 update(raw)
