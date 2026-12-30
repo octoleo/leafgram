@@ -1,0 +1,11 @@
+--- a/luagram/xtapp.lua
++++ b/luagram/xtapp.lua
+@@ -54,2 +54,2 @@
+-    function adapter.post(url, data, callback)
++    function adapter.post(url, data, callback, timeout_ms)
+         if not endpoint(url) then return callback(nil, "invalid_endpoint") end
+@@ -67,3 +67,3 @@
+             headers = { ["content-type"] = "application/octet-stream" },
+-            timeout_ms = ctx.lock and 18000 or 30000,
++            timeout_ms = timeout_ms or (ctx.lock and 18000 or 30000),
+         }, function(_, res)

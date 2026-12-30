@@ -71,11 +71,12 @@ function M.new(ctx)
             local function choose()
                 if pending ~= job then return end
                 local answered = false
-                local hello = probe(ctx, function(ok, err, route)
+                local hello = probe(ctx, function(ok, err, route, reply)
                     answered = true
                     if pending ~= job then return end
                     if ok then
                         protocol = route
+                        if reply then return complete(reply) end
                         return send()
                     end
                     -- HTTPS can return 404 while a previous WebSocket is
@@ -87,7 +88,7 @@ function M.new(ctx)
                         if active then return end
                     end
                     return complete(nil, route or err)
-                end, dc)
+                end, dc, data)
                 if not answered then active = hello end
             end
             choose()

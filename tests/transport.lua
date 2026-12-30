@@ -4,6 +4,7 @@ local sockets, streams, requests, closes = 0, 0, {}, 0
 local outstanding, wsDone, streamDone, socketCancel
 local ctx = {clock={},net={websocket=true},random={}}
 local nonce = ("n"):rep(16)
+local hello = ("\0"):rep(8) .. string.pack("<I4I4I4I4", 4, 1700000000, 20, 0xbe7e8ef1) .. nonce
 local private = ("k"):rep(72)
 local function reply(body)
     local payload = string.pack("<I4",0x05162463)..body:sub(25,40)..("s"):rep(16)
@@ -20,7 +21,7 @@ function ctx.net:request(req, callback)
     requests[#requests+1] = req
     outstanding = function(status)
         outstanding = nil
-        callback(ctx, {ok=true,status=status,body=reply(req.body)})
+        callback(ctx, {ok=true,status=status,body=reply(req.body),err=status=='timeout' and status or nil})
     end
     return {cancel=function() outstanding=nil end}
 end
@@ -36,7 +37,7 @@ package.loaded.stream = {new=function(_, _, dc)
     assert(dc==2)
     return {
         exchange=function(_, packet, done)
-            assert(packet==private)
+            assert(packet == private or packet == hello)
             streams, streamDone = streams+1, done
             return {cancel=function() streamDone=nil end}
         end,
@@ -73,3 +74,42 @@ io.close()
 wsDone()
 assert(socketCancel and responses==count and streams==2)
 print("Direct DC selection, fresh WebSocket fallback and no private packet replay passed")
+
+-- Sign-in sends the actual hello once. A successful HTTPS response
+-- goes straight to LuaGram, with no extra request before it.
+ctx.device = {radios = function() return {wifi_connected = true} end}
+local login = require("transport").new(ctx)
+local first = #requests + 1
+login.post(mt.endpoint(2), hello, record)
+assert(requests[first].body == hello and requests[first].timeout_ms == 2000)
+outstanding(200)
+assert(status == reply(hello) and #requests == first and not outstanding)
+login.post(mt.endpoint(2), private, record)
+assert(requests[first+1].body == private and requests[first+1].timeout_ms == 30000)
+outstanding(404)
+assert(status == "http_404" and streams == 2)
+login.close()
+
+-- An unavailable HTTPS route falls back immediately using one socket.
+for _, failure in ipairs({404, "timeout", 503}) do
+    login = require("transport").new(ctx)
+    local probes = sockets
+    login.post(mt.endpoint(2), hello, record)
+    outstanding(failure)
+    assert(sockets == probes and streamDone and not outstanding)
+    streamDone(reply(hello))
+    assert(status == reply(hello) and login.streaming())
+    login.post(mt.endpoint(2), private, record)
+    streamDone("result")
+    assert(status == "result" and not outstanding)
+    login.close()
+end
+ctx.device.radios = function() return {wifi_connected = false} end
+login = require("transport").new(ctx)
+login.post(mt.endpoint(2), hello, record)
+assert(requests[#requests].timeout_ms == 8000)
+local late, before = outstanding, responses
+login.close()
+late(200)
+assert(responses == before)
+print("Single login request, Wi-Fi wake, prompt fallback and cancellation passed")

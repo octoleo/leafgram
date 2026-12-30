@@ -95,7 +95,10 @@ function link()
     local job = provider.open(ctx, saved, function(access, reason)
         if not ui:active(page) then return end
         opening = nil
-        if not access then return login_error(reason) end
+        if not access then
+            cancel()
+            return login_error(reason)
+        end
         if saved then
             local session, err = vault.load(ctx, access.key)
             if err == "pin_required" then
@@ -158,10 +161,21 @@ function link()
             sessionKey = access.key
             open(saved_session, detail)
         end
+        if flow and flow:sign_in(notify) then return end
         local pending = require("login").start(ctx, access.login, notify)
         if finished then pending:cancel() else flow = pending end
     end, page)
     if ui:active(page) then opening = job end
+end
+
+local function welcome()
+    ui:show({welcome = true, actions = {{text = tr("Sign in"), run = link}}})
+end
+
+local function prepare_login()
+    -- The first Telegram request also wakes saved Wi-Fi on XTApp.
+    local login, registration = require("login"), require("app_registration")
+    if login.configured(registration) then flow = login.start(ctx, registration) end
 end
 
 local function enable()
@@ -190,7 +204,8 @@ function forget(back)
             return info(tr("Could not remove session"), tr("Check reader storage and try again."), back)
         end
         cancel()
-        info(tr("Session removed"), tr("Revoke this reader in Telegram under Settings and Devices."))
+        info(tr("Session removed"), tr("Revoke this reader in Telegram under Settings and Devices."), welcome)
+        prepare_login()
     end
     ui:show({title = tr("Forget this reader?"), back = back,
         body = tr("Delete the encrypted session and unread count from this reader. To revoke access on Telegram, remove this device in Telegram’s Devices menu too."),
@@ -252,14 +267,9 @@ end
 
 function home()
     cancel()
-    local label = tr("Sign in")
-    if vault.exists(ctx) then
-        -- Only startup resumes automatically. Back and Exit must never
-        -- start another request or leave the old inbox on screen.
-        if not vault.has_pin(ctx) then return ctx:quit() end
-        label = tr("Unlock")
-    end
-    ui:show({welcome = true, actions = {{text = label, run = link}}})
+    if not vault.exists(ctx) then return welcome() end
+    if not vault.has_pin(ctx) then return ctx:quit() end
+    ui:show({welcome = true, actions = {{text = tr("Unlock"), run = link}}})
 end
 
 function on_load(context)
@@ -267,8 +277,7 @@ function on_load(context)
     require("i18n").init(ctx)
     require("emoji").init(ctx)
     ui = require("screen").new(ctx)
-    -- Both the launcher and a dashboard tap enter here. Only a successful
-    -- authenticated vault load in link() can start the Telegram transport.
+    -- Both the launcher and a dashboard tap enter here.
     local saved = vault.exists(ctx)
     local protected = saved and vault.has_pin(ctx)
     -- Never carry a snapshot into a new account. An opt-in belongs to
@@ -283,8 +292,10 @@ function on_load(context)
         -- Republish only after authenticating the saved record.
         require("dashboard").clear(ctx)
     end
-    if saved and not protected then return link() end
-    home()
+    if protected then return home() end
+    if saved then return link() end
+    welcome()
+    if saved == false then prepare_login() end
 end
 
 function on_draw(_, g)

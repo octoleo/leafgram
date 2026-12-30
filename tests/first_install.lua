@@ -173,13 +173,21 @@ local function link(t, two_step)
     active = t
     on_load(t)
     t:see("Sign in")
-    assert(not pending and not t.code and not t.submit)
+    assert(t.started and not t.key and pending.query._ == "auth.exportLoginToken")
+    local code = {_ = "auth.loginToken", expires = 125, token = "abc"}
+    -- Tap both before and after the background request completes.
+    if not two_step then answer("auth.exportLoginToken", code) end
+    t:see("Sign in")
+    assert(not t.code and not t.submit)
     local event = t.input.pointer and {type = "pointer", phase = "up", gesture = "tap",
         x = t.screen.width // 2, y = t.screen.height * 3 // 4}
         or {type = "key", phase = "up", key = "ok"}
     assert(on_input(t, event))
-    t:see("Checking Telegram…")
-    answer("auth.exportLoginToken", {_ = "auth.loginToken", expires = 125, token = "abc"})
+    if two_step then
+        t:see("Checking Telegram…")
+        answer("auth.exportLoginToken", code)
+    end
+    assert(not pending)
     t:see("Link with Telegram")
     assert(not t.storage:exists("account.lgs") and not t.submit)
     t:scan()

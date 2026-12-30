@@ -22,13 +22,13 @@ local function scanned(event)
     return false
 end
 
--- The UI owns the QR image. On success it takes ownership of the connected
--- client too, preserving the encrypted session and its WebSocket sequence.
+-- On the welcome screen, request one token but wait for Sign in before
+-- displaying it or polling. Nothing is saved until Telegram authorizes us.
 function M.start(ctx, registration, notify)
-    local flow, stopped, timer, job, task, adapter = {}, false
+    local flow, stopped, timer, job, task, adapter, prepared = {}, false
     function flow:cancel()
         if stopped then return end
-        stopped = true
+        stopped, prepared = true, nil
         if ctx.device and ctx.device.keep_awake then ctx.device:keep_awake(0) end
         if timer then timer:cancel(); timer = nil end
         if task then task:cancel(); task = nil end
@@ -39,7 +39,7 @@ function M.start(ctx, registration, notify)
     local function fail(reason, dc)
         if stopped then return end
         flow:cancel()
-        notify("error", reason, dc)
+        if notify then notify("error", reason, dc) end
     end
 
     if not M.configured(registration) or ctx.lock then
@@ -188,6 +188,10 @@ function M.start(ctx, registration, notify)
 
     function result(token, err)
         if stopped then return end
+        if not notify then
+            if token and token.url then prepared = token else flow:cancel() end
+            return
+        end
         if err == "SESSION_PASSWORD_NEEDED" then
             waiting = true
             return notify("password", flow)
@@ -240,9 +244,21 @@ function M.start(ctx, registration, notify)
         end)
     end
 
+    function flow:sign_in(listener)
+        if stopped then return false end
+        notify = listener
+        if ctx.device and ctx.device.keep_awake then ctx.device:keep_awake(300000) end
+        if prepared then
+            local token = prepared
+            prepared = nil
+            display(token) -- Recheck expiry at the moment of the tap.
+        end
+        return true
+    end
+
     if not adapter.now() then fail("invalid_clock")
     else
-        if ctx.device and ctx.device.keep_awake then ctx.device:keep_awake(300000) end
+        if notify then flow:sign_in(notify) end
         if not stopped then connect(registration.dc) end
     end
     return flow
