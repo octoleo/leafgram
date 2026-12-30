@@ -1,6 +1,6 @@
 # Build and test LeafGram
 
-Run these commands from the LeafGram repository root. The build uses Bash, GNU coreutils, OpenSSL and Lua 5.4 or 5.5. Git is needed to fetch LuaGram. The test suite needs no Telegram account or credentials.
+Run these commands from the LeafGram repository root. The build uses Bash, GNU coreutils, patch, GNU tar, OpenSSL and Lua 5.4 or 5.5. Git is needed to fetch LuaGram. The test suite needs no Telegram account or credentials.
 
 ## Prepare dependencies once
 
@@ -38,6 +38,18 @@ Point the [XTApp Studio plugin](https://github.com/linchuanXu/xtapp-studio-mcp-i
 The reader test double never connects to a live account. The dedicated connection check proves a fresh exchange and an encrypted ping. See the [private Studio and live account checks](reader.md) for QR approval, session persistence and device tests.
 
 Keep application credentials, QR images, authorization keys, session data, private Studio links and real chats out of fixtures, logs and issue reports.
+
+## Keep Studio and GitHub aligned
+
+Work from the Git checkout. Commit changes to the reader under `app/`. The two small diffs in `tools/patches/` expose additional peer and message fields after the pinned LuaGram files have passed checksum verification. Update the pin and retire the diffs once the dependency includes those fields. The [emoji inputs](emoji.md) also have their own checksums.
+
+Run `tools/check` in a separate clean checkout if an enrolled preview is bound to `dist/leafgram`. Normal builds replace that folder. Use the following read-only comparison in the bound checkout before and after a Studio sync.
+
+```bash
+LUA=lua5.4 LUAGRAM_ROOT=.tools/luagram bash tools/bundle --verify-studio
+```
+
+This rebuilds a private template in a temporary directory and compares it with the locally bound workspace. It excludes Studio binding metadata and the encrypted envelope value. The check fails on changed reader files, translations, images or provider logic. It does not contact the live editor. Use the official Studio plugin to check the project revision and sync the validated bundle. Do not commit the bound directory. Pull requests test both a matching build and deliberate drift.
 
 ## Private Studio preview
 

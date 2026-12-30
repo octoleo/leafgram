@@ -9,8 +9,7 @@ Settings	Opcje
 Back to chats	Wróć do czatów
 Scrolling · Normal	Przewijanie zwykłe
 Scrolling · Reversed	Przewijanie odwrotne
-Turn off standby	Wyłącz czuwanie
-Enable standby	Włącz czuwanie
+Standby	Tryb czuwania
 Forget this reader	Zapomnij czytnik
 Lock LeafGram	Zablokuj LeafGram
 Test connection	Test połączenia
@@ -138,3 +137,64 @@ Remove local session	Usuń lokalną sesję
 Telegram confirmed a new encryption key. No login was attempted.	Telegram potwierdził nowy klucz szyfrowania. Nie podjęto próby logowania.
 Checking password…	Sprawdzanie hasła…
 Session only · sign in again after closing	Tylko ta sesja · po zamknięciu zaloguj się ponownie
+Reactions	Reakcje
+Reaction unavailable	Reakcja niedostępna
+Select again to remove	Wybierz ponownie, aby usunąć
+Remove reaction	Usuń reakcję
+Sponsored	Sponsorowane
+Recommended	Polecane
+Sponsor info	Informacje o sponsorze
+Report	Zgłoś
+View photo	Zobacz zdjęcie
+Reply	Odpowiedz
+Refresh failed	Odświeżanie nie powiodło się
+Latest messages	Najnowsze wiadomości
+Right for actions	Strzałka w prawo otwiera menu
+Open link	Otwórz link
+Link address	Adres linku
+Delete	Usuń
+In reply to	W odpowiedzi na
+Original message	Oryginalna wiadomość
+Message deleted	Wiadomość usunięta
+Message options	Opcje wiadomości
+Open original	Otwórz oryginał
+Could not load original	Nie udało się wczytać oryginału
+Channel post	Wpis na kanale
+Service message	Wiadomość systemowa
+Delete for me	Usuń dla mnie
+Delete for everyone	Usuń dla wszystkich
+This cannot be undone.	Tej czynności nie można cofnąć.
+Deletion unconfirmed	Nie potwierdzono usunięcia
+Channel created	Utworzono kanał
+Group created	Utworzono grupę
+Channel renamed	Zmieniono nazwę kanału
+Group renamed	Zmieniono nazwę grupy
+Channel photo changed	Zmieniono zdjęcie kanału
+Group photo changed	Zmieniono zdjęcie grupy
+Channel photo removed	Usunięto zdjęcie kanału
+Group photo removed	Usunięto zdjęcie grupy
+Message pinned	Przypięto wiadomość
+Joined the channel	Dołączenie do kanału
+Joined the group	Dołączenie do grupy
+Members added	Dodano członków
+Member added	Dodano członka
+Left the channel	Opuszczenie kanału
+Left the group	Opuszczenie grupy
+Member removed	Usunięto członka
+Group upgraded	Grupę przekształcono w supergrupę
+Topic created	Utworzono temat
+Topic closed	Zamknięto temat
+Topic reopened	Ponownie otwarto temat
+Topic renamed	Zmieniono nazwę tematu
+Live stream scheduled	Zaplanowano transmisję
+Group call scheduled	Zaplanowano rozmowę grupową
+Live stream ended	Transmisja zakończona
+Group call ended	Rozmowa grupowa zakończona
+Live stream started	Rozpoczęto transmisję
+Group call started	Rozpoczęto rozmowę grupową
+Joined Telegram	Dołączenie do Telegrama
+Chat theme changed	Zmieniono motyw czatu
+Chat background changed	Zmieniono tło czatu
+Auto-delete enabled	Włączono automatyczne usuwanie
+Auto-delete disabled	Wyłączono automatyczne usuwanie
+Screenshot taken	Wykonano zrzut ekranu

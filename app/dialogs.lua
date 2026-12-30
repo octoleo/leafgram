@@ -3,12 +3,21 @@
 local messages = require("luagram.messages")
 local peers = require("luagram.peers")
 local M = {}
-local limit, max_pending = 5, 64
+local limit, max_pending = 6, 64
+M.limit = limit
+-- Fetch a few spare rows so removed basic groups and pins don't leave
+-- gaps. Only six are rendered. Telegram's own offset still drives paging.
+local fetch_limit = 8
 
 local function summary(raw, index)
     local msg = messages.project(raw, index)
     if not msg or msg.protected then return end
+    if msg.kind == "service" then
+        msg.text = require("service").text(msg)
+        if not msg.text then return end
+    end
     local text = msg.text
+    if msg.kind == "sticker" and msg.alt then text = msg.alt .. " " .. text end
     if not utf8.len(text) then return end
     if #text > 160 then text = text:sub(1, utf8.offset(text, 0, 158) - 1) .. "…" end
     return {id = msg.id, date = msg.date, peer = msg.peer, from = msg.from,
@@ -17,11 +26,12 @@ end
 
 local function project(result)
     local page, index = messages.dialogs(result), peers.index(result)
+    page.account = require("account").find(index)
     local visible = {}
     for _, item in ipairs(page.items) do
         local p = item.peer
         local key = peers.key(p)
-        if index[key] and not (p.broadcast or p.protected or p.unavailable or p.minimal) then
+        if index[key] and not (p.protected or p.unavailable or p.minimal) then
             visible[key] = item
         end
     end
@@ -61,7 +71,11 @@ end
 
 function M.new(client)
     return function(cursor, done)
-        local queue, position = {}, {}
+        local queue, position, account = {}, {}
+        local function finish(page, err)
+            if page then page.account = account end
+            return done(page, err)
+        end
         local pins = cursor and cursor.pins or {}
         local function append(item)
             queue[#queue + 1] = item
@@ -74,10 +88,14 @@ function M.new(client)
             local function receive(page, err, code)
                 if not page then return done(nil, err, code) end
                 if #page.items > max_pending then return done(nil, "invalid_dialog_page") end
+                account = page.account or account
                 local next_offset = page.next_page
                 for _, item in ipairs(page.items) do
                     local key = peers.key(item.peer)
-                    if not pins[key] and not (offset and item.pinned) then
+                    -- A basic group upgraded to a supergroup can leave a
+                    -- non-addressable legacy row alongside its replacement.
+                    if not item.peer.migrated and not (item.peer.kind == "chat" and item.peer.unavailable)
+                        and not pins[key] and not (offset and item.pinned) then
                         append(item)
                         if item.pinned then pins[key] = true end
                     end
@@ -97,10 +115,10 @@ function M.new(client)
                     if x == y then return position[a] < position[b] end
                     return x > y
                 end)
-                return page_of(queue, next_offset, pins, done)
+                return page_of(queue, next_offset, pins, finish)
             end
             return client:request({
-                _ = "messages.getDialogs", limit = limit, exclude_pinned = offset ~= nil,
+                _ = "messages.getDialogs", limit = fetch_limit, exclude_pinned = offset ~= nil,
                 offset_date = offset and offset.date or 0, offset_id = offset and offset.id or 0,
                 offset_peer = offset and offset.peer and peers.input(offset.peer) or { _ = "inputPeerEmpty" },
                 hash = ("\0"):rep(8),
@@ -108,6 +126,28 @@ function M.new(client)
         end
         return load(cursor and cursor.offset)
     end
+end
+
+-- A secondary page can contain entries carried forward from an earlier
+-- slice. Refresh the listed peers directly without moving the user's cursor.
+function M.refresh(client, page, done)
+    local targets = {}
+    for _, item in ipairs(page.items) do
+        local ok, input = pcall(peers.input, item.peer)
+        if ok then targets[#targets+1] = {_="inputDialogPeer", peer=input} end
+    end
+    if #targets == 0 then return done(page) end
+    client:request({_="messages.getPeerDialogs", peers=targets}, done, function(result)
+        local refreshed = project(result)
+        local found = {}
+        for _, row in ipairs(refreshed.items) do found[peers.key(row.peer)] = row end
+        local rows = {}
+        for _, old in ipairs(page.items) do
+            local new = found[peers.key(old.peer)]
+            if new then rows[#rows+1] = new end
+        end
+        return {items=rows, account=refreshed.account, next_page=page.next_page}
+    end)
 end
 
 return M

@@ -17,15 +17,14 @@ end
 function M.conversation(ctx, editing)
     local f = M.new(ctx)
     local line = ctx.fonts.medium.line_height or 24
-    local title = ctx.fonts.large.line_height or 30
     f.metadata = math.max(line, ctx.fonts.small.line_height or 20)
-    f.header = math.max(82, title + f.metadata + 24)
+    f.header = math.max(66, ctx.input.pointer and line + 20 or 2 * f.metadata + 12)
     f.first = f.y + f.header + 12
     f.hint = f.metadata + 8
     f.indent = f.w // 8
     f.bubble = f.w - 32 - f.indent
     f.body = f.bubble - 32
-    f.radius = math.max(34, math.min(48, f.h * 34 // 800))
+    f.radius = math.max(29, math.min(44, f.h * 29 // 800), (line + 21) // 2)
     f.send_x = f.right - f.radius - 19
     f.field_w = f.w - f.radius * 2 - 62
 
@@ -45,6 +44,7 @@ function M.conversation(ctx, editing)
     end
     f.top = top
     f.fragment = math.min(math.max(142, line * 5), limit)
+    f.photo = math.min(math.max(f.fragment, f.w * 46 // 100), limit)
     return f
 end
 

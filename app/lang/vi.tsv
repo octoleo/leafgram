@@ -9,8 +9,7 @@ Settings	Cài đặt
 Back to chats	Về danh sách chat
 Scrolling · Normal	Cuộn bình thường
 Scrolling · Reversed	Cuộn ngược
-Turn off standby	Tắt chế độ chờ
-Enable standby	Bật chế độ chờ
+Standby	Chế độ chờ
 Forget this reader	Quên máy đọc này
 Lock LeafGram	Khóa LeafGram
 Test connection	Kiểm tra kết nối
@@ -138,3 +137,64 @@ Remove local session	Xóa phiên cục bộ
 Telegram confirmed a new encryption key. No login was attempted.	Telegram đã xác nhận khóa mã hóa mới. Không có yêu cầu đăng nhập nào.
 Checking password…	Đang kiểm tra mật khẩu…
 Session only · sign in again after closing	Chỉ phiên này · đăng nhập lại sau khi đóng
+Reactions	Cảm xúc
+Reaction unavailable	Không thể dùng cảm xúc này
+Select again to remove	Chọn lại để gỡ
+Remove reaction	Gỡ cảm xúc
+Sponsored	Được tài trợ
+Recommended	Đề xuất
+Sponsor info	Thông tin nhà tài trợ
+Report	Báo cáo
+View photo	Xem ảnh
+Reply	Trả lời
+Refresh failed	Không thể làm mới
+Latest messages	Tin nhắn mới nhất
+Right for actions	Nhấn phải để xem thao tác
+Open link	Mở liên kết
+Link address	Địa chỉ liên kết
+Delete	Xóa
+In reply to	Trả lời
+Original message	Tin nhắn gốc
+Message deleted	Đã xóa tin nhắn
+Message options	Tùy chọn tin nhắn
+Open original	Mở tin nhắn gốc
+Could not load original	Không thể tải tin nhắn gốc
+Channel post	Bài đăng trên kênh
+Service message	Tin nhắn dịch vụ
+Delete for me	Xóa ở phía tôi
+Delete for everyone	Xóa cho mọi người
+This cannot be undone.	Không thể hoàn tác thao tác này.
+Deletion unconfirmed	Chưa xác nhận việc xóa
+Channel created	Đã tạo kênh
+Group created	Đã tạo nhóm
+Channel renamed	Đã đổi tên kênh
+Group renamed	Đã đổi tên nhóm
+Channel photo changed	Đã đổi ảnh kênh
+Group photo changed	Đã đổi ảnh nhóm
+Channel photo removed	Đã xóa ảnh kênh
+Group photo removed	Đã xóa ảnh nhóm
+Message pinned	Đã ghim tin nhắn
+Joined the channel	Đã tham gia kênh
+Joined the group	Đã tham gia nhóm
+Members added	Đã thêm nhiều thành viên
+Member added	Đã thêm thành viên
+Left the channel	Đã rời kênh
+Left the group	Đã rời nhóm
+Member removed	Đã xóa thành viên
+Group upgraded	Đã nâng cấp thành siêu nhóm
+Topic created	Đã tạo chủ đề
+Topic closed	Đã đóng chủ đề
+Topic reopened	Đã mở lại chủ đề
+Topic renamed	Đã đổi tên chủ đề
+Live stream scheduled	Đã lên lịch phát trực tiếp
+Group call scheduled	Đã lên lịch gọi nhóm
+Live stream ended	Đã kết thúc phát trực tiếp
+Group call ended	Đã kết thúc cuộc gọi nhóm
+Live stream started	Đã bắt đầu phát trực tiếp
+Group call started	Đã bắt đầu cuộc gọi nhóm
+Joined Telegram	Đã tham gia Telegram
+Chat theme changed	Đã đổi giao diện trò chuyện
+Chat background changed	Đã đổi hình nền trò chuyện
+Auto-delete enabled	Đã bật tự động xóa
+Auto-delete disabled	Đã tắt tự động xóa
+Screenshot taken	Đã chụp màn hình

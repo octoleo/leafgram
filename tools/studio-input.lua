@@ -91,8 +91,15 @@ function M.reset()
     cached = nil
 end
 
-function M.unlock_key()
-    return nil, "no_keystore"
+-- A network-enabled wake has no foreground UI. Open only the envelope
+-- provisioned for this simulator. Never read a card file on a timer.
+function M.unlock_key(ctx)
+    if envelope == "" then return nil, "no_keystore" end
+    local text = require("studio_key").open(ctx, envelope)
+    if not text then return nil, "preview_recipient" end
+    local access, reason = parse(text, true)
+    if not access then return nil, reason end
+    return access.key
 end
 
 return M

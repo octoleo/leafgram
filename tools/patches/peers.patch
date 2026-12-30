@@ -1,0 +1,31 @@
+--- a/luagram/peers.lua
++++ b/luagram/peers.lua
+@@ -21,8 +21,18 @@
+         kind = kind, id = tl.decimal(entity.id), username = entity.username,
+         title = name ~= "" and name or entity.username, self = entity.self,
+         broadcast = entity.broadcast, forum = entity.forum, protected = entity.noforwards, minimal = entity.min,
++        megagroup = entity.megagroup, bot = entity.bot, left = entity.left,
++        can_post = entity.creator or (entity.admin_rights and entity.admin_rights.post_messages),
++        can_delete = entity.creator or (entity.admin_rights and entity.admin_rights.delete_messages),
++        migrated = entity.migrated_to ~= nil,
+         unavailable = entity.deleted or entity.deactivated or entity._:find("Forbidden") ~= nil,
+     }
++    -- Keep Telegram's tiny embedded avatar with the peer. photo_id stays
++    -- in its raw TL representation for inputPeerPhotoFileLocation.
++    local photo = entity.photo
++    if photo and (photo._ == "userProfilePhoto" or photo._ == "chatPhoto") then
++        p.avatar = {id = photo.photo_id, dc = photo.dc_id, stripped = photo.stripped_thumb}
++    end
+     -- "min" access hashes are only for the originating message context.
+     if entity.access_hash and not entity.min then p.hash = tl.decimal(entity.access_hash) end
+     return p
+@@ -49,6 +59,9 @@
+         if fresh.minimal then
+             fresh.hash = fallback.hash
+             fresh.protected = fresh.protected or fallback.protected
++            for _, field in ipairs({"broadcast", "megagroup", "self", "can_post", "can_delete", "bot", "left"}) do
++                if fresh[field] == nil then fresh[field] = fallback[field] end
++            end
+         end
+         return fresh
+     end

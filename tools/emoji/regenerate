@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# Optional maintainer tool. Ordinary builds copy the verified sheets.
+set -euo pipefail
+if [[ $# != 1 ]]; then
+    echo 'Usage: tools/emoji/regenerate NEW_DIRECTORY' >&2
+    exit 2
+fi
+
+tools=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+font=${NOTO_EMOJI_FONT:-/usr/share/blender/datafiles/fonts/NotoEmoji-VariableFont_wght.woff2}
+data=${UNICODE_EMOJI_TEST:-/usr/share/unicode/emoji/emoji-test.txt}
+printf '%s  %s\n' \
+    b74c9b37e1058231466345cf62af40cda8db2ac5bfd1c44c8a16bd29f844580c "$font" \
+    d876ee249aa28eaa76cfa6dfaa702847a8d13b062aa488d465d0395ee8137ed9 "$data" |
+    sha256sum --strict --quiet --check
+
+temp=$(mktemp -d)
+trap 'rm -rf -- "$temp"' EXIT
+flags=$(pkg-config --cflags --libs freetype2 harfbuzz cairo-ft)
+read -r -a flags <<< "$flags"
+"${CXX:-c++}" -std=c++17 -Wall -Wextra -Werror -O2 "$tools/render.cpp" "${flags[@]}" -o "$temp/render"
+# Require a new directory. Never overwrite checked-in assets automatically.
+mkdir -- "$1"
+node "$tools/sheets.mjs" "$temp/render" "$font" "$data" "$1"
+(cd -- "$1" && sha256sum --strict --check "$tools/../emoji.sha256")

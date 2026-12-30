@@ -13,6 +13,7 @@ assert(not io.open("dist/leafgram/pair.lua") and not io.open("dist/leafgram/samp
 LUA
 
 LUA="$lua" bash tests/fingerprint.bash
+bash tests/fixtures/unpack-images
 for test in tests/*.lua; do
     "$lua" "$test"
 done

@@ -67,13 +67,30 @@ function M.new(ctx)
         if protocol then
             send()
         else
-            local hello = probe(ctx, function(ok, err, route)
+            local retried = false
+            local function choose()
                 if pending ~= job then return end
-                if not ok then return complete(nil, err) end
-                protocol = route
-                send()
-            end, dc)
-            if not active then active = hello end
+                local answered = false
+                local hello = probe(ctx, function(ok, err, route)
+                    answered = true
+                    if pending ~= job then return end
+                    if ok then
+                        protocol = route
+                        return send()
+                    end
+                    -- HTTPS can return 404 while a previous WebSocket is
+                    -- closing in Studio. Only repeat the public handshake.
+                    -- No account command has been transmitted at this point.
+                    if route and not retried and ctx.after and route ~= "unexpected_response" then
+                        retried = true
+                        active = io.after(1200, choose)
+                        if active then return end
+                    end
+                    return complete(nil, route or err)
+                end, dc)
+                if not answered then active = hello end
+            end
+            choose()
         end
         return job
     end

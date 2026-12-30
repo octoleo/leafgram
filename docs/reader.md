@@ -51,22 +51,25 @@ Studio returned HTTP 404 to a binary POST. Two independent echo checks using an 
 
 ## Session storage and standby
 
-The session format uses AES-256-GCM with a fresh nonce for each write. The vault requires a separate key. XTApp isolates private files from other apps, but its documented API leaves key storage to the app. Saving the key beside the session would expose both to anyone with a copy of the storage card. Secure unattended restore remains unresolved.
+The saved session uses AES-256-GCM with a fresh nonce for each write. The private build opens the publisher envelope with its enrolled simulator key. A network wake reopens the vault through that same path. The app keeps chats, drafts and photo previews in memory and stores only the encrypted session, the simulator identity, preferences and unread-count metadata. Someone with access to the enrolled simulator or its private storage may be able to use that session. **Lock LeafGram** closes the view and discards the active connection. There is no additional PIN check.
 
-Standby needs a protected way to open the session during a network-enabled lock-screen wake. The scheduler targets one unread-count check every ten minutes on eligible devices. Standby stays off without secure session access. See the [XTApp contract](https://github.com/linchuanXu/xtapp-studio-mcp-intl/blob/main/knowledge/index.json), sections 9, 15 and 26.
+On a timer-capable reader with a sealed session, the inbox requests the system lock-screen confirmation once. Accept it to start standby. Declining or switching **Settings → Standby** off preserves the choice across restarts. To enable it later, use that switch and approve the system prompt. If another app becomes the lock screen, LeafGram does not reclaim it automatically. Sessions held only in memory, manual card imports and public template builds lack unattended key access.
 
-## Chat behavior under test
+On eligible wakes the scheduler requests a count over HTTPS at most once per ten minutes. Network errors increase the delay. The host may skip a wake when Wi-Fi or power is unavailable. See the [XTApp contract](https://github.com/linchuanXu/xtapp-studio-mcp-intl/blob/main/knowledge/index.json), sections 9, 15 and 26.
 
-The inbox orders chats by latest message date, including pinned chats. The inbox and conversations fetch five entries at a time. The newest page refreshes every 12 seconds when idle. Scrolling through older messages, quoting or drafting prevents automatic jumps. Drawing the last part of an incoming message schedules a read receipt.
+## Chats
 
-- **Touch controls** — Tap a chat and swipe down for older messages or up for newer ones. Tap the message field to compose, or select a text bubble to reply to it. The send arrow submits the draft.
+The header uses the signed-in Telegram peer. If the dialog response omits it, one users.getUsers request with inputUserSelf fills the header. A missing picture falls back to an outline icon. Conversations are ordered by latest message date, including pinned chats. The inbox displays six entries per page and reads history five messages at a time. It matches each preview by peer and message ID. Protected and disappearing content is omitted from previews. The newest page refreshes every 12 seconds when idle. Scrolling through older messages, quoting or drafting prevents automatic jumps. Drawing the last part of an incoming message schedules a read receipt.
+
+- **Touch controls** — Tap a chat and swipe down for older messages or up for newer ones. Tap the message field to compose, or select a bubble for **Reply**, **Reactions** or **Delete** where allowed. Deletion requires confirmation of its scope. Tap an image to enlarge it. The send arrow submits the draft.
 - **Classic controls** — Use the directional keys and OK to open a chat. Left selects the bottom message for a reply. OK opens the text picker. Confirm the draft, then press OK to send or Right to edit.
-- **Limits** — Text is limited to 256 UTF-8 bytes. An unconfirmed send is never retried automatically. Supported media can link to Telegram by QR. Broadcast channel history and grayscale photo previews remain unavailable.
+- **Photos** — An embedded preview can appear first. Visible images sharpen automatically when Telegram supplies a supported thumbnail of up to 64 KiB from the active data center. Tap to enlarge a photo. The viewer can request up to 96 KiB. The software decoder accepts baseline JPEGs up to 320 × 320, filters before dithering and uses four shades where available. The software image layer is bounded to 128,000 pixels. Spoilers and protected photos are excluded.
+- **Limits** — Text is limited to 256 UTF-8 bytes. An unconfirmed send is never retried automatically. Supported media can link to Telegram by QR. Broadcast posts are read-only. Unsupported service events are hidden. See the [emoji coverage notes](emoji.md).
 
 ## Live checks before release
 
 1. Start with a clean install and verify the reader creates a new key, renews expired QR codes and handles a data center change. Use dedicated accounts with and without two-step verification. Confirm the correct account opens.
 2. Verify recent chats against a second Telegram client. Send and receive a reply, check read status, interrupt a send and reconnect. Confirm restart restores the session and revocation stops further access.
-3. Exercise each target device with its own controls. Measure memory use, response time and battery drain. Once secure standby is available, verify timer wakes, network recovery, backoff and opt-out on hardware.
+3. Exercise each target device with its own controls. Measure memory use, response time and battery drain. Verify timer wakes, network recovery, backoff and opt-out on hardware.
 
 The [offline tests](development.md) cover these components in isolation. They cannot establish live account access or physical device behavior.

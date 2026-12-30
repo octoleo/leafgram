@@ -41,6 +41,7 @@ transport:finish("messages.readHistory", { _ = "messages.affectedMessages", pts 
 
 -- Select the message, type and send from the docked keyboard.
 pro:touch(95, 670)
+pro:tap("Reply")
 pro:touch(95, 740)
 pro:type("Got it!")
 assert(not transport.done)

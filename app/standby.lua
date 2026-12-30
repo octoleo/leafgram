@@ -25,14 +25,37 @@ function M.enable(ctx)
     if not ctx.lockscreen or not ctx.device.lock_timer then return nil, "unsupported" end
     local session, err = unlock(ctx)
     if not session then return nil, err end
-    return standby.enable(ctx, interval)
+    local old = ctx.state.standbyOptOut
+    ctx.state.standbyOptOut = nil
+    local ok, reason = standby.enable(ctx, interval)
+    if not ok then ctx.state.standbyOptOut = old end
+    return ok, reason
+end
+
+-- A declined system prompt and an explicit opt-out both survive restart.
+-- Keep the scheduler's existing failure/backoff data on ordinary opens.
+function M.default(ctx)
+    if ctx.state.standbyOptOut or ctx.state.luagram_standby then return end
+    if not ctx.lockscreen or not ctx.device.lock_timer or not vault.exists(ctx) then return end
+    local active, reason = M.enable(ctx)
+    return not active and reason == "confirmation_required"
+end
+
+function M.decline(ctx)
+    ctx.state.standbyOptOut = true
+    return ctx:save_state()
 end
 
 function M.disable(ctx)
-    return standby.disable(ctx)
+    local old = ctx.state.standbyOptOut
+    ctx.state.standbyOptOut = true
+    local ok, err = standby.disable(ctx)
+    if not ok then ctx.state.standbyOptOut = old end
+    return ok, err
 end
 
 function M.start(ctx)
+    if ctx.state.standbyOptOut then return {status = "off"} end
     return standby.start(ctx, unlock)
 end
 

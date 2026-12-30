@@ -9,8 +9,7 @@ Settings	Setelan
 Back to chats	Kembali ke obrolan
 Scrolling · Normal	Gulir normal
 Scrolling · Reversed	Gulir terbalik
-Turn off standby	Matikan siaga
-Enable standby	Aktifkan siaga
+Standby	Siaga
 Forget this reader	Lupakan perangkat ini
 Lock LeafGram	Kunci LeafGram
 Test connection	Uji koneksi
@@ -138,3 +137,64 @@ Remove local session	Hapus sesi lokal
 Telegram confirmed a new encryption key. No login was attempted.	Telegram mengonfirmasi kunci enkripsi baru. Tidak ada upaya masuk.
 Checking password…	Memeriksa kata sandi…
 Session only · sign in again after closing	Hanya sesi ini · masuk lagi setelah ditutup
+Reactions	Reaksi
+Reaction unavailable	Reaksi tidak tersedia
+Select again to remove	Pilih lagi untuk menghapus
+Remove reaction	Hapus reaksi
+Sponsored	Bersponsor
+Recommended	Direkomendasikan
+Sponsor info	Info sponsor
+Report	Laporkan
+View photo	Lihat foto
+Reply	Balas
+Refresh failed	Gagal memuat ulang
+Latest messages	Pesan terbaru
+Right for actions	Tombol kanan untuk tindakan
+Open link	Buka tautan
+Link address	Alamat tautan
+Delete	Hapus
+In reply to	Membalas
+Original message	Pesan asli
+Message deleted	Pesan dihapus
+Message options	Opsi pesan
+Open original	Buka pesan asli
+Could not load original	Gagal memuat pesan asli
+Channel post	Kiriman kanal
+Service message	Pesan layanan
+Delete for me	Hapus untuk saya
+Delete for everyone	Hapus untuk semua
+This cannot be undone.	Tindakan ini tidak dapat dibatalkan.
+Deletion unconfirmed	Penghapusan belum dikonfirmasi
+Channel created	Kanal dibuat
+Group created	Grup dibuat
+Channel renamed	Nama kanal diubah
+Group renamed	Nama grup diubah
+Channel photo changed	Foto kanal diubah
+Group photo changed	Foto grup diubah
+Channel photo removed	Foto kanal dihapus
+Group photo removed	Foto grup dihapus
+Message pinned	Pesan disematkan
+Joined the channel	Bergabung ke kanal
+Joined the group	Bergabung ke grup
+Members added	Beberapa anggota ditambahkan
+Member added	Anggota ditambahkan
+Left the channel	Keluar dari kanal
+Left the group	Keluar dari grup
+Member removed	Anggota dikeluarkan
+Group upgraded	Grup diubah menjadi supergrup
+Topic created	Topik dibuat
+Topic closed	Topik ditutup
+Topic reopened	Topik dibuka kembali
+Topic renamed	Nama topik diubah
+Live stream scheduled	Siaran langsung dijadwalkan
+Group call scheduled	Panggilan grup dijadwalkan
+Live stream ended	Siaran langsung berakhir
+Group call ended	Panggilan grup berakhir
+Live stream started	Siaran langsung dimulai
+Group call started	Panggilan grup dimulai
+Joined Telegram	Bergabung ke Telegram
+Chat theme changed	Tema obrolan diubah
+Chat background changed	Latar obrolan diubah
+Auto-delete enabled	Hapus otomatis aktif
+Auto-delete disabled	Hapus otomatis nonaktif
+Screenshot taken	Tangkapan layar diambil
