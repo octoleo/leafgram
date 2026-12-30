@@ -9,8 +9,7 @@ Settings	Instellingen
 Back to chats	Terug naar chats
 Scrolling · Normal	Normaal scrollen
 Scrolling · Reversed	Omgekeerd scrollen
-Turn off standby	Stand-by uit
-Enable standby	Stand-by aan
+Standby	Stand-by
 Forget this reader	E-reader vergeten
 Lock LeafGram	LeafGram vergrendelen
 Test connection	Verbinding testen
@@ -138,3 +137,64 @@ Remove local session	Lokale sessie wissen
 Telegram confirmed a new encryption key. No login was attempted.	Telegram heeft een nieuwe versleutelingssleutel bevestigd. Er is geen aanmeldpoging gedaan.
 Checking password…	Wachtwoord controleren…
 Session only · sign in again after closing	Alleen deze sessie · meld je na het sluiten opnieuw aan
+Reactions	Reacties
+Reaction unavailable	Reactie niet beschikbaar
+Select again to remove	Kies opnieuw om te verwijderen
+Remove reaction	Reactie verwijderen
+Sponsored	Gesponsord
+Recommended	Aanbevolen
+Sponsor info	Sponsorinfo
+Report	Melden
+View photo	Foto bekijken
+Reply	Beantwoorden
+Refresh failed	Vernieuwen mislukt
+Latest messages	Nieuwste berichten
+Right for actions	Pijl naar rechts voor acties
+Open link	Link openen
+Link address	Linkadres
+Delete	Verwijderen
+In reply to	Als antwoord op
+Original message	Oorspronkelijk bericht
+Message deleted	Bericht verwijderd
+Message options	Berichtopties
+Open original	Origineel openen
+Could not load original	Kan origineel niet laden
+Channel post	Kanaalbericht
+Service message	Servicebericht
+Delete for me	Verwijder voor mij
+Delete for everyone	Verwijder voor iedereen
+This cannot be undone.	Dit kan niet ongedaan worden gemaakt.
+Deletion unconfirmed	Verwijdering niet bevestigd
+Channel created	Kanaal gemaakt
+Group created	Groep gemaakt
+Channel renamed	Kanaalnaam gewijzigd
+Group renamed	Groepsnaam gewijzigd
+Channel photo changed	Kanaalfoto gewijzigd
+Group photo changed	Groepsfoto gewijzigd
+Channel photo removed	Kanaalfoto verwijderd
+Group photo removed	Groepsfoto verwijderd
+Message pinned	Bericht vastgezet
+Joined the channel	Lid geworden van het kanaal
+Joined the group	Lid geworden van de groep
+Members added	Leden toegevoegd
+Member added	Lid toegevoegd
+Left the channel	Kanaal verlaten
+Left the group	Groep verlaten
+Member removed	Lid verwijderd
+Group upgraded	Groep omgezet in supergroep
+Topic created	Onderwerp gemaakt
+Topic closed	Onderwerp gesloten
+Topic reopened	Onderwerp heropend
+Topic renamed	Onderwerp hernoemd
+Live stream scheduled	Livestream gepland
+Group call scheduled	Groepsgesprek gepland
+Live stream ended	Livestream beëindigd
+Group call ended	Groepsgesprek beëindigd
+Live stream started	Livestream gestart
+Group call started	Groepsgesprek gestart
+Joined Telegram	Nu op Telegram
+Chat theme changed	Chatthema gewijzigd
+Chat background changed	Chatachtergrond gewijzigd
+Auto-delete enabled	Automatisch verwijderen aan
+Auto-delete disabled	Automatisch verwijderen uit
+Screenshot taken	Schermafbeelding gemaakt

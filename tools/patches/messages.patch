@@ -1,0 +1,13 @@
+--- a/luagram/messages.lua
++++ b/luagram/messages.lua
+@@ -35,8 +35,9 @@
+         date = raw.date, edited = raw.edit_date, outgoing = raw.out or false,
+         text = raw.message or "", entities = raw.entities, kind = kind, alt = alt,
+-        reply_to = raw.reply_to and raw.reply_to.reply_to_msg_id,
++        reply_to = raw.reply_to and not raw.reply_to.reply_to_peer_id and raw.reply_to.reply_to_msg_id,
+         comments = raw.replies and raw.replies.comments, media = media,
+         link = link, link_target = target, action = raw.action,
+         protected = not not protected, ttl = raw.ttl_period, reactions = raw.reactions,
++        reactions_are_possible = raw.reactions_are_possible,
+     }
+ end

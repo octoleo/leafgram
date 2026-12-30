@@ -12,6 +12,9 @@ LEAFGRAM_STUDIO_PUBLIC_KEY=$(node -e 'const c=require("node:crypto");process.std
     node tools/seal-studio.mjs "$LEAFGRAM_SEALED_FILE"
 LEAFGRAM_STUDIO_INPUT=1 bash tools/bundle
 test ! -e dist/leafgram/docs/studio.configuration.json
+bash tools/bundle --verify-studio
+printf '\n-- drift\n' >> dist/leafgram/inbox.lua
+if bash tools/bundle --verify-studio >/dev/null; then exit 1; fi
 if grep -Eq '217638119|6a558a97ee1438fd51d8af38bcf97da9|__APP_CONFIG_' dist/leafgram/provider.lua; then
     echo "Found plaintext or configuration markers in private provider." >&2
     exit 1
@@ -36,7 +39,11 @@ local login = assert(open(false))
 assert(login.login.api_id == 123 and login.login.api_hash == ("af"):rep(16))
 local unlock = assert(open(true))
 assert(not unlock.login and unlock.key == login.key and #unlock.key == 32 and calls == 2)
+ctx.lock = {net = true}
+assert(prompt.unlock_key(ctx) == unlock.key)
+ctx.lock = nil
 sealed.open = function() return nil, "auth_failed" end
+assert(not prompt.unlock_key(ctx))
 assert(select(2, open(false)) == "preview_recipient")
 LUA
 echo 'invalid' > "$LEAFGRAM_SEALED_FILE"

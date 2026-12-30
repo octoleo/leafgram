@@ -9,8 +9,7 @@ Settings	Настройки
 Back to chats	К чатам
 Scrolling · Normal	Прокрутка · Обычная
 Scrolling · Reversed	Обратная прокрутка
-Turn off standby	Отключить ожидание
-Enable standby	Включить ожидание
+Standby	Синхронизация в режиме ожидания
 Forget this reader	Забыть устройство
 Lock LeafGram	Заблокировать LeafGram
 Test connection	Проверить связь
@@ -138,3 +137,64 @@ Remove local session	Удалить локальный сеанс
 Telegram confirmed a new encryption key. No login was attempted.	Telegram подтвердил новый ключ шифрования. Вход не выполнялся.
 Checking password…	Проверка пароля…
 Session only · sign in again after closing	Только на этот сеанс · после закрытия войдите снова
+Reactions	Реакции
+Reaction unavailable	Реакция недоступна
+Select again to remove	Выберите ещё раз, чтобы убрать
+Remove reaction	Убрать реакцию
+Sponsored	Реклама
+Recommended	Рекомендуем
+Sponsor info	О рекламодателе
+Report	Пожаловаться
+View photo	Открыть фото
+Reply	Ответить
+Refresh failed	Не удалось обновить
+Latest messages	Последние сообщения
+Right for actions	Стрелка вправо открывает меню
+Open link	Открыть ссылку
+Link address	Адрес ссылки
+Delete	Удалить
+In reply to	В ответ на
+Original message	Исходное сообщение
+Message deleted	Сообщение удалено
+Message options	Действия с сообщением
+Open original	Открыть оригинал
+Could not load original	Не удалось загрузить оригинал
+Channel post	Публикация канала
+Service message	Служебное сообщение
+Delete for me	Удалить у меня
+Delete for everyone	Удалить у всех
+This cannot be undone.	Это действие нельзя отменить.
+Deletion unconfirmed	Удаление не подтверждено
+Channel created	Канал создан
+Group created	Группа создана
+Channel renamed	Канал переименован
+Group renamed	Группа переименована
+Channel photo changed	Фото канала изменено
+Group photo changed	Фото группы изменено
+Channel photo removed	Фото канала удалено
+Group photo removed	Фото группы удалено
+Message pinned	Сообщение закреплено
+Joined the channel	Подписка на канал
+Joined the group	Вступление в группу
+Members added	Участники добавлены
+Member added	Участник добавлен
+Left the channel	Выход из канала
+Left the group	Выход из группы
+Member removed	Участник удалён
+Group upgraded	Группа преобразована в супергруппу
+Topic created	Тема создана
+Topic closed	Тема закрыта
+Topic reopened	Тема снова открыта
+Topic renamed	Тема переименована
+Live stream scheduled	Трансляция запланирована
+Group call scheduled	Групповой звонок запланирован
+Live stream ended	Трансляция завершена
+Group call ended	Групповой звонок завершён
+Live stream started	Трансляция началась
+Group call started	Групповой звонок начался
+Joined Telegram	Теперь в Telegram
+Chat theme changed	Тема чата изменена
+Chat background changed	Фон чата изменён
+Auto-delete enabled	Автоудаление включено
+Auto-delete disabled	Автоудаление выключено
+Screenshot taken	Сделан снимок экрана

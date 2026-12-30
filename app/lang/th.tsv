@@ -9,8 +9,7 @@ Settings	ตั้งค่า
 Back to chats	กลับไปยังแชต
 Scrolling · Normal	เลื่อนแบบปกติ
 Scrolling · Reversed	เลื่อนแบบกลับทิศ
-Turn off standby	ปิดโหมดสแตนด์บาย
-Enable standby	เปิดโหมดสแตนด์บาย
+Standby	โหมดสแตนด์บาย
 Forget this reader	ลืมเครื่องอ่านนี้
 Lock LeafGram	ล็อก LeafGram
 Test connection	ทดสอบการเชื่อมต่อ
@@ -138,3 +137,64 @@ Remove local session	ลบเซสชันในเครื่อง
 Telegram confirmed a new encryption key. No login was attempted.	Telegram ยืนยันคีย์เข้ารหัสใหม่แล้ว ไม่มีการพยายามเข้าสู่ระบบ
 Checking password…	กำลังตรวจสอบรหัสผ่าน…
 Session only · sign in again after closing	เฉพาะครั้งนี้ · เมื่อปิดแล้วให้เข้าสู่ระบบอีกครั้ง
+Reactions	การแสดงความรู้สึก
+Reaction unavailable	ใช้ปฏิกิริยานี้ไม่ได้
+Select again to remove	เลือกอีกครั้งเพื่อลบ
+Remove reaction	ลบการแสดงความรู้สึก
+Sponsored	ได้รับการสนับสนุน
+Recommended	แนะนำ
+Sponsor info	ข้อมูลผู้สนับสนุน
+Report	รายงาน
+View photo	ดูรูปภาพ
+Reply	ตอบกลับ
+Refresh failed	รีเฟรชไม่สำเร็จ
+Latest messages	ข้อความล่าสุด
+Right for actions	กดขวาเพื่อดูเมนู
+Open link	เปิดลิงก์
+Link address	ที่อยู่ลิงก์
+Delete	ลบ
+In reply to	ตอบกลับ
+Original message	ข้อความต้นฉบับ
+Message deleted	ลบข้อความแล้ว
+Message options	ตัวเลือกข้อความ
+Open original	เปิดต้นฉบับ
+Could not load original	โหลดต้นฉบับไม่ได้
+Channel post	โพสต์ในช่อง
+Service message	ข้อความบริการ
+Delete for me	ลบสำหรับฉัน
+Delete for everyone	ลบสำหรับทุกคน
+This cannot be undone.	ไม่สามารถเลิกทำได้
+Deletion unconfirmed	ยังไม่ได้รับการยืนยันการลบ
+Channel created	สร้างช่องแล้ว
+Group created	สร้างกลุ่มแล้ว
+Channel renamed	เปลี่ยนชื่อช่องแล้ว
+Group renamed	เปลี่ยนชื่อกลุ่มแล้ว
+Channel photo changed	เปลี่ยนรูปช่องแล้ว
+Group photo changed	เปลี่ยนรูปกลุ่มแล้ว
+Channel photo removed	ลบรูปช่องแล้ว
+Group photo removed	ลบรูปกลุ่มแล้ว
+Message pinned	ปักหมุดข้อความแล้ว
+Joined the channel	เข้าร่วมช่องแล้ว
+Joined the group	เข้าร่วมกลุ่มแล้ว
+Members added	เพิ่มสมาชิกหลายคนแล้ว
+Member added	เพิ่มสมาชิกแล้ว
+Left the channel	ออกจากช่องแล้ว
+Left the group	ออกจากกลุ่มแล้ว
+Member removed	นำสมาชิกออกแล้ว
+Group upgraded	อัปเกรดเป็นซูเปอร์กรุ๊ปแล้ว
+Topic created	สร้างหัวข้อแล้ว
+Topic closed	ปิดหัวข้อแล้ว
+Topic reopened	เปิดหัวข้ออีกครั้งแล้ว
+Topic renamed	เปลี่ยนชื่อหัวข้อแล้ว
+Live stream scheduled	กำหนดเวลาไลฟ์สดแล้ว
+Group call scheduled	กำหนดเวลาโทรกลุ่มแล้ว
+Live stream ended	ไลฟ์สดจบแล้ว
+Group call ended	การโทรกลุ่มสิ้นสุดแล้ว
+Live stream started	เริ่มไลฟ์สดแล้ว
+Group call started	เริ่มการโทรกลุ่มแล้ว
+Joined Telegram	เข้าร่วม Telegram แล้ว
+Chat theme changed	เปลี่ยนธีมแชทแล้ว
+Chat background changed	เปลี่ยนพื้นหลังแชทแล้ว
+Auto-delete enabled	เปิดการลบอัตโนมัติแล้ว
+Auto-delete disabled	ปิดการลบอัตโนมัติแล้ว
+Screenshot taken	บันทึกภาพหน้าจอแล้ว

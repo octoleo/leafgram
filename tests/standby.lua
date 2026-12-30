@@ -6,7 +6,7 @@ package.loaded.provider = { unlock_key = function()
     if available then return key end
     return nil, "key_unavailable"
 end }
-package.loaded.vault = { load = function(_, k)
+package.loaded.vault = { exists = function() return true end, load = function(_, k)
     assert(k == key)
     return { api_id = 42, dc = 3, auth_key = string.rep("A", 256) }
 end }
@@ -75,6 +75,17 @@ available, complete = false, nil
 local stale = wake(4200, true)
 on_load(stale)
 assert(render(stale)["Could not refresh"] and not complete and stale.lock.interval == 1200)
-assert(standby.disable(app) and not standby.enabled(app) and not next(state))
+assert(standby.disable(app) and not standby.enabled(app) and state.standbyOptOut)
+assert(not standby.default(app) and not state.luagram_standby)
 assert(standby.start(wake(6000, true)).status == "off" and unlocks == 2)
+available = true
+state.standbyOptOut = nil
+assert(standby.default(app) and not standby.enabled(app))
+assert(standby.decline(app) and not standby.default(app))
+app.lockscreen.selected = true
+assert(standby.enable(app) and not state.standbyOptOut)
+state.luagram_standby.attempt = 42
+assert(not standby.default(app) and state.luagram_standby.attempt == 42)
+state.luagram_standby = nil
+assert(not standby.default(app) and standby.enabled(app))
 print("Standby consent, fresh wake, backoff and lock screen passed")

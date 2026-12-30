@@ -9,8 +9,7 @@ Settings	Ajustes
 Back to chats	Volver a chats
 Scrolling · Normal	Desplazamiento normal
 Scrolling · Reversed	Desplazamiento inverso
-Turn off standby	Desactivar reposo
-Enable standby	Activar reposo
+Standby	En espera
 Forget this reader	Olvidar este lector
 Lock LeafGram	Bloquear LeafGram
 Test connection	Probar conexión
@@ -138,3 +137,64 @@ Remove local session	Borrar sesión local
 Telegram confirmed a new encryption key. No login was attempted.	Telegram confirmó una nueva clave de cifrado. No se intentó iniciar sesión.
 Checking password…	Verificando contraseña…
 Session only · sign in again after closing	Solo esta sesión · vuelve a iniciar sesión al cerrar
+Reactions	Reacciones
+Reaction unavailable	Reacción no disponible
+Select again to remove	Vuelve a elegirla para quitarla
+Remove reaction	Quitar reacción
+Sponsored	Patrocinado
+Recommended	Recomendado
+Sponsor info	Sobre el patrocinador
+Report	Denunciar
+View photo	Ver foto
+Reply	Responder
+Refresh failed	Error al actualizar
+Latest messages	Últimos mensajes
+Right for actions	Flecha derecha para ver acciones
+Open link	Abrir enlace
+Link address	Dirección del enlace
+Delete	Eliminar
+In reply to	En respuesta a
+Original message	Mensaje original
+Message deleted	Mensaje eliminado
+Message options	Opciones del mensaje
+Open original	Abrir original
+Could not load original	No se pudo cargar el original
+Channel post	Publicación del canal
+Service message	Mensaje de servicio
+Delete for me	Eliminar para mí
+Delete for everyone	Eliminar para todos
+This cannot be undone.	Esta acción no se puede deshacer.
+Deletion unconfirmed	Eliminación sin confirmar
+Channel created	Canal creado
+Group created	Grupo creado
+Channel renamed	Canal renombrado
+Group renamed	Grupo renombrado
+Channel photo changed	Foto del canal cambiada
+Group photo changed	Foto del grupo cambiada
+Channel photo removed	Foto del canal eliminada
+Group photo removed	Foto del grupo eliminada
+Message pinned	Mensaje fijado
+Joined the channel	Se unió al canal
+Joined the group	Se unió al grupo
+Members added	Miembros añadidos
+Member added	Miembro añadido
+Left the channel	Salió del canal
+Left the group	Salió del grupo
+Member removed	Miembro eliminado
+Group upgraded	Grupo convertido en supergrupo
+Topic created	Tema creado
+Topic closed	Tema cerrado
+Topic reopened	Tema reabierto
+Topic renamed	Tema renombrado
+Live stream scheduled	Transmisión programada
+Group call scheduled	Llamada grupal programada
+Live stream ended	Transmisión finalizada
+Group call ended	Llamada grupal finalizada
+Live stream started	Transmisión iniciada
+Group call started	Llamada grupal iniciada
+Joined Telegram	Se unió a Telegram
+Chat theme changed	Tema del chat cambiado
+Chat background changed	Fondo del chat cambiado
+Auto-delete enabled	Autoeliminación activada
+Auto-delete disabled	Autoeliminación desactivada
+Screenshot taken	Captura de pantalla realizada

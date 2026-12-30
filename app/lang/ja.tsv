@@ -9,8 +9,7 @@ Settings	設定
 Back to chats	チャットに戻る
 Scrolling · Normal	スクロール・通常
 Scrolling · Reversed	スクロール・反転
-Turn off standby	待機中の同期を停止
-Enable standby	待機中の同期を開始
+Standby	待機中の同期
 Forget this reader	この端末を削除
 Lock LeafGram	LeafGram をロック
 Test connection	接続テスト
@@ -138,3 +137,64 @@ Remove local session	端末のセッションを削除
 Telegram confirmed a new encryption key. No login was attempted.	Telegram が新しい暗号鍵を確認しました。ログインは試行していません。
 Checking password…	パスワードを確認中…
 Session only · sign in again after closing	今回のみ · 閉じると再ログインが必要です
+Reactions	リアクション
+Reaction unavailable	このリアクションは利用できません
+Select again to remove	もう一度選ぶと取り消せます
+Remove reaction	リアクションを取り消す
+Sponsored	広告
+Recommended	おすすめ
+Sponsor info	広告主情報
+Report	報告
+View photo	写真を表示
+Reply	返信
+Refresh failed	更新できませんでした
+Latest messages	最新のメッセージ
+Right for actions	右キーで操作メニューを表示
+Open link	リンクを開く
+Link address	リンク先のアドレス
+Delete	削除
+In reply to	返信先
+Original message	元のメッセージ
+Message deleted	メッセージを削除しました
+Message options	メッセージの操作
+Open original	元のメッセージを開く
+Could not load original	元のメッセージを読み込めませんでした
+Channel post	チャンネルの投稿
+Service message	サービスメッセージ
+Delete for me	自分の画面から削除
+Delete for everyone	全員の画面から削除
+This cannot be undone.	この操作は取り消せません。
+Deletion unconfirmed	削除を確認できません
+Channel created	チャンネルを作成しました
+Group created	グループを作成しました
+Channel renamed	チャンネル名を変更しました
+Group renamed	グループ名を変更しました
+Channel photo changed	チャンネルの写真を変更しました
+Group photo changed	グループの写真を変更しました
+Channel photo removed	チャンネルの写真を削除しました
+Group photo removed	グループの写真を削除しました
+Message pinned	メッセージを固定しました
+Joined the channel	チャンネルに参加しました
+Joined the group	グループに参加しました
+Members added	複数のメンバーを追加しました
+Member added	メンバーを追加しました
+Left the channel	チャンネルを退出しました
+Left the group	グループを退出しました
+Member removed	メンバーを削除しました
+Group upgraded	スーパーグループに移行しました
+Topic created	トピックを作成しました
+Topic closed	トピックを閉じました
+Topic reopened	トピックを再開しました
+Topic renamed	トピック名を変更しました
+Live stream scheduled	ライブ配信を予約しました
+Group call scheduled	グループ通話を予約しました
+Live stream ended	ライブ配信が終了しました
+Group call ended	グループ通話が終了しました
+Live stream started	ライブ配信が始まりました
+Group call started	グループ通話が始まりました
+Joined Telegram	Telegram に登録しました
+Chat theme changed	チャットのテーマを変更しました
+Chat background changed	チャットの背景を変更しました
+Auto-delete enabled	自動削除を有効にしました
+Auto-delete disabled	自動削除を無効にしました
+Screenshot taken	スクリーンショットを撮りました

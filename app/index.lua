@@ -7,6 +7,7 @@ local ctx, ui, flow, testing, confirming, receiver, connection
 local home, settings, resumeInbox, forget
 
 local function cancel()
+    if ui and ui.release_thread then ui:release_thread() end
     if flow then flow:cancel() end
     if testing then testing:cancel() end
     if receiver then receiver:cancel() end
@@ -60,9 +61,7 @@ local function open(session, linked_client)
             done(...)
         end)
     end
-    local client = linked_client or require("luagram.client").new(io, session, {
-        device = "LeafGram / " .. ctx.device.model, system = "XTApp", version = require("app_version"),
-    })
+    local client = linked_client or require("luagram.client").new(io, session, require("identity")())
     receiver = require("receive").new(ctx, ui, function()
         cancel()
         if not vault.exists(ctx) then return info(tr("Session expired"), tr("Sign in")) end
@@ -71,7 +70,12 @@ local function open(session, linked_client)
             actions = {{text = tr("Forget this reader"), run = function() forget(home) end},
                 {text = tr("Back"), run = home}}})
     end)
-    require("chats").open(ctx, ui, client, home, settings, receiver)
+    require("chats").open(ctx, ui, client, home, settings, receiver, function()
+        if standby.default(ctx) then
+            confirming = "default"
+            ctx.lockscreen:set_default()
+        end
+    end)
 end
 
 local function unavailable(message)
@@ -178,7 +182,7 @@ local function enable()
     local ok, err = standby.enable(ctx)
     if ok then return settings() end
     if err == "confirmation_required" then
-        confirming = true
+        confirming = "settings"
         return ctx.lockscreen:set_default()
     end
     info(tr("Standby is off"), tr("Standby needs secure access to the saved session."), settings)
@@ -213,37 +217,38 @@ end
 function settings(resume)
     if resume then resumeInbox = resume end
     local actions, active = {}, standby.enabled(ctx)
-    local function add(text, fn)
-        actions[#actions + 1] = {text = text, run = fn}
+    local function add(text, icon, fn, toggle)
+        actions[#actions + 1] = {text = text, icon = icon, run = fn, toggle = toggle}
     end
     local function reverse()
         ctx.state.reverseScroll = not ctx.state.reverseScroll
+        if ctx.save_state then ctx:save_state() end
         settings()
     end
-    add(ctx.state.reverseScroll and tr("Scrolling · Reversed") or tr("Scrolling · Normal"), reverse)
+    add(ctx.state.reverseScroll and tr("Scrolling · Reversed") or tr("Scrolling · Normal"), "scroll", reverse, not not ctx.state.reverseScroll)
     if vault.exists(ctx) then
-        add(active and tr("Turn off standby") or tr("Enable standby"), active and disable or enable)
-        add(tr("Forget this reader"), forget)
-        add(tr("Lock LeafGram"), home)
+        add(tr("Standby"), "standby", active and disable or enable, not not active)
+        add(tr("Forget this reader"), "forget", forget)
+        add(tr("Lock LeafGram"), "lock", home)
     end
-    add(tr("Test connection"), network)
-    add(tr("Back to chats"), inbox)
-    ui:show({title = tr("Settings"), actions = actions, back = inbox,
-        body = tr("LeafGram uses the Telegram API.") .. "\n\n" ..
-            (ctx.state.reverseScroll and tr("Down shows older messages.") or tr("Up shows older messages.")) ..
+    add(tr("Test connection"), "network", network)
+    add(tr("Back to chats"), "back", inbox)
+    ui:show({title = tr("Settings"), actions = actions, back = inbox, menu = true, settings = true,
+        body = (ctx.state.reverseScroll and tr("Down shows older messages.") or tr("Up shows older messages.")) ..
             " " .. tr("Standby checks the unread count every ten minutes when enabled.")})
 end
 
 function home()
     cancel()
     local label = vault.exists(ctx) and tr("Unlock chats") or tr("Sign in")
-    ui:show({welcome = true, actions = {{text = label, run = link}}})
+    ui:show({welcome = true, intro = not vault.exists(ctx), actions = {{text = label, run = link}}})
 end
 
 function on_load(context)
     ctx = context
     if provider.prepare then provider.prepare(ctx) end
     require("i18n").init(ctx)
+    require("emoji").init(ctx)
     ui = require("screen").new(ctx)
     home()
 end
@@ -258,8 +263,14 @@ end
 
 function on_resume()
     if confirming then
+        local manual = confirming == "settings"
         confirming = nil
-        if ctx.lockscreen:is_default() then enable() else settings() end
+        if ctx.lockscreen:is_default() then
+            if manual then enable() else standby.enable(ctx) end
+        else
+            standby.decline(ctx)
+            if manual then settings() end
+        end
     end
 end
 

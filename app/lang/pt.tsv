@@ -9,8 +9,7 @@ Settings	Ajustes
 Back to chats	Voltar às conversas
 Scrolling · Normal	Rolagem normal
 Scrolling · Reversed	Rolagem invertida
-Turn off standby	Desativar espera
-Enable standby	Ativar espera
+Standby	Modo de espera
 Forget this reader	Esquecer este leitor
 Lock LeafGram	Bloquear LeafGram
 Test connection	Testar conexão
@@ -138,3 +137,64 @@ Remove local session	Apagar sessão local
 Telegram confirmed a new encryption key. No login was attempted.	O Telegram confirmou uma nova chave de criptografia. Não houve tentativa de login.
 Checking password…	Verificando a senha…
 Session only · sign in again after closing	Só nesta sessão · entre novamente após fechar
+Reactions	Reações
+Reaction unavailable	Reação indisponível
+Select again to remove	Selecione novamente para remover
+Remove reaction	Remover reação
+Sponsored	Patrocinado
+Recommended	Recomendado
+Sponsor info	Sobre o patrocinador
+Report	Denunciar
+View photo	Ver foto
+Reply	Responder
+Refresh failed	Falha ao atualizar
+Latest messages	Mensagens recentes
+Right for actions	Seta para a direita para ver ações
+Open link	Abrir link
+Link address	Endereço do link
+Delete	Excluir
+In reply to	Em resposta a
+Original message	Mensagem original
+Message deleted	Mensagem excluída
+Message options	Opções da mensagem
+Open original	Abrir original
+Could not load original	Não foi possível carregar o original
+Channel post	Publicação do canal
+Service message	Mensagem de serviço
+Delete for me	Excluir para mim
+Delete for everyone	Excluir para todos
+This cannot be undone.	Esta ação não pode ser desfeita.
+Deletion unconfirmed	Exclusão não confirmada
+Channel created	Canal criado
+Group created	Grupo criado
+Channel renamed	Nome do canal alterado
+Group renamed	Nome do grupo alterado
+Channel photo changed	Foto do canal alterada
+Group photo changed	Foto do grupo alterada
+Channel photo removed	Foto do canal removida
+Group photo removed	Foto do grupo removida
+Message pinned	Mensagem fixada
+Joined the channel	Entrou no canal
+Joined the group	Entrou no grupo
+Members added	Membros adicionados
+Member added	Membro adicionado
+Left the channel	Saiu do canal
+Left the group	Saiu do grupo
+Member removed	Membro removido
+Group upgraded	Grupo convertido em supergrupo
+Topic created	Tópico criado
+Topic closed	Tópico fechado
+Topic reopened	Tópico reaberto
+Topic renamed	Nome do tópico alterado
+Live stream scheduled	Transmissão ao vivo agendada
+Group call scheduled	Chamada de grupo agendada
+Live stream ended	Transmissão ao vivo encerrada
+Group call ended	Chamada de grupo encerrada
+Live stream started	Transmissão ao vivo iniciada
+Group call started	Chamada de grupo iniciada
+Joined Telegram	Entrou no Telegram
+Chat theme changed	Tema da conversa alterado
+Chat background changed	Fundo da conversa alterado
+Auto-delete enabled	Exclusão automática ativada
+Auto-delete disabled	Exclusão automática desativada
+Screenshot taken	Captura de tela feita

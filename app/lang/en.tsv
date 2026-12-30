@@ -9,8 +9,7 @@ Settings	Settings
 Back to chats	Back to chats
 Scrolling · Normal	Scrolling · Normal
 Scrolling · Reversed	Scrolling · Reversed
-Turn off standby	Turn off standby
-Enable standby	Enable standby
+Standby	Standby
 Forget this reader	Forget this reader
 Lock LeafGram	Lock LeafGram
 Test connection	Test connection
@@ -138,3 +137,64 @@ Remove local session	Remove local session
 Telegram confirmed a new encryption key. No login was attempted.	Telegram confirmed a new encryption key. No login was attempted.
 Checking password…	Checking password…
 Session only · sign in again after closing	Session only · sign in again after closing
+Reactions	Reactions
+Reaction unavailable	Reaction unavailable
+Select again to remove	Select again to remove
+Remove reaction	Remove reaction
+Sponsored	Sponsored
+Recommended	Recommended
+Sponsor info	Sponsor info
+Report	Report
+View photo	View photo
+Reply	Reply
+Refresh failed	Refresh failed
+Latest messages	Latest messages
+Right for actions	Right for actions
+Open link	Open link
+Link address	Link address
+Delete	Delete
+In reply to	In reply to
+Original message	Original message
+Message deleted	Message deleted
+Message options	Message options
+Open original	Open original
+Could not load original	Could not load original
+Channel post	Channel post
+Service message	Service message
+Delete for me	Delete for me
+Delete for everyone	Delete for everyone
+This cannot be undone.	This cannot be undone.
+Deletion unconfirmed	Deletion unconfirmed
+Channel created	Channel created
+Group created	Group created
+Channel renamed	Channel renamed
+Group renamed	Group renamed
+Channel photo changed	Channel photo changed
+Group photo changed	Group photo changed
+Channel photo removed	Channel photo removed
+Group photo removed	Group photo removed
+Message pinned	Message pinned
+Joined the channel	Joined the channel
+Joined the group	Joined the group
+Members added	Members added
+Member added	Member added
+Left the channel	Left the channel
+Left the group	Left the group
+Member removed	Member removed
+Group upgraded	Group upgraded
+Topic created	Topic created
+Topic closed	Topic closed
+Topic reopened	Topic reopened
+Topic renamed	Topic renamed
+Live stream scheduled	Live stream scheduled
+Group call scheduled	Group call scheduled
+Live stream ended	Live stream ended
+Group call ended	Group call ended
+Live stream started	Live stream started
+Group call started	Group call started
+Joined Telegram	Joined Telegram
+Chat theme changed	Chat theme changed
+Chat background changed	Chat background changed
+Auto-delete enabled	Auto-delete enabled
+Auto-delete disabled	Auto-delete disabled
+Screenshot taken	Screenshot taken

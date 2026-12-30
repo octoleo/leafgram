@@ -9,8 +9,7 @@ Settings	Val
 Back to chats	Till chattarna
 Scrolling · Normal	Normal rullning
 Scrolling · Reversed	Omvänd rullning
-Turn off standby	Stäng av viloläge
-Enable standby	Aktivera viloläge
+Standby	Viloläge
 Forget this reader	Glöm läsplattan
 Lock LeafGram	Lås LeafGram
 Test connection	Testa anslutning
@@ -138,3 +137,64 @@ Remove local session	Ta bort lokal session
 Telegram confirmed a new encryption key. No login was attempted.	Telegram bekräftade en ny krypteringsnyckel. Inget inloggningsförsök gjordes.
 Checking password…	Kontrollerar lösenord…
 Session only · sign in again after closing	Endast denna session · logga in igen efter stängning
+Reactions	Reaktioner
+Reaction unavailable	Reaktionen är inte tillgänglig
+Select again to remove	Välj igen för att ta bort
+Remove reaction	Ta bort reaktion
+Sponsored	Sponsrat
+Recommended	Rekommenderat
+Sponsor info	Om sponsorn
+Report	Rapportera
+View photo	Visa foto
+Reply	Svara
+Refresh failed	Kunde inte uppdatera
+Latest messages	Senaste meddelanden
+Right for actions	Högerpil för åtgärder
+Open link	Öppna länk
+Link address	Länkadress
+Delete	Ta bort
+In reply to	Som svar på
+Original message	Ursprungligt meddelande
+Message deleted	Meddelandet borttaget
+Message options	Meddelandealternativ
+Open original	Öppna originalet
+Could not load original	Kunde inte läsa in originalet
+Channel post	Kanalinlägg
+Service message	Servicemeddelande
+Delete for me	Ta bort för mig
+Delete for everyone	Ta bort för alla
+This cannot be undone.	Detta går inte att ångra.
+Deletion unconfirmed	Borttagning inte bekräftad
+Channel created	Kanalen skapades
+Group created	Gruppen skapades
+Channel renamed	Kanalens namn ändrades
+Group renamed	Gruppens namn ändrades
+Channel photo changed	Kanalbilden ändrades
+Group photo changed	Gruppbilden ändrades
+Channel photo removed	Kanalbilden togs bort
+Group photo removed	Gruppbilden togs bort
+Message pinned	Meddelandet fästes
+Joined the channel	Gick med i kanalen
+Joined the group	Gick med i gruppen
+Members added	Medlemmar tillagda
+Member added	Medlem tillagd
+Left the channel	Lämnade kanalen
+Left the group	Lämnade gruppen
+Member removed	Medlem borttagen
+Group upgraded	Gruppen blev en supergrupp
+Topic created	Ämnet skapades
+Topic closed	Ämnet stängdes
+Topic reopened	Ämnet öppnades igen
+Topic renamed	Ämnet bytte namn
+Live stream scheduled	Livesändning schemalagd
+Group call scheduled	Gruppsamtal schemalagt
+Live stream ended	Livesändningen avslutades
+Group call ended	Gruppsamtalet avslutades
+Live stream started	Livesändningen startade
+Group call started	Gruppsamtalet startade
+Joined Telegram	Gick med i Telegram
+Chat theme changed	Chattema ändrat
+Chat background changed	Chattbakgrund ändrad
+Auto-delete enabled	Automatisk radering på
+Auto-delete disabled	Automatisk radering av
+Screenshot taken	Skärmbild tagen

@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# Optional fixture regeneration. No account, Telegram media or downloaded
+# files. ImageMagick's independent decoder supplies the reference luma.
+set -euo pipefail
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
+work=$(mktemp -d)
+trap 'rm -rf -- "$work"' EXIT
+mkdir "$work"/{jpeg,stripped}
+
+encode() {
+    local dir=$1 size=$2 sampling=$3 quality=$4 optimize=$5 suffix=$6
+    local out="$work/$dir/$size$suffix" type=TrueColor source='gradient:#173671-#e8c776'
+    local channel=(-colorspace YCbCr -channel R -separate)
+    if [[ $sampling == mono ]]; then
+        source=gradient:black-white
+        type=Grayscale
+        sampling=1x1
+        channel=()
+    fi
+    convert -size "$size" "$source" -type "$type" -quality "$quality" \
+        -sampling-factor "$sampling" -define "jpeg:optimize-coding=$optimize" "$out.jpg"
+    convert "$out.jpg" "${channel[@]}" -depth 8 "gray:$out.raw"
+}
+
+for size in 320x320 320x191 110x149 48x48 15x17 1x1; do
+    for sampling in 2x2 2x1 1x1; do
+        encode jpeg "$size" "$sampling" 72 true "-$sampling"
+    done
+done
+for size in 320x320 47x53; do encode jpeg "$size" mono 90 true -mono; done
+for size in 40x40 40x23 17x31 6x7 56x64; do encode stripped "$size" 2x2 20 false ''; done
+convert -size 321x123 gradient: "$work/jpeg/oversized.jpg"
+convert -size 120x120 gradient: -interlace Plane "$work/jpeg/progressive.jpg"
+tar -C "$work" --format=ustar --owner=0 --group=0 --sort=name --mtime=@0 -cf - jpeg stripped |
+    gzip -9n | base64 > images.tar.gz.b64

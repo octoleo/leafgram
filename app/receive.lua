@@ -67,14 +67,21 @@ end
 function M.changed(before, after)
     if not after then return false end
     if #before.items ~= #after.items then return true end
+    if after.account then
+        local a, b = before.account or {}, after.account
+        if a.title ~= b.title or (a.avatar or {}).id ~= (b.avatar or {}).id then return true end
+    end
     if (before.next_page == nil) ~= (after.next_page == nil) then return true end
     for index, item in ipairs(after.items) do
         local old = before.items[index]
         local a, b = old.latest or {}, item.latest or {}
+        local prev, next_photo = old.peer.avatar or {}, item.peer.avatar or {}
         if old.peer.id ~= item.peer.id or old.peer.kind ~= item.peer.kind
+            or prev.id ~= next_photo.id or prev.stripped ~= next_photo.stripped
             or old.peer.title ~= item.peer.title or old.top_id ~= item.top_id
             or old.date ~= item.date or old.unread ~= item.unread
-            or a.text ~= b.text or a.kind ~= b.kind then return true end
+            or a.text ~= b.text or a.kind ~= b.kind or a.outgoing ~= b.outgoing
+            or (a.from or {}).title ~= (b.from or {}).title then return true end
     end
     return false
 end

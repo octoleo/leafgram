@@ -9,8 +9,7 @@ Settings	설정
 Back to chats	대화 목록으로
 Scrolling · Normal	스크롤 · 기본
 Scrolling · Reversed	스크롤 · 반대
-Turn off standby	대기 동기화 끄기
-Enable standby	대기 동기화 켜기
+Standby	대기 중 동기화
 Forget this reader	이 기기 삭제
 Lock LeafGram	LeafGram 잠금
 Test connection	연결 테스트
@@ -138,3 +137,64 @@ Remove local session	로컬 세션 삭제
 Telegram confirmed a new encryption key. No login was attempted.	Telegram에서 새 암호화 키를 확인했습니다. 로그인을 시도하지 않았습니다.
 Checking password…	비밀번호 확인 중…
 Session only · sign in again after closing	이번에만 로그인 · 종료하면 다시 로그인해야 합니다
+Reactions	반응
+Reaction unavailable	사용할 수 없는 반응입니다
+Select again to remove	다시 선택하면 취소됩니다
+Remove reaction	반응 취소
+Sponsored	광고
+Recommended	추천
+Sponsor info	광고주 정보
+Report	신고
+View photo	사진 보기
+Reply	답장
+Refresh failed	새로고침 실패
+Latest messages	최신 메시지
+Right for actions	오른쪽 키로 메뉴 열기
+Open link	링크 열기
+Link address	링크 주소
+Delete	삭제
+In reply to	답장 대상
+Original message	원본 메시지
+Message deleted	메시지가 삭제되었습니다
+Message options	메시지 옵션
+Open original	원본 열기
+Could not load original	원본을 불러올 수 없습니다
+Channel post	채널 게시물
+Service message	서비스 메시지
+Delete for me	나에게서만 삭제
+Delete for everyone	모두에게서 삭제
+This cannot be undone.	이 작업은 되돌릴 수 없습니다.
+Deletion unconfirmed	삭제 여부를 확인할 수 없습니다
+Channel created	채널 생성
+Group created	그룹 생성
+Channel renamed	채널 이름 변경
+Group renamed	그룹 이름 변경
+Channel photo changed	채널 사진 변경
+Group photo changed	그룹 사진 변경
+Channel photo removed	채널 사진 삭제
+Group photo removed	그룹 사진 삭제
+Message pinned	메시지 고정
+Joined the channel	채널에 참여함
+Joined the group	그룹에 참여함
+Members added	여러 멤버 추가
+Member added	멤버 추가
+Left the channel	채널에서 나감
+Left the group	그룹에서 나감
+Member removed	멤버 내보내기
+Group upgraded	슈퍼그룹으로 전환됨
+Topic created	주제 생성
+Topic closed	주제 닫힘
+Topic reopened	주제 다시 열림
+Topic renamed	주제 이름 변경
+Live stream scheduled	라이브 방송 예약
+Group call scheduled	그룹 통화 예약
+Live stream ended	라이브 방송 종료
+Group call ended	그룹 통화 종료
+Live stream started	라이브 방송 시작
+Group call started	그룹 통화 시작
+Joined Telegram	텔레그램에 가입함
+Chat theme changed	대화 테마 변경
+Chat background changed	대화 배경 변경
+Auto-delete enabled	자동 삭제 켜짐
+Auto-delete disabled	자동 삭제 꺼짐
+Screenshot taken	스크린샷 촬영

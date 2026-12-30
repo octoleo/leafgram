@@ -5,7 +5,7 @@ local transport, responses, queries = {}, {}, {}
 function transport:call(data, done)
     local q = tl.decode(data)
     if q._ == "invokeWithLayer" then q = q.query.query end
-    assert(q._ == "messages.getDialogs" and q.limit == 5 and q.hash == ("\0"):rep(8))
+    assert(q._ == "messages.getDialogs" and q.limit == 8 and q.hash == ("\0"):rep(8))
     queries[#queries + 1] = q
     local raw = assert(table.remove(responses, 1), "unexpected extra RPC")
     if type(raw) == "string" then return done(nil, raw, 400) end
@@ -40,10 +40,11 @@ long.message, long.out = ("猫"):rep(80), true
 table.insert(raw.messages, { _ = "message", peer_id = top.peer_id, date = 90, id = 8, message = "Older" })
 local first = assert(get(nil, raw))
 assert(first.items[1].latest.text == "Message 1" and first.items[1].latest.from.title == "Person 1")
-for i = 2, 5 do assert(not first.items[i].latest) end
+assert(first.items[2].latest.text == "Channel text")
+for i = 3, 6 do assert(not first.items[i].latest) end
 local last = assert(get(first.next_page))
-assert(not last.items[1].latest and not last.next_page and #queries == 1)
-local preview = last.items[2].latest
+assert(not last.next_page and #queries == 1)
+local preview = last.items[1].latest
 assert(preview.outgoing and utf8.len(preview.text) and #preview.text <= 160)
 
 -- Merge a pin-only slice with the ordinary stream. The continuation must
@@ -54,7 +55,7 @@ add(pins, 2, 79, true)
 add(pins, 3, 98, true)
 for i = 1, 5 do add(ordinary, i + 3, 110 - i * 10) end
 add(older, 3, 98) -- a pin returned again without its flag
-for i = 1, 4 do add(older, i + 8, 60 - i * 10) end
+for i = 1, 5 do add(older, i + 8, 60 - i * 10) end
 first = assert(get(nil, pins, ordinary))
 assert(not queries[2].exclude_pinned and queries[3].exclude_pinned and queries[3].offset_id == 0)
 local retry = first.next_page
@@ -65,10 +66,10 @@ last = assert(get(second.next_page))
 assert(not last.next_page and #queries == 5)
 local dates = {}
 for _, page in ipairs({first, second, last}) do
-    assert(#page.items <= 5)
+    assert(#page.items <= 6)
     for _, row in ipairs(page.items) do dates[#dates + 1] = row.date end
 end
-assert(table.concat(dates, ",") == "100,98,90,80,79,70,60,50,40,31,30,20")
+assert(table.concat(dates, ",") == "100,98,90,80,79,70,60,50,40,31,30,20,10")
 local partial = list(true)
 add(partial, 1, 1, true)
 add(partial, 2, 99)

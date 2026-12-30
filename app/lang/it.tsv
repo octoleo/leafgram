@@ -9,8 +9,7 @@ Settings	Opzioni
 Back to chats	Torna alle chat
 Scrolling · Normal	Scorrimento normale
 Scrolling · Reversed	Scorrimento inverso
-Turn off standby	Disattiva standby
-Enable standby	Attiva standby
+Standby	Standby
 Forget this reader	Dimentica il lettore
 Lock LeafGram	Blocca LeafGram
 Test connection	Verifica connessione
@@ -138,3 +137,64 @@ Remove local session	Elimina sessione locale
 Telegram confirmed a new encryption key. No login was attempted.	Telegram ha confermato una nuova chiave di cifratura. Nessun tentativo di accesso.
 Checking password…	Verifica della password…
 Session only · sign in again after closing	Solo per questa sessione · accedi di nuovo dopo la chiusura
+Reactions	Reazioni
+Reaction unavailable	Reazione non disponibile
+Select again to remove	Seleziona di nuovo per rimuoverla
+Remove reaction	Rimuovi reazione
+Sponsored	Sponsorizzato
+Recommended	Consigliato
+Sponsor info	Info sullo sponsor
+Report	Segnala
+View photo	Vedi foto
+Reply	Rispondi
+Refresh failed	Aggiornamento non riuscito
+Latest messages	Ultimi messaggi
+Right for actions	Freccia destra per le azioni
+Open link	Apri link
+Link address	Indirizzo del link
+Delete	Elimina
+In reply to	In risposta a
+Original message	Messaggio originale
+Message deleted	Messaggio eliminato
+Message options	Opzioni del messaggio
+Open original	Apri originale
+Could not load original	Impossibile caricare l’originale
+Channel post	Post del canale
+Service message	Messaggio di servizio
+Delete for me	Elimina per me
+Delete for everyone	Elimina per tutti
+This cannot be undone.	Questa azione è irreversibile.
+Deletion unconfirmed	Eliminazione non confermata
+Channel created	Canale creato
+Group created	Gruppo creato
+Channel renamed	Canale rinominato
+Group renamed	Gruppo rinominato
+Channel photo changed	Foto del canale modificata
+Group photo changed	Foto del gruppo modificata
+Channel photo removed	Foto del canale rimossa
+Group photo removed	Foto del gruppo rimossa
+Message pinned	Messaggio fissato
+Joined the channel	Ingresso nel canale
+Joined the group	Ingresso nel gruppo
+Members added	Membri aggiunti
+Member added	Membro aggiunto
+Left the channel	Uscita dal canale
+Left the group	Uscita dal gruppo
+Member removed	Membro rimosso
+Group upgraded	Gruppo convertito in supergruppo
+Topic created	Argomento creato
+Topic closed	Argomento chiuso
+Topic reopened	Argomento riaperto
+Topic renamed	Argomento rinominato
+Live stream scheduled	Diretta programmata
+Group call scheduled	Chiamata di gruppo programmata
+Live stream ended	Diretta terminata
+Group call ended	Chiamata di gruppo terminata
+Live stream started	Diretta avviata
+Group call started	Chiamata di gruppo avviata
+Joined Telegram	Iscrizione a Telegram
+Chat theme changed	Tema della chat modificato
+Chat background changed	Sfondo della chat modificato
+Auto-delete enabled	Eliminazione automatica attivata
+Auto-delete disabled	Eliminazione automatica disattivata
+Screenshot taken	Screenshot acquisito

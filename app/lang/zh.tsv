@@ -9,8 +9,7 @@ Settings	设置
 Back to chats	返回聊天
 Scrolling · Normal	滚动 · 正常
 Scrolling · Reversed	滚动 · 反向
-Turn off standby	关闭待机同步
-Enable standby	开启待机同步
+Standby	待机同步
 Forget this reader	忘记此阅读器
 Lock LeafGram	锁定 LeafGram
 Test connection	测试连接
@@ -138,3 +137,64 @@ Remove local session	删除本地会话
 Telegram confirmed a new encryption key. No login was attempted.	Telegram 已确认新的加密密钥。未尝试登录。
 Checking password…	正在验证密码…
 Session only · sign in again after closing	仅限本次使用 · 关闭后需重新登录
+Reactions	表情回应
+Reaction unavailable	无法使用此表情回应
+Select again to remove	再次选择即可移除
+Remove reaction	移除表情回应
+Sponsored	赞助内容
+Recommended	推荐
+Sponsor info	赞助商信息
+Report	举报
+View photo	查看照片
+Reply	回复
+Refresh failed	刷新失败
+Latest messages	最新消息
+Right for actions	按右键查看操作
+Open link	打开链接
+Link address	链接地址
+Delete	删除
+In reply to	回复
+Original message	原消息
+Message deleted	消息已删除
+Message options	消息选项
+Open original	打开原消息
+Could not load original	无法加载原消息
+Channel post	频道帖子
+Service message	服务消息
+Delete for me	仅为我删除
+Delete for everyone	为所有人删除
+This cannot be undone.	此操作无法撤销。
+Deletion unconfirmed	无法确认是否已删除
+Channel created	已创建频道
+Group created	已创建群组
+Channel renamed	频道已更名
+Group renamed	群组已更名
+Channel photo changed	已更换频道头像
+Group photo changed	已更换群组头像
+Channel photo removed	已移除频道头像
+Group photo removed	已移除群组头像
+Message pinned	已置顶消息
+Joined the channel	已加入频道
+Joined the group	已加入群组
+Members added	已添加多名成员
+Member added	已添加成员
+Left the channel	已退出频道
+Left the group	已退出群组
+Member removed	已移除成员
+Group upgraded	已升级为超级群组
+Topic created	已创建话题
+Topic closed	已关闭话题
+Topic reopened	已重新开启话题
+Topic renamed	话题已更名
+Live stream scheduled	已安排直播
+Group call scheduled	已安排群组通话
+Live stream ended	直播已结束
+Group call ended	群组通话已结束
+Live stream started	直播已开始
+Group call started	群组通话已开始
+Joined Telegram	已加入 Telegram
+Chat theme changed	已更改聊天主题
+Chat background changed	已更改聊天背景
+Auto-delete enabled	已开启自动删除
+Auto-delete disabled	已关闭自动删除
+Screenshot taken	已截屏

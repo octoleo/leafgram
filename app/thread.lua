@@ -5,73 +5,19 @@ local compose = require("compose")
 local line = require("screen").line
 local M = {}
 local layout = require("layout")
-local gap = 4
-
-local function fragment(frame, font, blocks, msg, text, name)
-    local width = frame.body
-    local wrap = "word"
-    for word in text:gmatch("%S+") do
-        if #word > 8192 or (font:measure(word) or width + 1) > width then wrap = "char" break end
-    end
-    local at = 1
-    while at <= #text do
-        local stop = at + 8192
-        if stop <= #text then stop = utf8.offset(text, 0, stop) end
-        local _, height, used = font:layout(text:sub(at, stop - 1), width, frame.fragment,
-            {line_gap = gap, wrap = wrap})
-        if not used or used < 1 then return false end
-        blocks[#blocks + 1] = {msg = msg, text = text:sub(at, at + used - 1), wrap = wrap,
-            h = height + frame.metadata + 30, name = at == 1 and name or name .. "  …", last = at + used > #text}
-        at = at + used
-    end
-    return true
-end
-
-local function paginate(ctx, frame, messages, options)
-    local result = {}
-    for i = #messages, 1, -1 do
-        local msg = messages[i]
-        local text = msg.text or ""
-        if msg.ttl or (msg.media and msg.media.ttl_seconds) then
-            text = tr("Disappearing message")
-        elseif msg.kind ~= "text" then
-            text = "[" .. tr(msg.kind) .. "]" .. " " .. text
-        end
-        local name = msg.outgoing and tr("You") or options.caption(msg.from or options.chat.peer)
-        if text == "" or not utf8.len(text) or not fragment(frame, ctx.fonts.medium, result, msg, text, name) then
-            result[#result + 1] = {msg = msg, name = name, text = tr("Open in Telegram"), h = frame.metadata * 2 + 30}
-        end
-    end
-    return result
-end
-
-local function stamp(ctx, msg)
-    if not msg.date then return "" end
-    local minute = (msg.date // 60 + (ctx.clock:now().offset_minutes or 0)) % 1440
-    return string.format("%02d:%02d", minute // 60, minute % 60)
-end
-
-local function bubble(ctx, g, f, b, top, selected)
-    local x = f.x + 16 + (b.msg.outgoing and f.indent or 0)
-    local fonts, time = ctx.fonts, f.metadata * 3 + 8
-    g:rect(x, top, f.bubble, b.h, {radius = 17, line_width = selected and 4 or 1})
-    if b.msg.outgoing then g:rect(x + f.bubble - 14, top + 16, 5, b.h - 32, {fill = true, radius = 2}) end
-    line(g, fonts.small, x + 16, top + 7, f.body - time - 6, f.metadata, b.name, {bold = true})
-    line(g, fonts.small, x + 16 + f.body - time, top + 7, time, f.metadata, stamp(ctx, b.msg), {align = "right"})
-    g:text_box(x + 16, top + f.metadata + 12, f.body, b.h - f.metadata - 30, b.text,
-        {font = fonts.medium, line_gap = gap, wrap = b.wrap or "word"})
-    return {x = x, y = top, msg = b.msg, w = f.bubble, h = b.h}
-end
-
+local bubbles = require("bubbles")
+local reactions = require("reactions")
+local glyph = require("glyphs")
+local emoji = require("emoji")
 local function draft_tail(text, font, width)
     -- After Done, keep the end of a long draft visible in the collapsed field.
     local last = text:gsub("%s+", " ")
-    if (font:measure(last) or 0) <= width then return last end
+    if (emoji.measure(font, last) or 0) <= width then return last end
     local lo, hi = 1, utf8.len(last)
     while lo < hi do
         local mid = (lo + hi) // 2
         local s = "…" .. last:sub(utf8.offset(last, mid))
-        if (font:measure(s) or 0) > width then lo = mid + 1 else hi = mid end
+        if (emoji.measure(font, s) or 0) > width then lo = mid + 1 else hi = mid end
     end
     return "…" .. last:sub(utf8.offset(last, lo))
 end
@@ -79,8 +25,24 @@ end
 function M.open(ctx, ui, opt)
     local chat, peer = opt.chat, opt.chat.peer
     local page = {title = opt.caption(peer), back = opt.back, label = opt.label}
+    local photos = require("photos").new(ctx, ui, page, peer, opt.photo, opt.dc, opt.background)
     local blocks, tail, range, visible, pendingRead, acknowledged
     local draft, editor, quote, status, busy = "", nil, nil, nil, false
+    local pendingPhotos, reading, disposed
+    function page.dispose()
+        if disposed then return end
+        disposed = true
+        if pendingPhotos and pendingPhotos.cancel then pendingPhotos:cancel() end
+        if pendingRead and pendingRead.cancel then pendingRead:cancel() end
+        if editor then editor:close() end
+        photos:close()
+        draft, editor, quote, visible, blocks, range = "", nil, nil, {}, {}, nil
+        opt.batch, opt.chat = nil, nil
+    end
+    function page.back()
+        ui:release_thread()
+        opt.back()
+    end
     -- Keep the newest page and at most 255 return offsets. After a very long
     -- read the last step back towards the present returns to the latest page.
     local offsets, depth = {0}, 1
@@ -91,7 +53,8 @@ function M.open(ctx, ui, opt)
         if ctx.budget then ctx.budget:extend() end
         range = batch
         local f = layout.conversation(ctx)
-        blocks = paginate(ctx, f, batch.items, opt)
+        photos:prepare(batch.items, f.body, f.photo)
+        blocks = bubbles.paginate(ctx, f, batch.items, opt, photos)
         tail = oldest and math.min(#blocks, 1) or #blocks
         if oldest then
             local h = 0
@@ -118,11 +81,13 @@ function M.open(ctx, ui, opt)
         opt.history(page, nil, function(batch)
             refreshing = false
             if not batch or range ~= previous or not page.at_latest() then return end
+            if page.hint then refresh() end
             if #batch.items ~= #range.items then return render(batch) end
             for i, msg in ipairs(batch.items) do
                 local old = range.items[i]
                 if old.id ~= msg.id or old.edited ~= msg.edited or old.text ~= msg.text
-                    or old.kind ~= msg.kind or old.protected ~= msg.protected or old.ttl ~= msg.ttl then
+                    or old.kind ~= msg.kind or old.protected ~= msg.protected or old.ttl ~= msg.ttl
+                    or reactions.changed(old, msg) then
                     return render(batch)
                 end
             end
@@ -161,8 +126,15 @@ function M.open(ctx, ui, opt)
                 load(depth + 1, range.before, false)
             end
         elseif tail < #blocks then tail = tail + 1
-        elseif depth > 1 then load(depth - 1, offsets[depth - 1], true) end
+        elseif depth > 1 then load(depth - 1, offsets[depth - 1], true)
+        elseif opt.sponsored and opt.sponsored:open(page, peer) then return end
         refresh()
+    end
+
+    -- Ask Telegram for the newest slice, even when reading older pages.
+    -- Never close the native editor, discard a quote or submit a draft.
+    local function latest()
+        if not busy then load(1, nil, false) end
     end
 
     local function edit()
@@ -218,15 +190,85 @@ function M.open(ctx, ui, opt)
         end
     end
 
+    local function react(msg)
+        if not opt.reactions or busy or editor or not reactions.available(msg) then return end
+        -- A new reaction strip can change the number of fragments in this
+        -- message. Preserve the currently visible message and its end.
+        local anchor, offset = blocks[tail], 0
+        while blocks[tail + offset + 1] and blocks[tail + offset + 1].msg == anchor.msg do
+            offset = offset + 1
+        end
+        opt.reactions(msg, function(changed)
+            if changed then
+                blocks = bubbles.paginate(ctx, layout.conversation(ctx), range.items, opt, photos)
+                tail = #blocks
+                for i = #blocks, 1, -1 do
+                    if blocks[i].msg == anchor.msg then
+                        tail = i
+                        while offset > 0 and blocks[tail - 1] and blocks[tail - 1].msg == anchor.msg do
+                            tail, offset = tail - 1, offset - 1
+                        end
+                        break
+                    end
+                end
+            end
+            ui:show(page)
+        end)
+    end
+
+    local function actions(msg)
+        if busy or editor then return end
+        local items = {}
+        local function back() ui:show(page) end
+        local function item(title, icon, callback)
+            items[#items + 1] = {text = title, icon = icon, run = function() back() callback() end}
+        end
+        if msg and msg.kind == "service" then msg = nil end
+        if msg and not (msg.ttl or (msg.media and msg.media.ttl_seconds)) then
+            if not peer.broadcast and msg.kind ~= "service" then
+                item(tr("Reply"), "reply", function()
+                    if quote == msg then quote = nil else quote = msg end
+                    refresh()
+                end)
+            end
+            if reactions.available(msg) then item(tr("Reactions"), "reaction", function() react(msg) end) end
+            if photos:has(msg) then item(tr("View photo"), "photo", function() photos:open(msg) end) end
+            if msg.link and not msg.protected and not peer.protected then
+                item(tr("Open in Telegram"), "link", function() opt.link(msg, back) end)
+            end
+            if opt.delete and require("deletion").available(msg) then
+                item(tr("Delete"), "delete", function()
+                    opt.delete(msg, function(removed)
+                        if disposed then return end
+                        back()
+                        if not removed then return end
+                        if quote == msg then quote = nil end
+                        for i, entry in ipairs(range.items) do
+                            if entry == msg then table.remove(range.items, i) break end
+                        end
+                        render(range)
+                        load(depth, offsets[depth], false)
+                    end)
+                end)
+            end
+        end
+        item(tr("Refresh"), "refresh", latest)
+        items[#items + 1] = {text = tr("Back"), icon = "back", run = back}
+        ui:show({menu = true, title = tr("Message options"), body = msg and opt.summary(msg) or page.title,
+            actions = items, back = back})
+    end
+
     function page.input(ev)
         local direction = ctx.state.reverseScroll and -1 or 1
         if ev.type == "key" then
             if ev.key == "up" then move(-direction)
             elseif ev.key == "down" then move(direction)
             elseif ev.key == "left" and blocks[tail] then select_message(blocks[tail].msg)
-            elseif ev.key == "right" then edit()
+            elseif ev.key == "right" then
+                if draft:find("%S") or quote then edit() else actions(blocks[tail] and blocks[tail].msg) end
             elseif ev.key == "ok" then
-                if draft:find("%S") then send() else edit() end
+                if peer.broadcast then actions(blocks[tail] and blocks[tail].msg)
+                elseif draft:find("%S") then send() else edit() end
             elseif ev.key == "back" and quote then quote = nil refresh()
             else return false end
         elseif ev.type == "pointer" then
@@ -234,16 +276,23 @@ function M.open(ctx, ui, opt)
             if ev.gesture == "swipe_down" then move(-direction)
             elseif ev.gesture == "swipe_up" then move(direction)
             elseif ev.gesture ~= "tap" then return false
-            elseif ev.y < f.y + f.header and not editor then
-                if ev.x < f.x + 72 then opt.back()
-                elseif ev.x >= f.right - 82 then move(1)
-                elseif ev.x >= f.right - 160 then move(-1) end
+            elseif ev.y < f.y + f.header then
+                if ev.x < f.x + 72 and not editor then page.back()
+                elseif ev.x >= f.right - 65 then move(1)
+                elseif ev.x >= f.right - 130 then move(-1)
+                elseif ev.x >= f.right - 196 then latest() end
             elseif ev.y >= f.top and ev.y < f.top + 2 * f.radius + 22 then
-                if ev.x >= f.send_x - f.radius - 10 then send() else edit() end
+                if peer.broadcast then
+                    if depth == 1 and tail == #blocks and opt.sponsored then opt.sponsored:open(page, peer) end
+                elseif ev.x >= f.send_x - f.radius - 10 then send() else edit() end
             elseif not editor and not busy then
                 for _, r in ipairs(visible or {}) do
                     if ev.x >= r.x and ev.x < r.x + r.w and ev.y >= r.y and ev.y < r.y + r.h then
-                        select_message(r.msg)
+                        if r.service then return true end
+                        if r.react and ((ev.x >= r.react and ev.y <= r.text_y + 6)
+                            or (r.counts and ev.y >= r.counts)) then react(r.msg)
+                        elseif r.photo and ev.y >= r.text_y then photos:open(r.msg)
+                        else actions(r.msg) end
                         break
                     end
                 end
@@ -254,12 +303,38 @@ function M.open(ctx, ui, opt)
 
     -- Defer acknowledgements until a message has actually been drawn.
     local function acknowledge(id)
-        if pendingRead or not id or id <= (acknowledged or chat.read_id or 0) or busy then return end
+        if pendingRead or reading or not id or id <= (acknowledged or chat.read_id or 0) or busy then return end
         pendingRead = ctx:after(1, function()
             pendingRead = nil
             if ui:active(page) and not busy then
-                acknowledged = id
-                opt.read(page, id)
+                reading = true
+                opt.read(page, id, function(ok)
+                    reading = false
+                    if disposed then return end
+                    if ok then acknowledged = id end
+                    local before = page.hint
+                    page.hint = not ok and tr("Read status unconfirmed") or nil
+                    if before ~= page.hint then refresh() end
+                end)
+            end
+        end)
+    end
+
+    local function visible_photo(msg)
+        if not ui:active(page) then return false end
+        for _, r in ipairs(visible or {}) do
+            if r.msg == msg and r.photo then return true end
+        end
+        return false
+    end
+
+    local function enhance()
+        if pendingPhotos or not opt.background then return end
+        pendingPhotos = ctx:after(10, function()
+            pendingPhotos = nil
+            if not ui:active(page) then return end
+            for _, r in ipairs(visible) do
+                if r.photo then photos:enhance(r.msg, visible_photo) end
             end
         end)
     end
@@ -268,13 +343,16 @@ function M.open(ctx, ui, opt)
         local fonts = ctx.fonts
         local f = layout.conversation(ctx, editor)
         local x, top, mid = f.x, f.top, f.y + f.header // 2
-        g:polyline({x+44,mid-16,x+28,mid,x+44,mid+16}, {line_width = 4})
-        local title_h = f.header - f.metadata - 15
-        line(g, fonts.large, x + 72, f.y + 6, f.w - 232, title_h, page.title, {bold = true})
-        line(g, fonts.small, x + 72, f.y + 6 + title_h, f.w - 232, f.metadata + 4, page.label)
-        local up, down = f.right - 126, f.right - 50
-        g:polyline({up-14,mid+6,up,mid-8,up+14,mid+6}, {line_width = 3})
-        g:polyline({down-14,mid-8,down,mid+6,down+14,mid-8}, {line_width = 3})
+        glyph(g, "back", x + 30, mid, 30)
+        if ctx.input.pointer then
+            line(g, fonts.medium, x + 56, f.y, f.w - 252, f.header, page.title, {bold = true})
+        else
+            line(g, fonts.medium, x + 56, f.y + 3, f.w - 252, f.header // 2, page.title, {bold = true})
+            line(g, fonts.small, x + 56, mid, f.w - 252, f.header // 2, tr("Right for actions"))
+        end
+        glyph(g, "refresh", f.right - 162, mid, 28)
+        glyph(g, "up", f.right - 98, mid, 30)
+        glyph(g, "down", f.right - 36, mid, 30)
         g:line(x + 16, f.y + f.header, f.right - 16, f.y + f.header, {line_width = 2})
         local hint = status or page.hint
         if not hint and quote then
@@ -295,13 +373,16 @@ function M.open(ctx, ui, opt)
             local b = blocks[i]
             if y - b.h < f.first then break end
             y = y - b.h
-            visible[#visible + 1] = bubble(ctx, g, f, b, y, quote == b.msg)
+            visible[#visible + 1] = bubbles.draw(ctx, g, f, b, y, quote == b.msg, photos)
+            if b.photo then enhance() end
             if not b.msg.outgoing and b.last and not read_id then read_id = b.msg.id end
             y = y - 12
         end
         if #blocks == 0 then line(g, fonts.medium, x + 24, f.first, f.w - 48, 50, tr("No messages yet")) end
         if peer.broadcast then
-            line(g, fonts.small, x + 24, top, f.w - 48, 78, tr("Read-only channel"), {align = "center"})
+            local below = depth == 1 and tail == #blocks and opt.sponsored and opt.sponsored:label(peer)
+            local footer = tr("Read-only channel") .. (below and "  ·  " .. below .. " ↓" or "")
+            line(g, fonts.small, x + 24, top, f.w - 48, 78, footer, {align = "center"})
         else
             local h = 2 * f.radius
             g:rect(x + 16, top + 5, f.field_w, h, {radius = f.radius, line_width = editor and 3 or 2})
@@ -313,15 +394,16 @@ function M.open(ctx, ui, opt)
             local active = draft:find("%S") ~= nil
             local cx, cy = f.send_x, top + f.radius + 5
             g:circle(cx, cy, f.radius, {fill = active, line_width = 2})
-            local pen = {line_width = 4, color = active and 0 or 15}
-            g:polyline({cx-13,cy-2,cx,cy-15,cx+13,cy-2}, pen)
-            g:line(cx, cy - 15, cx, cy + 15, pen)
+            glyph(g, "send", cx, cy, 32, active and 0 or 15)
         end
         acknowledge(read_id)
     end
 
+    ui:release_thread()
+    ui.thread = page
     ui:show(page)
     render(opt.batch)
+    opt.batch = nil
     return page
 end
 

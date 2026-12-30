@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Keep the decoder fixtures outside the app. Portable Lua has no io.popen.
+set -euo pipefail
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.."
+mkdir -p dist
+[[ ! -L dist ]] || { echo "Refusing a symlinked dist directory." >&2; exit 1; }
+stage=$(mktemp -d dist/.images.XXXXXXXX)
+trap 'rm -rf -- "$stage"' EXIT
+base64 --decode tests/fixtures/images.tar.gz.b64 |
+    tar -xz --no-same-owner --no-same-permissions -C "$stage"
+rm -rf -- dist/image-fixtures
+mv -- "$stage" dist/image-fixtures

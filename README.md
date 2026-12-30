@@ -10,7 +10,9 @@ The private [Studio](https://inkapp.xteink.com/studio) build can receive its pub
 
 Choose **Sign in** on the reader and scan the QR code from **Telegram → Settings → Devices → Link Desktop Device**. If Telegram requests two-step verification, enter the password on the reader. Each reader negotiates its own session with Telegram.
 
-The reader lists recent chats and supports history, replies and read receipts. The X4 Pro simulator has verified a new Telegram key and an encrypted pong. Account approval, two-step verification and restart still require live account testing. This build is for private testing.
+The inbox shows your Telegram name and photo above the six most recent conversations. Read channels, reply to individual messages, react, or check a photo in a larger view. The private X4 Pro simulator has been tested with a real account, including session restore, photos and a reversible channel reaction. Hardware and unattended network wakes still need testing.
+
+The sealed preview offers standby after sign-in. Accept the system lock-screen prompt for a ten-minute unread-count check over Wi-Fi. Disable it in **Settings → Standby**. The lock screen only displays counts and times. Access to the enrolled simulator is sufficient to reopen the test account, so keep that project private.
 
 ## Device and language targets
 

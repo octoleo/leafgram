@@ -9,8 +9,7 @@ Settings	Optionen
 Back to chats	Zurück zu Chats
 Scrolling · Normal	Scrollen · Normal
 Scrolling · Reversed	Scrollen · Umgekehrt
-Turn off standby	Standby ausschalten
-Enable standby	Standby einschalten
+Standby	Standby
 Forget this reader	Dieses Gerät entfernen
 Lock LeafGram	LeafGram sperren
 Test connection	Verbindung testen
@@ -138,3 +137,64 @@ Remove local session	Lokale Sitzung löschen
 Telegram confirmed a new encryption key. No login was attempted.	Telegram hat einen neuen Schlüssel bestätigt. Es gab keinen Anmeldeversuch.
 Checking password…	Passwort wird geprüft…
 Session only · sign in again after closing	Nur diese Sitzung · nach dem Schließen erneut anmelden
+Reactions	Reaktionen
+Reaction unavailable	Reaktion nicht verfügbar
+Select again to remove	Zum Entfernen erneut auswählen
+Remove reaction	Reaktion entfernen
+Sponsored	Gesponsert
+Recommended	Empfohlen
+Sponsor info	Infos zum Sponsor
+Report	Melden
+View photo	Foto ansehen
+Reply	Antworten
+Refresh failed	Aktualisierung fehlgeschlagen
+Latest messages	Neueste Nachrichten
+Right for actions	Rechts für Aktionen
+Open link	Link öffnen
+Link address	Linkadresse
+Delete	Löschen
+In reply to	Antwort auf
+Original message	Originalnachricht
+Message deleted	Nachricht gelöscht
+Message options	Nachrichtenoptionen
+Open original	Original öffnen
+Could not load original	Original konnte nicht geladen werden
+Channel post	Kanalbeitrag
+Service message	Systemnachricht
+Delete for me	Für mich löschen
+Delete for everyone	Für alle löschen
+This cannot be undone.	Dies kann nicht rückgängig gemacht werden.
+Deletion unconfirmed	Löschung nicht bestätigt
+Channel created	Kanal erstellt
+Group created	Gruppe erstellt
+Channel renamed	Kanal umbenannt
+Group renamed	Gruppe umbenannt
+Channel photo changed	Kanalbild geändert
+Group photo changed	Gruppenbild geändert
+Channel photo removed	Kanalbild entfernt
+Group photo removed	Gruppenbild entfernt
+Message pinned	Nachricht angeheftet
+Joined the channel	Kanal beigetreten
+Joined the group	Gruppe beigetreten
+Members added	Mitglieder hinzugefügt
+Member added	Mitglied hinzugefügt
+Left the channel	Kanal verlassen
+Left the group	Gruppe verlassen
+Member removed	Mitglied entfernt
+Group upgraded	Gruppe in Supergruppe umgewandelt
+Topic created	Thema erstellt
+Topic closed	Thema geschlossen
+Topic reopened	Thema wieder geöffnet
+Topic renamed	Thema umbenannt
+Live stream scheduled	Livestream geplant
+Group call scheduled	Gruppenanruf geplant
+Live stream ended	Livestream beendet
+Group call ended	Gruppenanruf beendet
+Live stream started	Livestream gestartet
+Group call started	Gruppenanruf gestartet
+Joined Telegram	Jetzt bei Telegram
+Chat theme changed	Chatdesign geändert
+Chat background changed	Chat-Hintergrund geändert
+Auto-delete enabled	Automatisches Löschen aktiviert
+Auto-delete disabled	Automatisches Löschen deaktiviert
+Screenshot taken	Bildschirmfoto aufgenommen

@@ -9,8 +9,7 @@ Settings	Nastavení
 Back to chats	Zpět na chaty
 Scrolling · Normal	Běžné posouvání
 Scrolling · Reversed	Obrácené posouvání
-Turn off standby	Vypnout pohotovost
-Enable standby	Zapnout pohotovost
+Standby	Pohotovostní režim
 Forget this reader	Zapomenout čtečku
 Lock LeafGram	Zamknout LeafGram
 Test connection	Test připojení
@@ -138,3 +137,64 @@ Remove local session	Smazat místní relaci
 Telegram confirmed a new encryption key. No login was attempted.	Telegram potvrdil nový šifrovací klíč. K pokusu o přihlášení nedošlo.
 Checking password…	Ověřování hesla…
 Session only · sign in again after closing	Jen tato relace · po zavření se přihlaste znovu
+Reactions	Reakce
+Reaction unavailable	Reakce není dostupná
+Select again to remove	Opětovným výběrem reakci odeberete
+Remove reaction	Odebrat reakci
+Sponsored	Sponzorováno
+Recommended	Doporučeno
+Sponsor info	O sponzorovi
+Report	Nahlásit
+View photo	Zobrazit fotku
+Reply	Odpovědět
+Refresh failed	Aktualizace se nezdařila
+Latest messages	Nejnovější zprávy
+Right for actions	Šipka vpravo otevře nabídku akcí
+Open link	Otevřít odkaz
+Link address	Adresa odkazu
+Delete	Smazat
+In reply to	Odpověď na
+Original message	Původní zpráva
+Message deleted	Zpráva smazána
+Message options	Možnosti zprávy
+Open original	Otevřít původní zprávu
+Could not load original	Původní zprávu se nepodařilo načíst
+Channel post	Příspěvek v kanálu
+Service message	Služební zpráva
+Delete for me	Smazat pro mě
+Delete for everyone	Smazat pro všechny
+This cannot be undone.	Tuto akci nelze vrátit zpět.
+Deletion unconfirmed	Smazání nebylo potvrzeno
+Channel created	Kanál vytvořen
+Group created	Skupina vytvořena
+Channel renamed	Kanál přejmenován
+Group renamed	Skupina přejmenována
+Channel photo changed	Fotka kanálu změněna
+Group photo changed	Fotka skupiny změněna
+Channel photo removed	Fotka kanálu odebrána
+Group photo removed	Fotka skupiny odebrána
+Message pinned	Zpráva připnuta
+Joined the channel	Připojení ke kanálu
+Joined the group	Připojení ke skupině
+Members added	Členové přidáni
+Member added	Člen přidán
+Left the channel	Opuštění kanálu
+Left the group	Opuštění skupiny
+Member removed	Člen odebrán
+Group upgraded	Skupina převedena na superskupinu
+Topic created	Téma vytvořeno
+Topic closed	Téma uzavřeno
+Topic reopened	Téma znovu otevřeno
+Topic renamed	Téma přejmenováno
+Live stream scheduled	Živý přenos naplánován
+Group call scheduled	Skupinový hovor naplánován
+Live stream ended	Živý přenos ukončen
+Group call ended	Skupinový hovor ukončen
+Live stream started	Živý přenos zahájen
+Group call started	Skupinový hovor zahájen
+Joined Telegram	Registrace na Telegramu
+Chat theme changed	Motiv chatu změněn
+Chat background changed	Pozadí chatu změněno
+Auto-delete enabled	Automatické mazání zapnuto
+Auto-delete disabled	Automatické mazání vypnuto
+Screenshot taken	Pořízen snímek obrazovky
