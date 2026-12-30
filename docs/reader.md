@@ -55,6 +55,8 @@ The saved session uses AES-256-GCM with a fresh nonce for each write. The privat
 
 ### App PIN
 
+The first time you choose **Settings → Lock Papergram** without a PIN, select **Set PIN** to create one and lock, or **No, lock without PIN** to lock and skip future offers. **Cancel** returns to Settings without saving a choice. With no PIN, anyone using the reader can tap **Unlock chats** to reopen the inbox. Telegram sign-in never offers a local PIN.
+
 In a saved session, open **Settings → App PIN**, choose 4 to 12 digits and enter them twice. Leading zeros count. The eye shows or hides the current entry. **Settings → Lock Papergram** closes the inbox and disconnects. After locking or reopening Papergram, select **Unlock chats** and enter the PIN. Changing or removing it requires the current PIN.
 
 The PIN protects the foreground interface. The vault stores a salted verifier inside the encrypted session. Telegram two-step verification and the session encryption key remain independent. The third incorrect attempt starts a five-second delay. Further failures double it up to five minutes. The delay survives reopening the app. A forgotten PIN requires clearing the app’s private data, re-enrolling the simulator and signing in again. Revoke the previous session in Telegram’s **Settings → Devices**.

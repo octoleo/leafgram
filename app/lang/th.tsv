@@ -234,3 +234,6 @@ Telegram cloud chats are not end-to-end encrypted.	แชตบนคลาว�
 Report an issue	รายงานปัญหา
 Scan with your phone to open GitHub Issues.	สแกนด้วยโทรศัพท์เพื่อเปิด GitHub Issues
 Include the app version and reader model. Keep passwords, login codes and private chats out of reports.	ระบุเวอร์ชันแอปและรุ่นเครื่องอ่าน อย่าใส่รหัสผ่าน รหัสเข้าสู่ระบบ หรือข้อความแชตส่วนตัวในรายงาน
+Set a PIN?	ตั้ง PIN ไหม
+A PIN protects chats on this reader only. It is separate from your Telegram password.	PIN ใช้ป้องกันแชตบนเครื่องอ่านนี้เท่านั้น และแยกจากรหัสผ่าน Telegram
+No, lock without PIN	ล็อกโดยไม่ตั้ง PIN

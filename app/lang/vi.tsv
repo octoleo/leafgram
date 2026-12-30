@@ -234,3 +234,6 @@ Telegram cloud chats are not end-to-end encrypted.	Trò chuyện đám mây trê
 Report an issue	Báo cáo sự cố
 Scan with your phone to open GitHub Issues.	Quét bằng điện thoại để mở GitHub Issues.
 Include the app version and reader model. Keep passwords, login codes and private chats out of reports.	Hãy ghi rõ phiên bản ứng dụng và mẫu máy đọc. Đừng đưa mật khẩu, mã đăng nhập hay nội dung trò chuyện riêng tư vào báo cáo.
+Set a PIN?	Đặt mã PIN?
+A PIN protects chats on this reader only. It is separate from your Telegram password.	Mã PIN chỉ bảo vệ cuộc trò chuyện trên máy đọc này và tách biệt với mật khẩu Telegram.
+No, lock without PIN	Khóa không dùng mã PIN

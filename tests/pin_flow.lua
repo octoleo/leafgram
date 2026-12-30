@@ -72,4 +72,46 @@ for _,choice in ipairs({"Cancel", "Remove PIN"}) do
     if choice == "Cancel" then assert(not page and saved == "123456") end
 end
 assert(not saved and page.title == "PIN removed")
+-- The offer belongs to an explicit Lock action, never Telegram sign-in.
+local locks, persisted = 0, false
+ctx.state = {}
+function ctx:save_state()
+    if self.full then return nil end
+    persisted = self.state.pinOfferDeclined
+    return true
+end
+local function close() locks = locks+1; page = nil end
+local function lock() pin.lock(ctx, ui, key, back, close) end
+lock()
+assert(page.title == "Set a PIN?")
+select_action("Cancel")
+assert(not page and locks == 0 and not persisted)
+lock()
+select_action("Set PIN")
+enter("Set PIN", "0042")
+enter("Confirm PIN", "0042")
+assert(locks == 1 and not page and saved == "0042")
+lock()
+assert(locks == 2 and not page)
+pin.settings(ctx, ui, key, back)
+select_action("Remove PIN")
+enter("Current PIN", "0042")
+select_action("Remove PIN")
+lock()
+select_action("No, lock without PIN")
+assert(locks == 3 and not page and persisted)
+ctx.state = {pinOfferDeclined = persisted}
+lock()
+assert(locks == 4 and not page and not saved)
+pin.settings(ctx, ui, key, back)
+enter("Set PIN", "0987")
+enter("Confirm PIN", "0987")
+assert(saved == "0987")
+lock()
+assert(locks == 5 and not page)
+assert(not vault.load(ctx, key))
+ctx.full, ctx.state, saved = true, {}, nil
+lock()
+select_action("No, lock without PIN")
+assert(locks == 6 and page.title == "Could not save update")
 print("PIN setup, confirmation mismatch, unlock, change and removal prompts passed")

@@ -250,7 +250,9 @@ function settings(resume)
             end)
         end
         add(tr("Forget this reader"), "forget", forget)
-        add(tr("Lock Papergram"), "lock", home)
+        add(tr("Lock Papergram"), "lock", function()
+            require("pin").lock(ctx, ui, sessionKey, settings, home)
+        end)
     end
     add(tr("Test connection"), "network", network)
     add(tr("About & support"), "info", about(settings))

@@ -128,6 +128,11 @@ local function reader()
     function t:see(text)
         self.drawn = {}
         on_draw(self, g)
+        if text == "Sign in" or text == "Link with Telegram" or text == "Telegram password" then
+            for label in pairs(self.drawn) do
+                assert(not label:find("PIN", 1, true), "Local PIN offered during Telegram sign-in")
+            end
+        end
         assert(self.drawn[text], text)
     end
     active = t
