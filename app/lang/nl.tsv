@@ -12,7 +12,6 @@ Scrolling · Reversed	Omgekeerd scrollen
 Standby	Stand-by
 Forget this reader	E-reader vergeten
 Lock Papergram	Papergram vergrendelen
-Test connection	Verbinding testen
 Down shows older messages.	Omlaag voor oudere berichten.
 Up shows older messages.	Omhoog voor oudere berichten.
 Standby checks the unread count every ten minutes when enabled.	In stand-by wordt het aantal ongelezen berichten elke 10 minuten opgehaald.
@@ -85,9 +84,6 @@ Check lock screen	Controleer vergrendeling
 Could not clear the saved count. Check storage and try again.	Aantal niet gewist. Controleer de opslag en probeer opnieuw.
 
 Checking Telegram…	Telegram testen…
-Contacting Telegram over Wi-Fi. No account or messages are needed.	Contact met Telegram via wifi. Geen account of berichten nodig.
-Telegram responded	Telegram reageert
-Secure WebSocket request failed.	Het verzoek via de beveiligde WebSocket-verbinding is mislukt.
 Check the clock	Controleer de klok
 Set the reader’s date and time and try again.	Stel datum en tijd in op de e-reader en probeer opnieuw.
 Could not connect	Verbinding mislukt
@@ -122,7 +118,6 @@ Telegram could not confirm the sign-in. Try again.	Telegram kon de aanmelding ni
 Could not link	Koppelen mislukt
 Requesting a fresh code…	Nieuwe code aanvragen…
 Continue	Doorgaan
-Check connection	Verbinding controleren
 On your phone, open Telegram.\nGo to Settings, then Devices.\nChoose Link Desktop Device and scan.	Open Telegram op je telefoon.\nInstellingen → Apparaten.\nKoppel een computer en scan.
 
 Session not saved	Sessie niet opgeslagen
@@ -133,7 +128,6 @@ Revoke this reader in Telegram under Settings and Devices.	Verwijder de e-reader
 Forget this reader?	E-reader vergeten?
 Delete the encrypted session and unread count from this reader. To revoke access on Telegram, remove this device in Telegram’s Devices menu too.	De versleutelde sessie en teller worden hier gewist. Verwijder de e-reader ook bij Apparaten in Telegram om de toegang in te trekken.
 Remove local session	Lokale sessie wissen
-Telegram confirmed a new encryption key. No login was attempted.	Telegram heeft een nieuwe versleutelingssleutel bevestigd. Er is geen aanmeldpoging gedaan.
 Checking password…	Wachtwoord controleren…
 Session only · sign in again after closing	Alleen deze sessie · meld je na het sluiten opnieuw aan
 Reactions	Reacties
@@ -238,3 +232,10 @@ Set a PIN?	Pincode instellen?
 A PIN protects chats on this reader only. It is separate from your Telegram password.	De pincode beschermt je chats alleen op deze e-reader. De code staat los van je Telegram-wachtwoord.
 No, exit without a PIN	Nee, sluiten zonder pincode
 Exit	Sluiten
+Reader activation	E-reader activeren
+Scan this public key with your phone camera and send it to the publisher of this private build.	Scan deze openbare sleutel met de camera van je telefoon en stuur hem naar de uitgever van deze privéversie.
+Open Papergram	Papergram openen
+Latest message	Laatste bericht
+Widget previews	Voorvertoning in widget
+Show the latest message on the dashboard? Xteink saves this text outside Papergram.	Het laatste bericht op het dashboard tonen? Xteink slaat deze tekst buiten Papergram op.
+Enable previews	Voorvertoning aanzetten

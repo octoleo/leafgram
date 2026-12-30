@@ -183,3 +183,35 @@ assert(not thread.refresh() and t:draw():find("Keep this draft"))
 t:key("back")
 assert(not thread.refresh())
 print("Inbox, scroll direction, conversation, Pro and Classic replies and receipts passed")
+
+-- Standby disabled, foreground refresh after a dropped connection. The
+-- retry is a fresh read using the same client and is bounded to one try.
+local wake = fixture(true)
+local function disconnect(method, reason)
+    local job = assert(wake.pending)
+    assert(job.method == method and not wake.overlap)
+    wake.pending = nil
+    job[method == "request" and 2 or #job](nil, reason)
+end
+local rows = {items = {{peer = alice, read_id = incoming.id}}}
+wake.state.standbyOptOut = true
+wake:finish("request", rows)
+wake:tap("Refresh")
+disconnect("request", "no_network")
+disconnect("request", "timeout")
+assert(not wake.pending and wake:draw():find("Could not load"))
+wake:tap("Refresh")
+wake:finish("request", rows)
+wake:tap("Alice")
+disconnect("history", "io_error")
+wake:finish("history", history)
+wake:draw()
+wake:touch(319,41)
+disconnect("history", "transport_failed")
+wake:finish("history", history)
+wake:touch(120,744)
+wake:type("Only once")
+wake:touch(423,402)
+disconnect("send", "timeout")
+assert(not wake.pending and wake.state.standbyOptOut)
+print("Foreground refresh reconnects with standby off and never repeats a send")

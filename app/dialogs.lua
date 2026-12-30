@@ -2,12 +2,47 @@
 -- request chat history to populate a row or retain an attachment in a cursor.
 local messages = require("luagram.messages")
 local peers = require("luagram.peers")
+local tl = require("luagram.tl")
 local M = {}
 local limit, max_pending = 6, 64
 M.limit = limit
 -- Fetch a few spare rows so removed basic groups and pins don't leave
 -- gaps. Only six are rendered. Telegram's own offset still drives paging.
 local fetch_limit = 8
+
+-- The inbox drops media and entity objects. Preserve their privacy flags
+-- so a caption or part of a spoiler cannot reappear on the Dynamic Desk.
+local function spoiler(raw)
+    if raw.media and raw.media.spoiler then return true end
+    for _,entity in ipairs(raw.entities or {}) do
+        if entity._ == "messageEntitySpoiler" then return true end
+    end
+end
+
+-- A restriction may belong to the conversation or its sender even when
+-- Telegram leaves the message's own restriction list empty. The generic
+-- peer projection does not carry those flags, so mark the local index.
+local function mark_restricted(index, entities)
+    for _,entity in ipairs(entities or {}) do
+        if entity.restricted or entity.restriction_reason or entity.left or entity.migrated_to
+            or entity._ == "userEmpty" or entity._ == "chatEmpty" then
+            local kind = entity._:match("^([a-z]+)")
+            local peer = index[kind .. ":" .. tl.decimal(entity.id)]
+            if peer then peer.restricted = true end
+        end
+    end
+end
+
+local function restricted(raw, msg)
+    if raw.restriction_reason or msg.peer.restricted or (msg.from and msg.from.restricted) then return true end
+    local forward = raw.fwd_from
+    if forward then
+        for _,key in ipairs({"from_id","saved_from_id","saved_from_peer"}) do
+            local p = peers.reference(forward[key])
+            if p and p.kind == "user" and p.id == "777000" then return true end
+        end
+    end
+end
 
 local function summary(raw, index)
     local msg = messages.project(raw, index)
@@ -21,11 +56,14 @@ local function summary(raw, index)
     if not utf8.len(text) then return end
     if #text > 160 then text = text:sub(1, utf8.offset(text, 0, 158) - 1) .. "…" end
     return {id = msg.id, date = msg.date, peer = msg.peer, from = msg.from,
-        kind = msg.kind, outgoing = msg.outgoing, text = text}
+        kind = msg.kind, outgoing = msg.outgoing, text = text,
+        spoiler = spoiler(raw), restricted = restricted(raw, msg)}
 end
 
 local function project(result)
     local page, index = messages.dialogs(result), peers.index(result)
+    mark_restricted(index, result.users)
+    mark_restricted(index, result.chats)
     page.account = require("account").find(index)
     local visible = {}
     for _, item in ipairs(page.items) do

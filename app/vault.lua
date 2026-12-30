@@ -8,6 +8,9 @@ local pin = require("pin_guard")
 local M = {}
 local private, aad = "session.lgs", "Papergram session "
 local min_size, max_size = 266 + 32, 274 + 32 -- LG01 with or without salt
+-- Only a foreground authentication can authorize a desk preview. Retain
+-- the encrypted record for comparison, never the PIN or decryption key.
+local preview_record
 
 local function valid_key(key)
     return type(key) == "string" and #key == 32
@@ -38,6 +41,12 @@ function M.has_pin(ctx)
     return bytes ~= nil and version:sub(3,3) == "P"
 end
 
+function M.can_preview(ctx)
+    if ctx.lock or not preview_record or not ctx.storage then return false end
+    local bytes, version = envelope(ctx)
+    return bytes == preview_record and version:sub(3,3) == "S"
+end
+
 local function unlock(ctx, key, digits)
     if not valid_key(key) then return nil, "invalid_key" end
     local bytes, version = envelope(ctx)
@@ -60,7 +69,8 @@ local function unlock(ctx, key, digits)
 end
 
 function M.load(ctx, key, digits)
-    local session, err, wait = unlock(ctx, key, digits)
+    local session, err, wait, bytes = unlock(ctx, key, digits)
+    if not ctx.lock then preview_record = session and bytes or nil end
     return session, err, wait
 end
 
@@ -103,12 +113,14 @@ function M.authorize_pin(ctx, key, current)
         local ok, why, bytes = write(ctx, session, key, version, guard)
         if not ok then return nil, why end
         if ctx.storage:read(private) ~= bytes then return nil, "write_failed" end
+        preview_record = digits == nil and bytes or nil
         return true
     end
 end
 
 -- A local deletion does not revoke a Telegram authorization.
 function M.erase(ctx)
+    preview_record = nil
     local ok, err = ctx.storage:remove(private)
     if ok then ctx.state.pin_delay = nil end
     return ok, err

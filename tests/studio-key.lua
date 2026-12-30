@@ -31,6 +31,7 @@ end
 function ctx.storage:write(name, bytes)
     assert(name == "studio-x25519.key" and bytes == private and not saved)
     if fault == "write" then return nil, "limit_exceeded" end
+    if fault == "dropped" then return true end
     saved, writes = bytes, writes + 1
     return true
 end
@@ -47,7 +48,10 @@ function ctx.files:write(name, text)
     card, exports = text, exports + 1
     return true
 end
-function ctx.hex:encode(bytes) return hex(bytes) end
+function ctx.hex:encode(bytes)
+    if fault == "encode" then return hex(bytes):upper() end
+    return hex(bytes)
+end
 function ctx.hex:decode(text) return raw(text) end
 function ctx.budget:extend() extended = extended + 1 end
 function ctx.crypto:x25519_keypair()
@@ -86,12 +90,30 @@ end
 local function fails(expected, value, err)
     assert(value == nil and err == expected, tostring(err))
 end
+local provider = dofile("tools/studio-input.lua")
+package.loaded.studio_key = studio
 fails("not_found", studio.open(ctx, envelope))
 assert(created == 0 and not card)
-for _, issue in ipairs({"read", "generate", "short", "write"}) do
+ctx.lock = {}
+fails("inactive", provider.public_key(ctx))
+fails("inactive", studio.public(ctx))
+ctx.lock = nil
+for _, issue in ipairs({"read", "generate", "short", "write", "dropped"}) do
     fault = issue
-    assert(not studio.prepare(ctx) and not saved and not card)
+    assert(not provider.public_key(ctx) and not saved and not card)
 end
+-- Activation works without a card. The public key must correspond to
+-- the stored identity, even if a different public key is on the card.
+fault = nil
+local files = ctx.files
+ctx.files = nil
+assert(provider.public_key(ctx) == hex(public))
+assert(saved == private and writes == 1 and not card)
+ctx.files, card = files, hex(sender)
+assert(provider.public_key(ctx) == hex(public) and card == hex(sender))
+fault = "encode"
+fails("invalid_key", provider.public_key(ctx))
+card = nil
 fault = "export"
 fails("io_error", studio.prepare(ctx))
 assert(saved == private and writes == 1 and not card)
@@ -100,6 +122,8 @@ fault = nil
 assert(studio.prepare(ctx) and exports == 1)
 -- A fresh module instance must recover its identity from private storage.
 studio = dofile("tools/studio-key.lua")
+package.loaded.studio_key = studio
+assert(provider.public_key(ctx) == hex(public))
 assert(studio.prepare(ctx) and exports == 1)
 card = nil
 assert(studio.prepare(ctx) and exports == 2)
@@ -110,6 +134,7 @@ for _, issue in ipairs({"read", "card_read", "public"}) do
     assert(not studio.prepare(ctx))
 end
 fault, saved = nil, "truncated"
+fails("invalid_key", provider.public_key(ctx))
 fails("invalid_key", studio.prepare(ctx))
 fails("invalid_key", studio.open(ctx, envelope))
 saved = private

@@ -40,9 +40,11 @@ function open(data, pair = device) {
 
 const dir = mkdtempSync(join(tmpdir(), 'papergram-seal-'));
 let counter = 0;
-function run(changes = {}, failure = '', output = join(dir, String(++counter))) {
+function run(changes = {}, failure = '', output = join(dir, String(++counter)), readerOutput) {
   const env = { ...input, ...changes };
-  const result = spawnSync(process.execPath, [cli, output], { env, encoding: 'utf8' });
+  const args = [cli, output];
+  if (readerOutput) args.push(readerOutput);
+  const result = spawnSync(process.execPath, args, { env, encoding: 'utf8' });
   assert.equal(result.status, failure ? 1 : 0);
   assert.equal(result.stdout, '');
   if (failure) {
@@ -54,6 +56,10 @@ function run(changes = {}, failure = '', output = join(dir, String(++counter))) 
     return output;
   }
   assert.equal(result.stderr, '');
+  return readEnvelope(output);
+}
+
+function readEnvelope(output) {
   assert.equal(statSync(output).mode & 0o077, 0);
   const encoded = readFileSync(output, 'utf8');
   assert.match(encoded, /^(?:[a-f0-9]{2})+$/);
@@ -95,7 +101,47 @@ try {
   const first = join(dir, '1');
   run({}, 'output file', first);
   assert.equal(readFileSync(first, 'utf8'), data.toString('hex'));
-  console.log('Studio publisher sealing, validation and authenticated decryption passed');
+
+  // The workflow always passes both output paths. Only enrollment should
+  // create the second file. Studio retains its original recovery key.
+  const unused = join(dir, 'unused');
+  run({ PAPERGRAM_READER_PUBLIC_KEY: '' }, '', undefined, unused);
+  assert.ok(!existsSync(unused));
+  const reader = generateKeyPairSync('x25519');
+  const dual = { PAPERGRAM_READER_PUBLIC_KEY: rawPublic(reader).toString('hex') };
+  const hardwareKey = Buffer.from(hkdfSync('sha256', Buffer.from(input.PAPERGRAM_VAULT_KEY, 'hex'),
+    rawPublic(reader), 'Papergram reader vault v1', 32)).toString('hex');
+  assert.notEqual(hardwareKey, input.PAPERGRAM_VAULT_KEY.toLowerCase());
+  function buildFor(pair, name) {
+    const path = join(dir, name);
+    const studioBytes = run({ PAPERGRAM_READER_PUBLIC_KEY: rawPublic(pair).toString('hex') }, '', undefined, path);
+    const readerBytes = readEnvelope(path);
+    assert.equal(open(studioBytes), open(data));
+    assert.throws(() => open(studioBytes, pair));
+    assert.throws(() => open(readerBytes, device));
+    return readerBytes;
+  }
+  const one = buildFor(reader, 'reader');
+  const two = buildFor(reader, 'update');
+  assert.notDeepEqual(one, two);
+  assert.equal(open(one, reader), expected + hardwareKey + '\n');
+  assert.equal(open(two, reader), open(one, reader));
+  const another = generateKeyPairSync('x25519');
+  assert.notEqual(open(buildFor(another, 'another'), another), open(one, reader));
+  for (const value of [input.PAPERGRAM_STUDIO_PUBLIC_KEY, 'A'.repeat(64), 'a'.repeat(63),
+    '0'.repeat(64), 'f'.repeat(64), 'invalid']) {
+    const path = run({ PAPERGRAM_READER_PUBLIC_KEY: value }, 'PAPERGRAM_READER_PUBLIC_KEY', undefined, unused);
+    assert.ok(!existsSync(path) && !existsSync(unused));
+  }
+  for (const value of [undefined, '', '0'.repeat(64), 'not-a-key']) {
+    const path = run({ ...dual, PAPERGRAM_VAULT_KEY: value }, 'PAPERGRAM_VAULT_KEY', undefined, unused);
+    assert.ok(!existsSync(path) && !existsSync(unused));
+  }
+  assert.ok(!existsSync(run(dual, 'output argument')));
+  assert.ok(!existsSync(run(dual, 'output argument', unused, unused)));
+  assert.ok(!existsSync(run(dual, 'output file', undefined, first)));
+  assert.equal(readFileSync(first, 'utf8'), data.toString('hex'));
+  console.log('Studio and reader enrollment, vault separation and authenticated decryption passed');
 } finally {
   rmSync(dir, { recursive: true, force: true });
 }

@@ -115,3 +115,23 @@ lock()
 select_action("No, exit without a PIN")
 assert(locks == 6 and page.title == "Could not save update")
 print("PIN setup, confirmation mismatch, unlock, change and removal prompts passed")
+
+-- Do not enable the PIN while a previous preview could still be visible.
+ctx.full = false
+ctx.state.widgetPreview = true
+ctx.widget = {publish=function() error("published during PIN setup") end}
+local safe = false
+function ctx.widget:clear(id)
+    assert(id == "latest" and not saved)
+    return safe
+end
+local function setup()
+    pin.settings(ctx, ui, key, back)
+    enter("Set PIN", "0032")
+    enter("Confirm PIN", "0032")
+end
+setup()
+assert(not saved and page.title=="PIN unavailable")
+safe = true
+setup()
+assert(saved=="0032" and not ctx.state.widgetPreview)

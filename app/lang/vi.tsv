@@ -12,7 +12,6 @@ Scrolling · Reversed	Cuộn ngược
 Standby	Chế độ chờ
 Forget this reader	Quên máy đọc này
 Lock Papergram	Khóa Papergram
-Test connection	Kiểm tra kết nối
 Down shows older messages.	Nhấn xuống để xem tin cũ.
 Up shows older messages.	Nhấn lên để xem tin cũ.
 Standby checks the unread count every ten minutes when enabled.	Khi ở chế độ chờ, máy kiểm tra số tin chưa đọc mỗi 10 phút.
@@ -85,9 +84,6 @@ Check lock screen	Kiểm tra màn hình khóa
 Could not clear the saved count. Check storage and try again.	Không thể xóa số đã lưu. Kiểm tra bộ nhớ rồi thử lại.
 
 Checking Telegram…	Kiểm tra Telegram…
-Contacting Telegram over Wi-Fi. No account or messages are needed.	Kết nối Telegram qua Wi-Fi. Không cần tài khoản hay tin nhắn.
-Telegram responded	Telegram đã phản hồi
-Secure WebSocket request failed.	Yêu cầu qua kết nối WebSocket bảo mật đã thất bại.
 Check the clock	Kiểm tra đồng hồ
 Set the reader’s date and time and try again.	Đặt ngày giờ trên máy đọc và thử lại.
 Could not connect	Không thể kết nối
@@ -122,7 +118,6 @@ Telegram could not confirm the sign-in. Try again.	Telegram không thể xác nh
 Could not link	Không thể liên kết
 Requesting a fresh code…	Đang yêu cầu mã mới…
 Continue	Tiếp tục
-Check connection	Kiểm tra kết nối
 On your phone, open Telegram.\nGo to Settings, then Devices.\nChoose Link Desktop Device and scan.	Mở Telegram trên điện thoại.\nCài đặt → Thiết bị.\nLiên kết máy tính rồi quét mã.
 
 Session not saved	Chưa lưu phiên
@@ -133,7 +128,6 @@ Revoke this reader in Telegram under Settings and Devices.	Gỡ máy đọc này
 Forget this reader?	Quên máy đọc này?
 Delete the encrypted session and unread count from this reader. To revoke access on Telegram, remove this device in Telegram’s Devices menu too.	Xóa phiên mã hóa và số tin chưa đọc trên máy này. Để thu hồi quyền truy cập, hãy gỡ máy khỏi mục Thiết bị trong Telegram.
 Remove local session	Xóa phiên cục bộ
-Telegram confirmed a new encryption key. No login was attempted.	Telegram đã xác nhận khóa mã hóa mới. Không có yêu cầu đăng nhập nào.
 Checking password…	Đang kiểm tra mật khẩu…
 Session only · sign in again after closing	Chỉ phiên này · đăng nhập lại sau khi đóng
 Reactions	Cảm xúc
@@ -238,3 +232,10 @@ Set a PIN?	Đặt mã PIN?
 A PIN protects chats on this reader only. It is separate from your Telegram password.	Mã PIN chỉ bảo vệ cuộc trò chuyện trên máy đọc này và tách biệt với mật khẩu Telegram.
 No, exit without a PIN	Thoát không đặt mã PIN
 Exit	Thoát
+Reader activation	Kích hoạt máy đọc
+Scan this public key with your phone camera and send it to the publisher of this private build.	Dùng camera điện thoại quét khóa công khai này rồi gửi cho nhà phát hành phiên bản riêng này.
+Open Papergram	Mở Papergram
+Latest message	Tin nhắn mới nhất
+Widget previews	Xem trước trên tiện ích
+Show the latest message on the dashboard? Xteink saves this text outside Papergram.	Hiển thị tin nhắn mới nhất trên bảng điều khiển? Xteink lưu nội dung này bên ngoài Papergram.
+Enable previews	Bật xem trước

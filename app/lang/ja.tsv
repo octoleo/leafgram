@@ -12,7 +12,6 @@ Scrolling · Reversed	スクロール・反転
 Standby	待機中の同期
 Forget this reader	この端末を削除
 Lock Papergram	Papergram をロック
-Test connection	接続テスト
 Down shows older messages.	下で古いメッセージを表示。
 Up shows older messages.	上で古いメッセージを表示。
 Standby checks the unread count every ten minutes when enabled.	待機中は10分ごとに未読数を確認します。
@@ -85,9 +84,6 @@ Check lock screen	ロック画面を確認
 Could not clear the saved count. Check storage and try again.	保存した件数を消せません。ストレージを確認して再試行してください。
 
 Checking Telegram…	Telegram を確認中…
-Contacting Telegram over Wi-Fi. No account or messages are needed.	Wi-Fi で Telegram に接続します。アカウントやメッセージは不要です。
-Telegram responded	Telegram が応答しました
-Secure WebSocket request failed.	セキュアな WebSocket 接続でのリクエストに失敗しました。
 Check the clock	時計を確認
 Set the reader’s date and time and try again.	端末の日付と時刻を設定して再試行してください。
 Could not connect	接続できません
@@ -122,7 +118,6 @@ Telegram could not confirm the sign-in. Try again.	Telegram でログインを�
 Could not link	連携できません
 Requesting a fresh code…	新しいコードを取得中…
 Continue	続行
-Check connection	接続を確認
 On your phone, open Telegram.\nGo to Settings, then Devices.\nChoose Link Desktop Device and scan.	スマホで Telegram を開きます。\n設定からデバイスへ進みます。\nPC を連携してスキャンします。
 
 Session not saved	セッション未保存
@@ -133,7 +128,6 @@ Revoke this reader in Telegram under Settings and Devices.	Telegram の「設定
 Forget this reader?	この端末を削除しますか？
 Delete the encrypted session and unread count from this reader. To revoke access on Telegram, remove this device in Telegram’s Devices menu too.	端末の暗号化セッションと未読数を削除します。アクセスを取り消すには Telegram の「デバイス」からも削除してください。
 Remove local session	端末のセッションを削除
-Telegram confirmed a new encryption key. No login was attempted.	Telegram が新しい暗号鍵を確認しました。ログインは試行していません。
 Checking password…	パスワードを確認中…
 Session only · sign in again after closing	今回のみ · 閉じると再ログインが必要です
 Reactions	リアクション
@@ -238,3 +232,10 @@ Set a PIN?	PIN を設定しますか？
 A PIN protects chats on this reader only. It is separate from your Telegram password.	PIN はこの端末のチャットのみを保護します。Telegram のパスワードとは別です。
 No, exit without a PIN	PIN なしで閉じる
 Exit	閉じる
+Reader activation	リーダーの有効化
+Scan this public key with your phone camera and send it to the publisher of this private build.	スマホのカメラでこの公開鍵を読み取り、この非公開版の配布元に送ってください。
+Open Papergram	Papergram を開く
+Latest message	最新のメッセージ
+Widget previews	ウィジェットのプレビュー
+Show the latest message on the dashboard? Xteink saves this text outside Papergram.	ダッシュボードに最新のメッセージを表示しますか？ Xteink はこのテキストを Papergram の外に保存します。
+Enable previews	プレビューを有効にする

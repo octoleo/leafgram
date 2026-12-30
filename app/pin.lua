@@ -41,6 +41,14 @@ end
 function M.settings(ctx, ui, key, back, on_saved)
     local enabled = vault.has_pin(ctx)
     local function save(edit, digits)
+        -- A PIN must never leave an old preview on the system dashboard.
+        if digits and not enabled then
+            if not require("dashboard").clear(ctx) then return unavailable(ui, back) end
+            if ctx.state and ctx.state.widgetPreview then
+                ctx.state.widgetPreview = nil
+                if not ctx:save_state() then return unavailable(ui, back) end
+            end
+        end
         if not edit(digits) then return unavailable(ui, back) end
         if on_saved then return on_saved() end
         local title = digits and (enabled and tr("PIN changed") or tr("PIN enabled")) or tr("PIN removed")

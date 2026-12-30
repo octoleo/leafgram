@@ -96,4 +96,23 @@ tap("Cancel")
 assert(cancelled)
 on_leave(ctx)
 check(nil,false,"preview_missing")
+
+-- A publisher enrolling a separate reader sees only that installation's
+-- public key. This QR never contains a live login token or credentials.
+local public = ("ab"):rep(32)
+local released
+ctx.qr = {}
+function ctx.qr:encode(payload, options)
+    assert(payload == public and options.size == 272)
+    return {width=260, height=260, release=function() released=true end}
+end
+function ctx.device:display() return {dark=false} end
+function g:image() end
+function prompt.public_key() return public end
+function prompt.open(_, _, done) done(nil, "preview_recipient") end
+on_load(ctx)
+tap("Sign in")
+tap("Back")
+assert(released and rects["Reader activation"] and not next(ctx.state))
+on_leave(ctx)
 print("Private Card folder import, cleanup, unlock, cancellation and native sign-in passed")

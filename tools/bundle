@@ -9,7 +9,7 @@ verify=0
 if [[ $# == 1 && $1 == --verify-studio ]]; then
     verify=1
     export PAPERGRAM_STUDIO_INPUT=1
-    unset PAPERGRAM_SEALED_FILE
+    unset PAPERGRAM_SEALED_FILE PAPERGRAM_READER_SEALED_FILE
 elif (( $# )); then
     echo "Usage: tools/bundle [--verify-studio]" >&2
     exit 2
@@ -24,7 +24,7 @@ mkdir -p dist
 [[ ! -L dist ]] || { echo "Refusing a symlinked dist directory." >&2; exit 1; }
 stage=$(mktemp -d dist/.papergram.XXXXXXXX)
 trap 'rm -rf -- "$stage"' EXIT
-mkdir "$stage"/{assets,data,luagram,lang,docs}
+mkdir "$stage"/{assets,data,luagram,lang,docs,widgets}
 
 copy_file() {
     if [[ ! -f $1 || -L $1 ]]; then
@@ -36,13 +36,16 @@ copy_file() {
 
 modules=(
     index screen inbox account chats thread compose dialogs layout bubbles glyphs i18n
-    pin pin_guard keypad about
+    pin pin_guard keypad about dashboard
     avatars photos jpeg luma raster stripped tones emoji emoji_map reactions reaction_picker
-    deletion service sponsored identity login vault test_connection probe network
+    deletion service sponsored identity login vault probe network
     socket wire transport stream lock standby provider receive
 )
 for module in "${modules[@]}"; do
     copy_file "app/$module.lua" "$module.lua"
+done
+for size in 1x1 2x1 2x2; do
+    copy_file "app/widgets/latest_$size.json" "widgets/latest_$size.json"
 done
 for locale in zh zh-TW en ja ko ru de es fr it nl pl cs sv pt th id vi; do
     copy_file "app/lang/$locale.tsv" "lang/$locale.tsv"
@@ -55,17 +58,26 @@ if [[ ${PAPERGRAM_STUDIO_INPUT:-0} == 1 ]]; then
     # Omitting the declaration file clears Studio's old modal on sync.
     copy_file tools/studio-input.lua provider.lua
     copy_file tools/studio-key.lua studio_key.lua
-    if [[ -n ${PAPERGRAM_SEALED_FILE:-} ]]; then
-        [[ -f $PAPERGRAM_SEALED_FILE && ! -L $PAPERGRAM_SEALED_FILE ]]
-        size=$(stat -c %s "$PAPERGRAM_SEALED_FILE")
+    inject_envelope() {
+        local field=$1 file=$2 size envelope
+        [[ -f $file && ! -L $file ]]
+        size=$(stat -c %s -- "$file")
         (( size >= 120 && size <= 8192 && size % 2 == 0 ))
-        envelope=$(<"$PAPERGRAM_SEALED_FILE")
+        envelope=$(<"$file")
         [[ ${#envelope} == "$size" && $envelope =~ ^[0-9a-f]+$ ]]
-        sed -i "s/^local envelope = \"\"$/local envelope = \"$envelope\"/" "$stage/provider.lua"
-        grep -qxF "local envelope = \"$envelope\"" "$stage/provider.lua"
+        sed -i "s/^local $field = \"\"$/local $field = \"$envelope\"/" "$stage/provider.lua"
+        grep -qxF "local $field = \"$envelope\"" "$stage/provider.lua"
+    }
+    if [[ -n ${PAPERGRAM_SEALED_FILE:-} ]]; then
+        inject_envelope envelope "$PAPERGRAM_SEALED_FILE"
+    fi
+    if [[ -n ${PAPERGRAM_READER_SEALED_FILE:-} ]]; then
+        [[ -n ${PAPERGRAM_SEALED_FILE:-} ]] || { echo "Missing Studio envelope." >&2; exit 2; }
+        inject_envelope reader_envelope "$PAPERGRAM_READER_SEALED_FILE"
     fi
 else
-    [[ -z ${PAPERGRAM_SEALED_FILE:-} ]] || { echo "Select the private preview build." >&2; exit 2; }
+    [[ -z ${PAPERGRAM_SEALED_FILE:-} && -z ${PAPERGRAM_READER_SEALED_FILE:-} ]] ||
+        { echo "Select the private preview build." >&2; exit 2; }
     copy_file docs/studio.configuration.json docs/studio.configuration.json
 fi
 copy_file app/assets/app_icon_s.png assets/app_icon_s.png
@@ -97,7 +109,7 @@ if (( verify )); then
     # or copy Studio metadata back to version-controlled source.
     [[ -d $output && ! -L $output && -f $output/provider.lua && ! -L $output/provider.lua ]]
     [[ ! -e $output/docs/studio.configuration.json ]]
-    sed -E 's/^local envelope = "[0-9a-f]+"$/local envelope = ""/' "$output/provider.lua" |
+    sed -E 's/^local ((reader_)?envelope) = "[0-9a-f]+"$/local \1 = ""/' "$output/provider.lua" |
         cmp -s "$stage/provider.lua" - || { echo "Studio provider differs." >&2; exit 1; }
     diff -qr --no-dereference --exclude=docs --exclude=provider.lua "$stage" "$output"
     echo "Private Studio workspace matches this checkout."

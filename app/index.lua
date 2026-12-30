@@ -3,51 +3,23 @@ local provider = require("provider")
 local vault = require("vault")
 local standby = require("standby")
 local xtapp = require("luagram.xtapp")
-local ctx, ui, flow, testing, confirming, receiver, connection
-local home, settings, resumeInbox, forget
-local sessionKey
+local ctx, ui, flow, opening, confirming, receiver, connection
+local home, settings, resumeInbox, forget, link
+local sessionKey, dashboard
 
 local function cancel()
-    sessionKey = nil
+    sessionKey, dashboard = nil, nil
     if ui and ui.release_thread then ui:release_thread() end
     if flow then flow:cancel() end
-    if testing then testing:cancel() end
+    if opening then opening:cancel() end
     if receiver then receiver:cancel() end
     if connection then connection.close(); connection = nil end
-    flow, testing, confirming, resumeInbox, receiver = nil, nil, nil, nil, nil
+    flow, opening, confirming, resumeInbox, receiver = nil, nil, nil, nil, nil
 end
 
 local function info(title, body, back)
     back = back or home
     ui:show({title = title, body = body, back = back, actions = {{text = tr("Back"), run = back}}})
-end
-
-local function network(back)
-    back = back or settings
-    local function cancel_check()
-        if testing then testing:cancel(); testing = nil end
-        back()
-    end
-    local page = ui:show({title = tr("Checking Telegram…"), actions = {}, back = cancel_check,
-        body = tr("Contacting Telegram over Wi-Fi. No account or messages are needed."), hint = tr("Back to cancel")})
-    local function complete(ok, err, transport)
-        if not ui:active(page) then return end
-        testing = nil
-        if ok then
-            info(tr("Telegram responded"), tr("Telegram confirmed a new encryption key. No login was attempted.")
-                .. (transport and "\n\n" .. transport or ""), back)
-        elseif err == "invalid_clock" then
-            info(tr("Check the clock"), tr("Set the reader’s date and time and try again."), back)
-        else
-            local message = require("network")(err)
-            if err ~= "key_unavailable" and transport == "WSS" then
-                message = message .. "\n\n" .. tr("Secure WebSocket request failed.")
-            end
-            info(tr("Telegram request failed"), message, back)
-        end
-    end
-    local job = require("test_connection")(ctx, complete)
-    if ui:active(page) then testing = job end
 end
 
 local function open(session, linked_client)
@@ -64,7 +36,9 @@ local function open(session, linked_client)
         end)
     end
     local client = linked_client or require("luagram.client").new(io, session, require("identity")())
+    dashboard = require("dashboard").new(ctx)
     receiver = require("receive").new(ctx, ui, function()
+        dashboard:clear()
         cancel()
         if not vault.exists(ctx) then return info(tr("Session expired"), tr("Sign in")) end
         ui:show({title = tr("Session expired"), back = home,
@@ -77,7 +51,7 @@ local function open(session, linked_client)
             confirming = "default"
             ctx.lockscreen:set_default()
         end
-    end)
+    end, dashboard)
 end
 
 local function about(back)
@@ -89,13 +63,25 @@ local function unavailable(message)
     ui:show({title = tr("Sign-in unavailable"), back = home,
         body = message,
         actions = {
-            {text = tr("Check connection"), run = function() network(retry) end},
             {text = tr("About & support"), run = about(retry)},
             {text = tr("Back"), run = home},
         }})
 end
 
 local function login_error(err)
+    -- Only the publisher's private build requires enrollment. The QR
+    -- represents this installation's public key, never a Telegram session.
+    if err == "preview_recipient" and provider.public_key and not vault.exists(ctx) then
+        local key = provider.public_key(ctx)
+        if type(key) == "string" and #key == 64 and key:match("^[a-f0-9]+$") then
+            local code = ctx.qr and ctx.qr:encode(key, {size = 272})
+            if code then
+                return ui:show({title = tr("Reader activation"), qr = code, back = home,
+                    body = tr("Scan this public key with your phone camera and send it to the publisher of this private build."),
+                    actions = {{text = tr("Back"), run = home}}})
+            end
+        end
+    end
     local message = provider.guidance and provider.guidance(err)
     if message then return unavailable(message) end
     if err == "setup_required" and provider.reset then provider.reset() end
@@ -106,7 +92,7 @@ local function login_error(err)
     if err == "network_error" then return unavailable(tr("Telegram request failed")) end
     if err == "locked" then
         return ui:show({title = tr("Could not link"), back = home, actions = {
-            {text = tr("Try again"), run = home}, {text = tr("Forget this reader"), run = function() forget(home) end},
+            {text = tr("Try again"), run = link}, {text = tr("Forget this reader"), run = function() forget(home) end},
         }})
     end
     local messages = {
@@ -117,13 +103,14 @@ local function login_error(err)
     info(tr("Could not link"), messages[err] or tr("Telegram could not confirm the sign-in. Try again."))
 end
 
-local function link()
+function link()
     local saved = vault.exists(ctx)
-    local page = ui:show({title = tr("Link with Telegram"), body = tr("Checking Telegram…"),
+    local page = ui:show({title = saved and tr("Refreshing chats…") or tr("Link with Telegram"),
+        body = not saved and tr("Checking Telegram…") or nil,
         actions = {{text = tr("Cancel"), run = home}}, back = home})
     local job = provider.open(ctx, saved, function(access, reason)
         if not ui:active(page) then return end
-        testing = nil
+        opening = nil
         if not access then return login_error(reason) end
         if saved then
             local session, err = vault.load(ctx, access.key)
@@ -191,7 +178,7 @@ local function link()
         local pending = require("login").start(ctx, access.login, notify)
         if finished then pending:cancel() else flow = pending end
     end, page)
-    if ui:active(page) then testing = job end
+    if ui:active(page) then opening = job end
 end
 
 local function enable()
@@ -212,6 +199,10 @@ end
 function forget(back)
     back = back or settings
     local function remove()
+        if not require("dashboard").clear(ctx) then
+            return info(tr("Could not remove session"), tr("Check reader storage and try again."), back)
+        end
+        ctx.state.widgetPreview = nil
         if not standby.disable(ctx) or not vault.erase(ctx) then
             return info(tr("Could not remove session"), tr("Check reader storage and try again."), back)
         end
@@ -230,6 +221,18 @@ local function inbox()
     return_to()
 end
 
+local function previews()
+    local function apply(enabled)
+        if dashboard:toggle(enabled) then return settings() end
+        info(tr("Could not save update"), tr("Check reader storage and try again."), settings)
+    end
+    if ctx.state.widgetPreview then return apply(false) end
+    ui:show({title = tr("Widget previews"), back = settings,
+        body = tr("Show the latest message on the dashboard? Xteink saves this text outside Papergram."),
+        actions = {{text = tr("Cancel"), run = settings},
+            {text = tr("Enable previews"), run = function() apply(true) end}}})
+end
+
 function settings(resume)
     if resume then resumeInbox = resume end
     local actions, active = {}, standby.enabled(ctx)
@@ -244,6 +247,9 @@ function settings(resume)
     add(ctx.state.reverseScroll and tr("Scrolling · Reversed") or tr("Scrolling · Normal"), "scroll", reverse, not not ctx.state.reverseScroll)
     if vault.exists(ctx) then
         add(tr("Standby"), "standby", active and disable or enable, not not active)
+        if dashboard and dashboard:available() and vault.can_preview(ctx) then
+            add(tr("Widget previews"), "widget", previews, ctx.state.widgetPreview == true)
+        end
         if sessionKey then
             add(tr("App PIN"), "pin", function()
                 require("pin").settings(ctx, ui, sessionKey, settings)
@@ -255,7 +261,6 @@ function settings(resume)
             require("pin").lock(ctx, ui, sessionKey, settings, home)
         end)
     end
-    add(tr("Test connection"), "network", network)
     add(tr("About & support"), "info", about(settings))
     add(tr("Back to chats"), "back", inbox)
     ui:show({title = tr("Settings"), actions = actions, back = inbox, menu = true, settings = true,
@@ -267,7 +272,10 @@ function home()
     cancel()
     local label = tr("Sign in")
     if vault.exists(ctx) then
-        label = vault.has_pin(ctx) and tr("Unlock") or tr("Open")
+        -- Only startup resumes automatically. Back and Exit must never
+        -- start another request or leave the old inbox on screen.
+        if not vault.has_pin(ctx) then return ctx:quit() end
+        label = tr("Unlock")
     end
     ui:show({welcome = true, actions = {{text = label, run = link}}})
 end
@@ -278,6 +286,23 @@ function on_load(context)
     require("i18n").init(ctx)
     require("emoji").init(ctx)
     ui = require("screen").new(ctx)
+    -- Both the launcher and a dashboard tap enter here. Only a successful
+    -- authenticated vault load in link() can start the Telegram transport.
+    local saved = vault.exists(ctx)
+    local protected = saved and vault.has_pin(ctx)
+    -- Never carry a snapshot into a new account. An opt-in belongs to
+    -- the same unprotected installation and survives routine restarts.
+    if not saved or protected then
+        require("dashboard").clear(ctx)
+        if ctx.state.widgetPreview ~= nil then
+            ctx.state.widgetPreview = nil
+            if ctx.save_state then ctx:save_state() end
+        end
+    elseif ctx.state.widgetPreview then
+        -- Republish only after authenticating the saved record.
+        require("dashboard").clear(ctx)
+    end
+    if saved and not protected then return link() end
     home()
 end
 

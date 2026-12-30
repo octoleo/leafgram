@@ -40,6 +40,7 @@ package.loaded["luagram.mtproto"] = {new = function(io, session)
     return {
         call = function(_, bytes, done)
             assert(not pending)
+            current.calls = current.calls + 1
             assert(not bytes:find(password, 1, true), "cleartext password in an RPC")
             local query = tl.decode(bytes)
             if query._ == "invokeWithLayer" then query = query.query.query end
@@ -66,7 +67,8 @@ end
 
 local function reader()
     local t = {clock = {}, input = {}, storage = {}, device = {model = "x4_classic"},
-        state = {}, fonts = {}, package = {}, crypto = {}, random = {}, qr = {}, tasks = {}, keys = 0, transports = 0}
+        state = {}, fonts = {}, package = {}, crypto = {}, random = {}, qr = {}, tasks = {},
+        keys = 0, transports = 0, calls = 0}
     function t:invalidate() end
     function t.clock:now() return {epoch_sec = 100, valid = true} end
     function t.device:keep_awake(ms) t.awake = ms end
@@ -100,15 +102,15 @@ local function reader()
         return true
     end
     function t.storage:read() t.reads = (t.reads or 0) + 1; return self.saved end
-    function t.crypto:aes_gcm_encrypt(k, _, data)
+    function t.crypto:aes_gcm_encrypt(k, _, data, aad)
         assert(k == key and not data:find(password, 1, true))
         assert(not data:find(hash, 1, true), "API hash persisted")
-        self.saved = data
+        self.saved, self.aad = data, aad
         return ("c"):rep(#data + 16)
     end
     function t.crypto:aes_gcm_decrypt(k, _, _, aad)
         if k ~= key then return nil end
-        assert(aad == "Papergram session LGS2")
+        assert(aad == self.aad and aad == "Papergram session " .. t.storage.saved:sub(1, 4))
         t.verified = true
         return self.saved
     end
@@ -144,6 +146,7 @@ local function scan(session_only)
     t.session_only = session_only
     on_load(t)
     t:see("Sign in")
+    assert(not pending and t.keys == 0 and t.transports == 0)
     t:press()
     assert(not t.prompt and pending.query.api_id == 123 and pending.query.api_hash == hash)
     assert(t.awake == 300000)
@@ -161,17 +164,33 @@ local function linked(t, dc)
     assert(t.verified and t.storage.saved:sub(1, 4) == "LGS2" and t.reads == 1)
     assert(t.keys == (dc == 2 and 1 or 2) and t.transports == t.keys, "login socket replaced")
     local keys = t.keys
+    function t:save_state() return true end
+    t.widget = {}
+    function t.widget:publish(id, view) assert(id=="latest"); t.tile = view; return true end
+    function t.widget:clear(id) assert(id=="latest"); t.tile = nil; return true end
     local page = list()
     add(page, 1, 95)
     page.users[2] = {_ = "user", self = true, id = tl.long("42"), first_name = "Reader"}
     answer("messages.getDialogs", page, nil, dc)
     t:see("Person 1")
+    assert(t.tile.title=="1 unread" and t.tile.body=="" and not t.state.widgetPreview)
     t:press("up")
     t:press()
     t:see("Settings")
     t:see("Exit")
+    assert(not t.drawn["Test connection"])
     assert(not t.drawn["Lock Papergram"])
     t:see("About & support")
+    t:see("Widget previews")
+    t:press("down")
+    t:press("down")
+    t:press()
+    t:see("Enable previews")
+    assert(t.tile.body=="" and not t.state.widgetPreview)
+    t:press("down")
+    t:press()
+    t:see("Settings")
+    assert(t.tile.body=="Message 1" and t.state.widgetPreview)
     t:press("up")
     t:press("up")
     t:press()
@@ -188,27 +207,66 @@ local function linked(t, dc)
     add(page, 2, 99)
     answer("messages.getDialogs", page, nil, dc)
     t:see("Person 2")
-    -- Back never offers setup. A second Back closes the reader, keeping
-    -- the saved session available for the next launch.
+    -- Back exits immediately. Reopening refreshes the inbox once without
+    -- showing a welcome button or starting another QR exchange.
     function t:quit() self.exited = true end
+    local calls, saved = t.calls, t.storage.saved
     t:press("back")
-    t:see("Open")
-    assert(not t.drawn["Unlock"] and not t.exited and not pending)
-    t:press("back")
-    assert(t.exited)
+    assert(t.exited and not t.prompt and not pending and t.storage.saved == saved)
     on_leave(t)
     assert(not next(t.tasks))
+    t.exited = false
+    t.launch = {source = "widget", widget = "latest"}
     on_load(t)
-    t:see("Open")
-    assert(not t.drawn["Unlock"] and not pending)
-    t:press()
-    assert(not t.prompt and t.keys == keys and t.transports == keys + 1)
+    assert(not t.exited and not t.prompt and t.keys == keys and t.transports == keys + 1)
+    assert(t.calls == calls + 1)
     answer("messages.getDialogs", page, nil, dc)
     t:see("Person 2")
+    assert(not pending and t.calls == calls + 1)
+    assert(t.tile.body=="Message 2" and t.state.widgetPreview)
     t:tick(12000)
     answer("messages.getDialogs", nil, "SESSION_REVOKED", dc)
     t:see("Session expired")
-    assert(not next(t.tasks))
+    assert(not t.tile and not next(t.tasks))
+    on_leave(t)
+end
+
+-- A protected session must remain offline until the Classic keypad accepts
+-- the local PIN. Exercise the actual vault and the registered app callbacks.
+local function protected_restart()
+    local t, vault = reader(), require("vault")
+    t.hash = {}
+    function t.hash:hmac_sha256(k, data)
+        if k == key then return ("D"):rep(32) end
+        assert(k == ("D"):rep(32))
+        return data:rep(8)
+    end
+    function t:save_state() return true end
+    assert(vault.seal(t, {api_id=123, dc=2, auth_key=("A"):rep(256)}, key))
+    local enable = assert(vault.authorize_pin(t, key))
+    assert(enable("1111"))
+    t.launch = {source = "widget", widget = "latest"}
+    on_load(t)
+    t:see("Unlock")
+    assert(not pending and not t.prompt and t.transports == 0)
+    t:press()
+    t:see("Enter PIN")
+    local function enter(first)
+        if first == 2 then t:press("down") end
+        for _=1,4 do t:press() end
+        for _=1,first+2 do t:press("up") end -- wrap to Submit
+        t:press()
+    end
+    enter(2)
+    t:see("Incorrect PIN. Try again.")
+    assert(not pending and t.transports == 0 and t.keys == 0)
+    enter(1)
+    assert(t.calls == 1 and t.transports == 1 and t.keys == 0)
+    local page = list()
+    page.users[1] = {_ = "user", self = true, id = tl.long("42"), first_name = "Reader"}
+    answer("messages.getDialogs", page, nil, 2)
+    t:see("Reader")
+    assert(not pending)
     on_leave(t)
 end
 
@@ -243,6 +301,7 @@ local t = scan()
 answer("auth.exportLoginToken", success, nil, 2)
 assert(not t.proved)
 linked(t, 2)
+protected_restart()
 
 -- Two-step verification stays on the reader, including on the migrated DC.
 t = challenge(true)

@@ -12,7 +12,6 @@ Scrolling · Reversed	Obrácené posouvání
 Standby	Pohotovostní režim
 Forget this reader	Zapomenout čtečku
 Lock Papergram	Zamknout Papergram
-Test connection	Test připojení
 Down shows older messages.	Dolů zobrazí starší zprávy.
 Up shows older messages.	Nahoru zobrazí starší zprávy.
 Standby checks the unread count every ten minutes when enabled.	V pohotovosti se počet nepřečtených zpráv kontroluje každých 10 minut.
@@ -85,9 +84,6 @@ Check lock screen	Ověřte zamykací obrazovku
 Could not clear the saved count. Check storage and try again.	Počet nelze smazat. Zkontrolujte úložiště a zkuste to znovu.
 
 Checking Telegram…	Kontrola Telegramu…
-Contacting Telegram over Wi-Fi. No account or messages are needed.	Připojování k Telegramu přes Wi-Fi. Účet ani zprávy nejsou potřeba.
-Telegram responded	Telegram odpověděl
-Secure WebSocket request failed.	Požadavek přes zabezpečené připojení WebSocket selhal.
 Check the clock	Zkontrolujte hodiny
 Set the reader’s date and time and try again.	Nastavte datum a čas na čtečce a zkuste to znovu.
 Could not connect	Chyba připojení
@@ -122,7 +118,6 @@ Telegram could not confirm the sign-in. Try again.	Telegram nepotvrdil přihlá�
 Could not link	Propojení selhalo
 Requesting a fresh code…	Žádám o nový kód…
 Continue	Pokračovat
-Check connection	Zkontrolovat připojení
 On your phone, open Telegram.\nGo to Settings, then Devices.\nChoose Link Desktop Device and scan.	V telefonu otevřete Telegram.\nNastavení → Zařízení.\nPřipojte počítač a naskenujte kód.
 
 Session not saved	Relace neuložena
@@ -133,7 +128,6 @@ Revoke this reader in Telegram under Settings and Devices.	Odeberte čtečku v T
 Forget this reader?	Zapomenout čtečku?
 Delete the encrypted session and unread count from this reader. To revoke access on Telegram, remove this device in Telegram’s Devices menu too.	Smaže se šifrovaná relace a počet nepřečtených zpráv. Pro zrušení přístupu odeberte čtečku také v nabídce Zařízení v Telegramu.
 Remove local session	Smazat místní relaci
-Telegram confirmed a new encryption key. No login was attempted.	Telegram potvrdil nový šifrovací klíč. K pokusu o přihlášení nedošlo.
 Checking password…	Ověřování hesla…
 Session only · sign in again after closing	Jen tato relace · po zavření se přihlaste znovu
 Reactions	Reakce
@@ -238,3 +232,10 @@ Set a PIN?	Nastavit PIN?
 A PIN protects chats on this reader only. It is separate from your Telegram password.	PIN chrání chaty jen v této čtečce. Je nezávislý na hesle k Telegramu.
 No, exit without a PIN	Ne, zavřít bez PINu
 Exit	Zavřít
+Reader activation	Aktivace čtečky
+Scan this public key with your phone camera and send it to the publisher of this private build.	Naskenujte tento veřejný klíč fotoaparátem telefonu a pošlete ho vydavateli této neveřejné verze.
+Open Papergram	Otevřít Papergram
+Latest message	Poslední zpráva
+Widget previews	Náhledy ve widgetu
+Show the latest message on the dashboard? Xteink saves this text outside Papergram.	Zobrazit poslední zprávu na přehledovém panelu? Xteink uloží tento text mimo aplikaci Papergram.
+Enable previews	Zapnout náhledy

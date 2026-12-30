@@ -1,14 +1,28 @@
--- Private Studio build only. The publisher imports one small file into
--- the simulator. No source injection or browser configuration is needed.
+-- Private Studio and reader builds. The publisher can enroll two devices
+-- without sharing a Telegram session or a local vault key.
 local M = {}
 local filename, limit = "papergram.txt", 1024
 local cached
 -- The private build embeds only authenticated ciphertext. An empty string
 -- allows initial enrollment and the developer's one-time file import.
 local envelope = ""
+local reader_envelope = ""
+local sealed = envelope ~= "" or reader_envelope ~= ""
+
+function M.public_key(ctx)
+    if ctx.lock then return nil, "inactive" end
+    local ok, text, reason = pcall(require("studio_key").public, ctx)
+    if not ok then return nil, "invalid_key" end
+    return text, reason
+end
 
 function M.prepare(ctx)
     if ctx.lock or not ctx.storage or not ctx.storage.read then return end
+    if sealed then
+        local public, reason = M.public_key(ctx)
+        if not public then return nil, reason end
+        return true
+    end
     return require("studio_key").prepare(ctx)
 end
 
@@ -44,14 +58,32 @@ local function parse(text, saved)
     return access
 end
 
+-- A different recipient yields an authentication failure. Never retry a
+-- storage or runtime error, and never import from the card in a sealed build.
+local function sealed_access(ctx, saved)
+    local studio = require("studio_key")
+    for _, candidate in ipairs({envelope, reader_envelope}) do
+        if candidate ~= "" then
+            local ok, text, err = pcall(studio.open, ctx, candidate)
+            if not ok then return nil, "preview_invalid" end
+            if text then
+                if type(text) ~= "string" or #text > limit then return nil, "preview_invalid" end
+                local access = parse(text, false)
+                if not access or ((saved or candidate == reader_envelope) and not access.key) then
+                    return nil, "preview_invalid"
+                end
+                if saved then access.login = nil end
+                return access
+            end
+            if err ~= "auth_failed" then return nil, "preview_invalid" end
+        end
+    end
+    return nil, "preview_recipient"
+end
+
 function M.open(ctx, saved, done)
     if ctx.lock then return done(nil, "inactive") end
-    if envelope ~= "" then
-        local text = require("studio_key").open(ctx, envelope)
-        if not text then return done(nil, "preview_recipient") end
-        local access, reason = parse(text, saved)
-        return done(access, reason)
-    end
+    if sealed then return done(sealed_access(ctx, saved)) end
     if not ctx.files then return done(nil, "preview_read") end
     local size, err = ctx.files:size(filename)
     if not size then
@@ -74,7 +106,8 @@ end
 
 -- English-only publisher guidance. No path or submitted value is echoed.
 local guidance = {
-    preview_recipient = "This private build could not be opened by this simulator. Rebuild it for this preview.",
+    preview_recipient = "This private build was made for another device.",
+    preview_invalid = "Could not open the private registration. Check storage and the publisher build.",
     preview_missing = "Add papergram.txt in Studio’s Card folder, then choose Sign in again.",
     preview_unlock = "Add your original papergram.txt in Studio’s Card folder to unlock chats.",
     preview_format = "Check papergram.txt. Use a numeric app ID and a 32-character hexadecimal app hash. Replace the file and try again.",
@@ -91,13 +124,10 @@ function M.reset()
     cached = nil
 end
 
--- A network-enabled wake has no foreground UI. Open only the envelope
--- provisioned for this simulator. Never read a card file on a timer.
+-- A network-enabled wake has no foreground UI. Never read a card file on a timer.
 function M.unlock_key(ctx)
-    if envelope == "" then return nil, "no_keystore" end
-    local text = require("studio_key").open(ctx, envelope)
-    if not text then return nil, "preview_recipient" end
-    local access, reason = parse(text, true)
+    if not sealed then return nil, "no_keystore" end
+    local access, reason = sealed_access(ctx, true)
     if not access then return nil, reason end
     return access.key
 end

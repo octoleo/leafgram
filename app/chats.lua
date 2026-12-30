@@ -46,7 +46,7 @@ local function timestamp(now, date)
     return string.format("%02d:%02d", minute // 60, minute % 60)
 end
 
-function M.open(ctx, ui, client, home, settings, receiver, on_ready)
+function M.open(ctx, ui, client, home, settings, receiver, on_ready, dashboard)
     assert(client, "Telegram client required")
     local label = "Papergram"
     local inbox, account
@@ -84,12 +84,27 @@ function M.open(ctx, ui, client, home, settings, receiver, on_ready)
         if not pcall(start, done) then done(nil) end
     end
 
+    -- A reader can lose its socket while asleep. XTApp wakes saved Wi-Fi
+    -- on the next network request. Retry only idempotent reads, once, via
+    -- the same signed-in client. Never reuse a send after an uncertain result.
+    local transient = {timeout=true, no_network=true, io_error=true, transport_failed=true}
+    local function read_page(page, start, complete)
+        run(page, start, function(value, reason)
+            if not value and transient[reason] and ui:active(page) and not queued then
+                return run(page, start, complete)
+            end
+            complete(value, reason)
+        end)
+    end
+
     local function request(title, back, start, success)
         local page = ui:show({label = label, title = title, back = back, hint = tr("Back to cancel")})
-        run(page, start, function(value, reason)
+        read_page(page, start, function(value, reason)
             if not ui:active(page) then return end
             if value then return success(value) end
-            notice(tr("Could not load"), require("network")(reason), back)
+            ui:show({label = label, title = tr("Could not load"), body = require("network")(reason), back = back,
+                actions = {{text = tr("Refresh"), run = function() request(title, back, start, success) end},
+                    {text = tr("Back"), run = back}}})
         end)
     end
 
@@ -141,7 +156,7 @@ function M.open(ctx, ui, client, home, settings, receiver, on_ready)
                 end,
                 read = function(page, id, done) mark_read(page, chat, id, done) end,
                 history = function(page, before, complete)
-                    run(page, function(done) fetch(before, done) end, complete)
+                    read_page(page, function(done) fetch(before, done) end, complete)
                 end,
                 send = function(page, text, reply_to, complete)
                     run(page, function(done)
@@ -173,6 +188,7 @@ function M.open(ctx, ui, client, home, settings, receiver, on_ready)
                 actions[#actions].peer = p
                 actions[#actions].key = p.kind .. ":" .. p.id
             end
+            if dashboard and not cursor then dashboard:update(page.items, actions, page.next_page) end
             local rows = #actions
             if page.next_page then add(actions, tr("More"), function() inbox(page.next_page) end, "more") end
             add(actions, cursor and tr("First") or tr("Refresh"), function() inbox() end, cursor and "first" or "refresh")
@@ -192,6 +208,16 @@ function M.open(ctx, ui, client, home, settings, receiver, on_ready)
                 ready()
             end
             if receiver then
+                -- A visible page may be a subset of the inbox. Ask Telegram
+                -- for the total after drawing, keeping a lower bound on error.
+                if not cursor and page.next_page and dashboard and dashboard:available()
+                    and account and client.unread and ui:active(visible) and not busy then
+                    run(visible, function(done) client:unread(done) end, function(total)
+                        if total and ui:active(visible) then
+                            dashboard:update(page.items, actions, page.next_page, total)
+                        end
+                    end)
+                end
                 -- Show the list first. A failed profile lookup never blocks the inbox.
                 if not account and not previous then
                     run(visible, function(done) profile.fetch(client, done) end, function(user)

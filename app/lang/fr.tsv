@@ -12,7 +12,6 @@ Scrolling · Reversed	Défilement inversé
 Standby	Veille
 Forget this reader	Oublier cette liseuse
 Lock Papergram	Verrouiller Papergram
-Test connection	Tester la connexion
 Down shows older messages.	Bas affiche les anciens messages.
 Up shows older messages.	Haut affiche les anciens messages.
 Standby checks the unread count every ten minutes when enabled.	En veille, les messages non lus sont comptés toutes les 10 minutes.
@@ -85,9 +84,6 @@ Check lock screen	Vérifiez l’écran de veille
 Could not clear the saved count. Check storage and try again.	Impossible d’effacer le total. Vérifiez le stockage et réessayez.
 
 Checking Telegram…	Test de Telegram…
-Contacting Telegram over Wi-Fi. No account or messages are needed.	Connexion à Telegram par Wi-Fi. Aucun compte ni message requis.
-Telegram responded	Telegram a répondu
-Secure WebSocket request failed.	La requête via la connexion WebSocket sécurisée a échoué.
 Check the clock	Vérifiez l’heure
 Set the reader’s date and time and try again.	Réglez la date et l’heure de la liseuse et réessayez.
 Could not connect	Échec de connexion
@@ -122,7 +118,6 @@ Telegram could not confirm the sign-in. Try again.	Telegram n’a pas pu confirm
 Could not link	Échec de l’association
 Requesting a fresh code…	Demande d’un nouveau code…
 Continue	Continuer
-Check connection	Vérifier la connexion
 On your phone, open Telegram.\nGo to Settings, then Devices.\nChoose Link Desktop Device and scan.	Ouvrez Telegram sur le téléphone.\nParamètres → Appareils.\nAssociez un ordinateur et scannez.
 
 Session not saved	Session non enregistrée
@@ -133,7 +128,6 @@ Revoke this reader in Telegram under Settings and Devices.	Retirez la liseuse da
 Forget this reader?	Oublier la liseuse ?
 Delete the encrypted session and unread count from this reader. To revoke access on Telegram, remove this device in Telegram’s Devices menu too.	La session chiffrée et le total des messages non lus seront effacés ici. Pour révoquer l’accès, supprimez aussi la liseuse dans Appareils sur Telegram.
 Remove local session	Effacer la session locale
-Telegram confirmed a new encryption key. No login was attempted.	Telegram a confirmé une nouvelle clé de chiffrement. Aucune connexion au compte n’a été tentée.
 Checking password…	Vérification du mot de passe…
 Session only · sign in again after closing	Session temporaire · reconnectez-vous après fermeture
 Reactions	Réactions
@@ -238,3 +232,10 @@ Set a PIN?	Définir un PIN ?
 A PIN protects chats on this reader only. It is separate from your Telegram password.	Le PIN protège vos discussions sur cette liseuse uniquement. Il est distinct de votre mot de passe Telegram.
 No, exit without a PIN	Non, quitter sans PIN
 Exit	Quitter
+Reader activation	Activer la liseuse
+Scan this public key with your phone camera and send it to the publisher of this private build.	Scannez cette clé publique avec l’appareil photo du téléphone et envoyez-la à l’éditeur de cette version privée.
+Open Papergram	Ouvrir Papergram
+Latest message	Dernier message
+Widget previews	Aperçus du widget
+Show the latest message on the dashboard? Xteink saves this text outside Papergram.	Afficher le dernier message sur le tableau de bord ? Xteink enregistre ce texte en dehors de Papergram.
+Enable previews	Activer les aperçus
