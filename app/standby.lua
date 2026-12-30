@@ -1,73 +1,39 @@
--- The lock screen starts in a new VM. Only an unattended key provider can
--- unlock the vault there. Never save the foreground unlock key in ctx.state.
-local provider = require("provider")
+-- Standby is a Papergram preference. Only the reader controls its wallpaper.
 local vault = require("vault")
-local standby = require("luagram.standby")
-local interval = 600
 local M = {}
 
-local function unlock(ctx)
-    local ok, key, err = pcall(provider.unlock_key, ctx)
-    if not ok then return nil, "key_unavailable" end
-    if not key then return nil, err or "key_unavailable" end
-    return vault.load(ctx, key)
-end
-
 function M.enabled(ctx)
-    local saved = ctx.state.luagram_standby
-    return type(saved) == "table" and saved.interval == interval
-        and ctx.lockscreen ~= nil and ctx.lockscreen:is_default()
+    return not ctx.state.standbyOptOut
 end
 
--- A foreground action requests the system confirmation only after this
--- preflight returns confirmation_required. Check again on resume.
-function M.enable(ctx)
-    if not ctx.lockscreen or not ctx.device.lock_timer then return nil, "unsupported" end
-    local session, err = unlock(ctx)
-    -- A protected vault has already authenticated the provider key here.
-    -- Only the actual lock-screen wake can read it without a foreground PIN.
-    if not session and err ~= "pin_required" then return nil, err end
-    local old = ctx.state.standbyOptOut
-    ctx.state.standbyOptOut = nil
-    local ok, reason = standby.enable(ctx, interval)
-    if not ok then ctx.state.standbyOptOut = old end
-    return ok, reason
-end
-
--- A declined system prompt and an explicit opt-out both survive restart.
--- Keep the scheduler's existing failure/backoff data on ordinary opens.
-function M.default(ctx)
-    if ctx.state.standbyOptOut or ctx.state.luagram_standby then return end
-    if not ctx.lockscreen or not ctx.device.lock_timer or not vault.exists(ctx) then return end
-    local active, reason = M.enable(ctx)
-    return not active and reason == "confirmation_required"
-end
-
-function M.decline(ctx)
-    ctx.state.standbyOptOut = true
-    return ctx:save_state()
-end
-
-local function stop(ctx, opt_out)
-    local old = ctx.state.standbyOptOut
-    ctx.state.standbyOptOut = opt_out
-    local ok, err = standby.disable(ctx)
-    if not ok then ctx.state.standbyOptOut = old end
+function M.set(ctx, enabled)
+    local state = ctx.state
+    local previous, summary = state.standbyOptOut, state.luagram_standby
+    state.standbyOptOut = not enabled or nil
+    state.luagram_standby = nil
+    local ok, err = ctx:save_state()
+    if not ok then state.standbyOptOut, state.luagram_standby = previous, summary end
     return ok, err
 end
 
-function M.disable(ctx)
-    return stop(ctx, true)
-end
-
--- Removing a session must not disable standby for the next sign-in.
+-- Clear this account's count and leave standby on for the next sign-in.
 function M.forget(ctx)
-    return stop(ctx, nil)
+    return M.set(ctx, true)
 end
 
+local function unlock(ctx)
+    local key = require("provider").unlock_key(ctx)
+    if key then return vault.load(ctx, key) end
+end
+
+-- XTApp only starts this process when the user has selected Papergram.
+-- Keep the scheduler's counters and retry times between wakes.
 function M.start(ctx)
-    if ctx.state.standbyOptOut then return {status = "off"} end
-    return standby.start(ctx, unlock)
+    if not ctx.lock or not M.enabled(ctx) or not vault.exists(ctx) then
+        return {status = "off"}
+    end
+    ctx.state.luagram_standby = ctx.state.luagram_standby or {interval = 600}
+    return require("luagram.standby").start(ctx, unlock)
 end
 
 return M

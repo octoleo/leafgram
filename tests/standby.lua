@@ -1,31 +1,22 @@
 -- Each wake gets a new context. Only the summary survives sleep.
 local key = string.rep("K", 32)
-local unlocks, available = 0, false
+local unlocks, available, signed_in = 0, true, true
 package.loaded.provider = { unlock_key = function()
     unlocks = unlocks + 1
     if available then return key end
     return nil, "key_unavailable"
 end }
-package.loaded.vault = { exists = function() return true end, load = function(_, k)
+package.loaded.vault = { exists = function() return signed_in end, load = function(_, k)
     assert(k == key)
     return { api_id = 42, dc = 3, auth_key = string.rep("A", 256) }
 end }
 local standby = require("standby")
 local state = {}
 local app = { state = state, lockscreen = {}, device = { lock_timer = true } }
-function app.lockscreen:is_default() return self.selected == true end
-function app.lockscreen:clear_default() self.selected = false end
-function app:save_state() return true end
-
-assert(select(2, standby.enable(app)) == "key_unavailable" and not next(state))
-local unlock = package.loaded.provider.unlock_key
-package.loaded.provider.unlock_key = function() error("secure storage failed") end
-assert(select(2, standby.enable(app)) == "key_unavailable" and not next(state))
-package.loaded.provider.unlock_key = unlock
-available = true
-assert(select(2, standby.enable(app)) == "confirmation_required" and not next(state))
-app.lockscreen.selected = true
-assert(standby.enable(app) and standby.enabled(app) and state.luagram_standby.interval == 600)
+function app.lockscreen:set_default() error("Unexpected wallpaper request") end
+function app.lockscreen:clear_default() error("Unexpected wallpaper change") end
+function app:save_state() return not self.fail end
+assert(standby.enabled(app) and not next(state))
 
 local function wake(epoch, online)
     local ctx = {
@@ -75,19 +66,16 @@ available, complete = false, nil
 local stale = wake(4200, true)
 on_load(stale)
 assert(render(stale)["Could not refresh"] and not complete and stale.lock.interval == 1200)
-assert(standby.disable(app) and not standby.enabled(app) and state.standbyOptOut)
-assert(not standby.default(app) and not state.luagram_standby)
+local saved = state.luagram_standby
+app.fail = true
+assert(not standby.set(app, false) and standby.enabled(app) and state.luagram_standby == saved)
+app.fail = false
+assert(standby.set(app, false) and not standby.enabled(app) and not state.luagram_standby)
 assert(standby.start(wake(6000, true)).status == "off" and unlocks == 2)
-available = true
-assert(standby.forget(app) and not state.standbyOptOut)
-assert(standby.default(app) and not standby.enabled(app))
-assert(standby.decline(app) and not standby.default(app))
-app.lockscreen.selected = true
-assert(standby.enable(app) and not state.standbyOptOut)
-state.luagram_standby.attempt = 42
-assert(not standby.default(app) and state.luagram_standby.attempt == 42)
-state.luagram_standby = nil
-assert(not standby.default(app) and standby.enabled(app))
-assert(standby.forget(app) and not state.luagram_standby and not state.standbyOptOut)
-assert(standby.default(app), "Next sign-in must request standby again")
-print("Standby consent, fresh wake, backoff and lock screen passed")
+assert(standby.set(app, true) and standby.enabled(app))
+assert(standby.start(wake(6000, false)).status == "cached")
+assert(state.luagram_standby.interval == 600)
+assert(standby.forget(app) and not next(state))
+signed_in = false
+assert(standby.start(wake(6600, true)).status == "off" and not next(state))
+print("Silent standby preference, fresh wake, backoff and forget passed")

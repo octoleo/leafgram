@@ -46,7 +46,7 @@ local function timestamp(now, date)
     return string.format("%02d:%02d", minute // 60, minute % 60)
 end
 
-function M.open(ctx, ui, client, home, settings, receiver, on_ready, dashboard)
+function M.open(ctx, ui, client, home, settings, receiver, dashboard)
     assert(client, "Telegram client required")
     local label = "Papergram"
     local inbox, account
@@ -211,11 +211,6 @@ function M.open(ctx, ui, client, home, settings, receiver, on_ready, dashboard)
                     return true
                 end,
                 body = rows == 0 and tr("No chats on this page.") or nil}, previous)
-            if on_ready then
-                local ready = on_ready
-                on_ready = nil
-                ready()
-            end
             if receiver then
                 -- A visible page may be a subset of the inbox. Ask Telegram
                 -- for the total after drawing, keeping a lower bound on error.
