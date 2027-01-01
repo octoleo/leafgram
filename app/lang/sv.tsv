@@ -251,3 +251,15 @@ Lookup @username	Sök @username
 Enter a Telegram username.	Ange ett användarnamn på Telegram.
 No available user found.	Ingen tillgänglig användare hittades.
 Open chat	Öppna chatt
+
+Sign in with phone	Logga in med mobilen
+Use reader only	Använd bara läsplattan
+A trusted phone speeds up sign-in. Its browser helps create your Telegram key and handles two-step verification.	Med en betrodd mobil går inloggningen snabbare. Webbläsaren hjälper till att skapa din Telegram-nyckel och sköter tvåstegsverifieringen.
+Scan with your phone camera. Open only this site.	Skanna med mobilkameran. Öppna bara den här webbplatsen.
+Confirm on both devices only if the codes match.	Bekräfta på båda enheterna bara om koderna är lika.
+Codes match	Koderna är lika
+In Telegram, open Settings, Devices, then Link Desktop Device. Scan and return to the same browser tab.	Öppna Inställningar i Telegram, välj Enheter och sedan Länka dator. Skanna och återgå till samma webbläsarflik.
+Return to the same browser tab on your phone for two-step verification.	Gå tillbaka till samma webbläsarflik på mobilen för tvåstegsverifiering.
+Is this your Telegram account?	Är det här ditt Telegram-konto?
+Pairing expired. Start again.	Parkopplingen har gått ut. Börja om.
+If you approved this sign-in, remove it in Telegram under Settings and Devices.	Om du godkände inloggningen kan du avsluta sessionen i Telegram under Inställningar och Enheter.

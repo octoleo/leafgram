@@ -18,6 +18,14 @@ local function login_rows(schema)
     local wanted = {
         invokeWithLayer = true, initConnection = true,
         ["auth.exportLoginToken"] = true, ["auth.loginToken"] = true,
+        updateLoginToken = true, updateShort = true, updates = true, updatesCombined = true,
+        ["auth.loginTokenMigrateTo"] = true, ["auth.importLoginToken"] = true,
+        ["account.getPassword"] = true, ["account.password"] = true,
+        passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow = true,
+        passwordKdfAlgoUnknown = true, securePasswordKdfAlgoUnknown = true,
+        securePasswordKdfAlgoSHA512 = true, securePasswordKdfAlgoPBKDF2HMACSHA512iter100000 = true,
+        ["auth.checkPassword"] = true, inputCheckPasswordSRP = true,
+        ["auth.loginTokenSuccess"] = true, ["auth.authorization"] = true, user = true,
     }
     local rows = {("return {layer = %d,\n"):format(schema.layer)}
     for i = 0, 63 do

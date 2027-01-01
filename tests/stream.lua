@@ -94,6 +94,35 @@ assert(t.results[6] == first)
 t:exchange(("x"):rep(72))
 assert(t.results[7] == "invalid_body" and #ws.sent == 6)
 
+-- Phone assistance temporarily needs the one WebSocket slot. XTApp still
+-- reports busy while the previous socket is closing. Only on_close permits
+-- the next connection, including when the previous close was already pending.
+for _, closing in ipairs({false, true}) do
+    t = host()
+    t:exchange()
+    ws = t.sockets[1]
+    ws:open()
+    ws:reply(first)
+    if closing then ws:chunk("invalid", false) end
+    t.busy = true
+    local releases = 0
+    t.channel:close(function()
+        releases = releases + 1
+        assert(not t.busy, "released XTApp slot before on_close")
+    end)
+    assert(ws.closes == 1 and releases == 0)
+    ws:reply(second)
+    assert(releases == 0 and #t.results == 1)
+    t.busy = false
+    ws:closed()
+    ws:closed()
+    assert(releases == 1 and #t.results == 1)
+end
+t = host()
+local idle = false
+t.channel:close(function() idle = true end)
+assert(idle and #t.sockets == 0)
+
 -- A failed request is never replayed. Only a new exchange opens a socket.
 t = host()
 t:exchange()

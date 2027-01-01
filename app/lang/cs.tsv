@@ -251,3 +251,15 @@ Lookup @username	Najít @username
 Enter a Telegram username.	Zadejte uživatelské jméno v Telegramu.
 No available user found.	Uživatel nebyl nalezen nebo není dostupný.
 Open chat	Otevřít chat
+
+Sign in with phone	Přihlásit se telefonem
+Use reader only	Použít pouze čtečku
+A trusted phone speeds up sign-in. Its browser helps create your Telegram key and handles two-step verification.	S důvěryhodným telefonem se přihlásíte rychleji. Jeho prohlížeč pomůže vytvořit klíč pro Telegram a zajistí dvoufázové ověření.
+Scan with your phone camera. Open only this site.	Naskenujte fotoaparátem telefonu. Otevřete pouze tento web.
+Confirm on both devices only if the codes match.	Potvrďte na obou zařízeních, pouze pokud se kódy shodují.
+Codes match	Kódy se shodují
+In Telegram, open Settings, Devices, then Link Desktop Device. Scan and return to the same browser tab.	V Telegramu otevřete Nastavení, Zařízení a pak Připojit počítač. Naskenujte kód a vraťte se na stejnou kartu prohlížeče.
+Return to the same browser tab on your phone for two-step verification.	Pro dvoufázové ověření se vraťte na stejnou kartu prohlížeče v telefonu.
+Is this your Telegram account?	Je to váš účet Telegram?
+Pairing expired. Start again.	Čas pro párování vypršel. Začněte znovu.
+If you approved this sign-in, remove it in Telegram under Settings and Devices.	Pokud jste přihlášení schválili, ukončete relaci v Telegramu v nabídce Nastavení a Zařízení.

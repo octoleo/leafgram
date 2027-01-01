@@ -49,7 +49,7 @@ end
 
 -- Only this unauthenticated first request can start a second transport.
 -- Never repeat an RPC or forward account/session data to another server.
-return function(ctx, done, dc, data)
+return function(ctx, done, dc, data, assisted)
     dc = dc or 2
     local io = xtapp.new(ctx)
     local job, current, closed = {}, nil, false
@@ -74,6 +74,9 @@ return function(ctx, done, dc, data)
     -- session needs a separate one before sending its encrypted request.
     local login = type(data) == "string" and #data == 40 and data:sub(1,8) == zero
         and data:byte(9) % 4 == 0 and data:sub(17,24) == string.pack("<I4I4", 20, req_pq_multi)
+    -- An assisted attempt already has a key. Only the synthetic public
+    -- hello is eligible for the short timeout, never the encrypted RPC.
+    local foreground = login or assisted
     local packet, nonce
     if login then
         packet, nonce = data, data:sub(25)
@@ -92,14 +95,14 @@ return function(ctx, done, dc, data)
             and (err == "invalid_response" or err == "unexpected_response"
                 or err == "http_404" or err == "http_403" or err == "io_error" or err == "timeout"
                 -- XTApp counts joining saved Wi-Fi against the first deadline.
-                or (login and err == "no_network")
+                or (foreground and err == "no_network")
                 or (type(err) == "string" and err:match("^http_5%d%d$"))) then
             -- The login stream carries the hello and stays open for the QR.
-            if login then return finish(true, nil, "WSS") end
+            if foreground then return finish(true, nil, "WSS") end
             return websocket(err)
         end
         finish(nil, err)
-    end, login and 2000 or nil)
+    end, foreground and 2000 or nil)
     if not current and not closed then current = http end
     return job
 end

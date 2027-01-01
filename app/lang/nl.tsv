@@ -251,3 +251,15 @@ Lookup @username	@username zoeken
 Enter a Telegram username.	Voer een Telegram-gebruikersnaam in.
 No available user found.	Geen beschikbare gebruiker gevonden.
 Open chat	Chat openen
+
+Sign in with phone	Inloggen met telefoon
+Use reader only	Alleen de lezer gebruiken
+A trusted phone speeds up sign-in. Its browser helps create your Telegram key and handles two-step verification.	Met een vertrouwde telefoon gaat inloggen sneller. De browser helpt je Telegram-sleutel aan te maken en voert de tweestapsverificatie uit.
+Scan with your phone camera. Open only this site.	Scan met de telefooncamera. Open alleen deze site.
+Confirm on both devices only if the codes match.	Bevestig alleen op beide apparaten als de codes overeenkomen.
+Codes match	Codes komen overeen
+In Telegram, open Settings, Devices, then Link Desktop Device. Scan and return to the same browser tab.	Open in Telegram Instellingen, Apparaten en dan Desktopapparaat koppelen. Scan en ga terug naar hetzelfde tabblad.
+Return to the same browser tab on your phone for two-step verification.	Ga voor tweestapsverificatie terug naar hetzelfde tabblad in de browser op je telefoon.
+Is this your Telegram account?	Is dit jouw Telegram-account?
+Pairing expired. Start again.	Koppeling verlopen. Begin opnieuw.
+If you approved this sign-in, remove it in Telegram under Settings and Devices.	Heb je deze aanmelding goedgekeurd? Beëindig de sessie dan in Telegram via Instellingen en Apparaten.

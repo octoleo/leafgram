@@ -8,14 +8,27 @@ on:
 permissions:
   contents: read
 
+env:
+  WRANGLER_SEND_METRICS: 'false'
+
 jobs:
   reader:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 15
+    outputs:
+      url: ${{ steps.phone.outputs.url }}
+      relay: ${{ steps.phone.outputs.relay }}
+      publish: ${{ steps.phone.outputs.publish }}
+      assets: ${{ steps.build.outputs.assets }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          fetch-depth: 0
           persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: 24
+          package-manager-cache: false
       - name: Fetch pinned LuaGram with native authorization
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -46,11 +59,119 @@ jobs:
         run: |
           node tests/seal-studio.mjs
           LUA="$RUNNER_TEMP/lua" LUAGRAM_ROOT=.tools/luagram bash tests/distribution.sh
+      - name: Test phone code, relay and protocol interoperability
+        run: |
+          node tests/phone-config.mjs
+          npm --prefix phone ci --ignore-scripts
+          npm --prefix phone test
+          LUA="$RUNNER_TEMP/lua" LUAGRAM_ROOT=.tools/luagram bash tests/phone.sh
+      - name: Resolve public origins and changed deployment inputs
+        id: phone
+        if: github.repository == 'octoleo/papergram' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          PAPERGRAM_PHONE_URL: ${{ vars.PAPERGRAM_PHONE_URL }}
+          PAPERGRAM_RELAY_URL: ${{ vars.PAPERGRAM_RELAY_URL }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          node tools/phone-config.mjs --github-output >> "$GITHUB_OUTPUT"
+          if [[ -z "$PAPERGRAM_PHONE_URL" ]]; then
+            echo "Phone sign-in disabled. See docs/cloudflare.md to enable it." >> "$GITHUB_STEP_SUMMARY"
+          elif [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]] ||
+            ! git diff --quiet "$BEFORE" HEAD -- phone tools/phone-config.mjs .github/workflows/reader.yml; then
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Build and exercise the Worker locally without credentials
+        id: build
+        working-directory: phone
+        env:
+          PAPERGRAM_PHONE_URL: ${{ steps.phone.outputs.url }}
+          PAPERGRAM_RELAY_URL: ${{ steps.phone.outputs.relay }}
+        run: |
+          npm run build
+          npm run smoke
+          npx --no-install wrangler deploy --config relay/wrangler.jsonc --dry-run \
+            --var "HELPER_ORIGIN:${PAPERGRAM_PHONE_URL:-https://phone.example.org}"
+          echo "assets=$(find dist -type f -print0 | sort -z | xargs -0 sha256sum | sha256sum | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+
+  cloudflare:
+    name: Deploy Papergram pairing
+    needs: reader
+    if: >-
+      github.repository == 'octoleo/papergram' && github.ref == 'refs/heads/main' &&
+      github.event_name != 'pull_request' && needs.reader.outputs.publish == 'true'
+    environment: papergram-cloudflare
+    concurrency: papergram-cloudflare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: phone
+    env:
+      PAPERGRAM_PHONE_URL: ${{ needs.reader.outputs.url }}
+      PAPERGRAM_RELAY_URL: ${{ needs.reader.outputs.relay }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Build with the tested dependency lock
+        env:
+          TESTED_ASSETS: ${{ needs.reader.outputs.assets }}
+        run: |
+          npm ci --ignore-scripts
+          npm run build
+          test "$(find dist -type f -print0 | sort -z | xargs -0 sha256sum | sha256sum | cut -d' ' -f1)" = "$TESTED_ASSETS" ||
+            { echo '::error::Asset digest differs from the tested build.'; exit 1; }
+      - name: Reject stale runs or approvals
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA" ||
+            { echo '::error::Run the workflow on current main.'; exit 1; }
+      - name: Publish assets, relay and Durable Object migrations
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          [[ "$CLOUDFLARE_ACCOUNT_ID" =~ ^[a-fA-F0-9]{32}$ ]] ||
+            { echo '::error::Set CLOUDFLARE_ACCOUNT_ID to the 32-digit hexadecimal account ID.'; exit 1; }
+          : "${CLOUDFLARE_API_TOKEN:?Set the CLOUDFLARE_API_TOKEN environment secret}"
+          npx --no-install wrangler deploy --config relay/wrangler.jsonc --var "HELPER_ORIGIN:$PAPERGRAM_PHONE_URL"
+      - name: Verify live relay and published helper assets
+        run: |
+          fetch_public() {
+            curl -fsS --max-time 10 --compressed --proto '=https' \
+              -A 'Papergram-CI/1 (+https://github.com/octoleo/papergram)' "$1"
+          }
+          verify_release() {
+            fetch_public "$PAPERGRAM_RELAY_URL/health" | jq -e '.ok == true and .protocol == 1' >/dev/null || return 1
+            fetch_public "$PAPERGRAM_PHONE_URL/" | cmp -s - dist/index.html || return 1
+            shopt -s globstar nullglob
+            for asset in dist/**/*.{js,mjs,css,wasm}; do
+              fetch_public "$PAPERGRAM_PHONE_URL/${asset#dist/}" | cmp -s - "$asset" || return 1
+            done
+          }
+          for attempt in {1..12}; do
+            if verify_release; then
+              echo "Verified $PAPERGRAM_RELAY_URL/health and $PAPERGRAM_PHONE_URL/." >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo '::error::Check the origins, domain routing and published assets in docs/cloudflare.md.'
+          exit 1
 
   distribution:
     name: Build Papergram for Studio and all readers
-    needs: reader
-    if: github.repository == 'octoleo/papergram' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: [reader, cloudflare]
+    if: >-
+      !cancelled() && github.repository == 'octoleo/papergram' && github.ref == 'refs/heads/main' &&
+      github.event_name != 'pull_request' && needs.reader.result == 'success' &&
+      (needs.cloudflare.result == 'success' ||
+       (needs.reader.outputs.publish != 'true' && needs.cloudflare.result == 'skipped'))
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     environment: papergram-studio
@@ -66,6 +187,9 @@ jobs:
           path: .tools/luagram
           persist-credentials: false
       - name: Stage the tested app without credentials
+        env:
+          PAPERGRAM_PHONE_URL: ${{ needs.reader.outputs.url }}
+          PAPERGRAM_RELAY_URL: ${{ needs.reader.outputs.relay }}
         run: |
           sudo apt-get update
           sudo apt-get install -y lua5.4

@@ -120,6 +120,7 @@ function M.new(ctx, io, dc)
             on_close = function(_, _, _, _, why)
                 if link ~= conn then return end
                 link = nil
+                if conn.released then return conn.released() end
                 if not conn.closing and pending then complete(pending, nil, why or "io_error") end
             end,
         })
@@ -178,8 +179,12 @@ function M.new(ctx, io, dc)
         return schedule(nil, done, true)
     end
 
-    function channel:close()
+    function channel:close(released)
         closed = true
+        if released then
+            if not link then return released() end
+            link.released = released
+        end
         if pending then pending:cancel() else disconnect() end
     end
     return channel

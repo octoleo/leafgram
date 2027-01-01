@@ -251,3 +251,15 @@ Lookup @username	Cari @username
 Enter a Telegram username.	Masukkan nama pengguna Telegram.
 No available user found.	Tidak ada pengguna yang tersedia.
 Open chat	Buka obrolan
+
+Sign in with phone	Masuk lewat ponsel
+Use reader only	Gunakan pembaca saja
+A trusted phone speeds up sign-in. Its browser helps create your Telegram key and handles two-step verification.	Ponsel tepercaya mempercepat proses masuk. Perambannya membantu membuat kunci Telegram dan menangani verifikasi dua langkah.
+Scan with your phone camera. Open only this site.	Pindai dengan kamera ponsel. Buka hanya situs ini.
+Confirm on both devices only if the codes match.	Konfirmasikan di kedua perangkat hanya jika kodenya sama.
+Codes match	Kode sama
+In Telegram, open Settings, Devices, then Link Desktop Device. Scan and return to the same browser tab.	Di Telegram, buka Pengaturan, Perangkat, lalu Hubungkan Perangkat Desktop. Pindai dan kembali ke tab peramban yang sama.
+Return to the same browser tab on your phone for two-step verification.	Kembali ke tab peramban yang sama di ponsel untuk verifikasi dua langkah.
+Is this your Telegram account?	Apakah ini akun Telegram Anda?
+Pairing expired. Start again.	Waktu pemasangan habis. Mulai lagi.
+If you approved this sign-in, remove it in Telegram under Settings and Devices.	Jika Anda menyetujui proses masuk ini, akhiri sesi di Telegram melalui Pengaturan dan Perangkat.

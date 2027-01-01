@@ -69,12 +69,17 @@ local function login_error(err)
     if err == "invalid_key" then return unavailable(tr("This reader cannot protect a saved session.")) end
     if err == "key_unavailable" then return unavailable(tr("Papergram could not start a secure Telegram connection.")) end
     if err == "network_error" then return unavailable(tr("Telegram request failed")) end
+    if err == "uncertain" then
+        return info(tr("Session not saved"), tr("If you approved this sign-in, remove it in Telegram under Settings and Devices."))
+    end
     if err == "locked" then
         return ui:show({title = tr("Could not link"), back = home, actions = {
             {text = tr("Try again"), run = link}, {text = tr("Forget this reader"), run = function() forget(home) end},
         }})
     end
     local messages = {
+        expired = tr("Pairing expired. Start again."),
+        phone_offline = tr("No connection"),
         invalid_clock = tr("Check the date and time on your reader."),
         keyboard_unavailable = tr("Keyboard unavailable"),
         qr_unavailable = tr("QR unavailable"),
@@ -82,7 +87,7 @@ local function login_error(err)
     info(tr("Could not link"), messages[err] or tr("Telegram could not confirm the sign-in. Try again."))
 end
 
-function link()
+function link(phone)
     local saved = vault.exists(ctx)
     local page = ui:show({title = saved and tr("Refreshing chats…") or tr("Link with Telegram"),
         body = not saved and tr("Checking Telegram…") or nil,
@@ -147,7 +152,8 @@ function link()
             finished, flow = true, nil
             if status ~= "authorized" then return login_error(value) end
             -- Verify the saved bytes before fetching personal data.
-            local saved_session = vault.seal(ctx, value, access.key) and vault.load(ctx, access.key)
+            local saved_session = vault.exists(ctx) == false and vault.seal(ctx, value, access.key)
+                and vault.load(ctx, access.key)
             if not saved_session or saved_session.auth_key ~= value.auth_key or saved_session.dc ~= value.dc
                 or saved_session.api_id ~= value.api_id then
                 detail.io.close()
@@ -156,18 +162,29 @@ function link()
             sessionKey = access.key
             open(saved_session, detail)
         end
-        if flow and flow:sign_in(notify) then return end
-        local pending = require("login").start(ctx, access.login, notify)
+        local pending
+        if phone then
+            pending = require("phone").start(ctx, ui, access.login, notify)
+        else
+            if flow and flow:sign_in(notify) then return end
+            pending = require("login").start(ctx, access.login, notify)
+        end
         if finished then pending:cancel() else flow = pending end
     end, page)
     if ui:active(page) then opening = job end
 end
 
 local function welcome()
-    ui:show({welcome = true, actions = {{text = tr("Sign in"), run = link}}})
+    local function sign_in()
+        if require("phone_config").url then return require("phone").choose(ui, link, home) end
+        link()
+    end
+    ui:show({welcome = true, actions = {{text = tr("Sign in"), run = sign_in}}})
 end
 
 local function prepare_login()
+    -- The user must choose before either route opens XTApp's single socket.
+    if require("phone_config").url then return end
     -- The first Telegram request also wakes saved Wi-Fi on XTApp.
     local login, registration = require("login"), require("app_registration")
     if login.configured(registration) then flow = login.start(ctx, registration) end

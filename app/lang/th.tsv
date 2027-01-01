@@ -251,3 +251,15 @@ Lookup @username	ค้นหา @username
 Enter a Telegram username.	ป้อนชื่อผู้ใช้ Telegram
 No available user found.	ไม่พบผู้ใช้ที่แชตด้วยได้
 Open chat	เปิดแชต
+
+Sign in with phone	เข้าสู่ระบบด้วยโทรศัพท์
+Use reader only	ใช้เครื่องอ่านเท่านั้น
+A trusted phone speeds up sign-in. Its browser helps create your Telegram key and handles two-step verification.	ใช้โทรศัพท์ที่เชื่อถือได้เพื่อเข้าสู่ระบบเร็วขึ้น เบราว์เซอร์จะช่วยสร้างคีย์ Telegram และจัดการการยืนยันสองขั้นตอน
+Scan with your phone camera. Open only this site.	สแกนด้วยกล้องโทรศัพท์ เปิดเฉพาะเว็บไซต์นี้
+Confirm on both devices only if the codes match.	ยืนยันบนอุปกรณ์ทั้งสองเครื่องเมื่อรหัสตรงกันเท่านั้น
+Codes match	รหัสตรงกัน
+In Telegram, open Settings, Devices, then Link Desktop Device. Scan and return to the same browser tab.	ใน Telegram เปิดการตั้งค่า อุปกรณ์ แล้วเลือกเชื่อมโยงอุปกรณ์เดสก์ท็อป สแกนแล้วกลับไปที่แท็บเดิมในเบราว์เซอร์
+Return to the same browser tab on your phone for two-step verification.	กลับไปที่แท็บเดิมในเบราว์เซอร์บนโทรศัพท์เพื่อยืนยันสองขั้นตอน
+Is this your Telegram account?	นี่คือบัญชี Telegram ของคุณใช่ไหม
+Pairing expired. Start again.	การจับคู่หมดเวลาแล้ว เริ่มใหม่อีกครั้ง
+If you approved this sign-in, remove it in Telegram under Settings and Devices.	หากคุณอนุมัติการเข้าสู่ระบบนี้ ให้จบเซสชันใน Telegram ที่การตั้งค่า แล้วเลือกอุปกรณ์

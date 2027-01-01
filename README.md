@@ -6,9 +6,14 @@
 
 ## Sign in with Telegram
 
-Connect your Xteink to Wi-Fi, open Papergram and choose **Sign in**. On your phone, open **Telegram → Settings → Devices → Link Desktop Device** and scan the code on the reader. If Telegram requests your two-step verification password, enter it on the reader. The same steps apply in [Studio](https://inkapp.xteink.com/studio). You can set an optional app PIN later in Settings.
+Connect your reader to Wi-Fi and choose **Sign in**. Builds configured for [phone assistance](docs/cloudflare.md) offer two routes.
 
-The standalone Xteink package connects directly to Telegram. The publisher includes the Telegram app ID and API hash at build time. You need no developer credentials, publisher approval or extra service. Each installation generates its own random 32-byte key in app-private storage and encrypts its Telegram session with AES-256-GCM. See [session storage](docs/reader.md#session-storage-and-standby) for the limits of this protection.
+- **Sign in with phone** uses a trusted phone for the expensive connection setup and optional two-step verification. Scan the first QR with the phone camera. Check the website and match the six digits on both screens. In Telegram, open **Settings → Devices → Link Desktop Device** and scan the second code on your reader. Return to the same browser tab, then confirm your account on the reader.
+- **Use reader only** does the work on the reader. Scan its Telegram QR in the Devices menu. If prompted, enter your password on the reader. This is the default for builds without a phone helper.
+
+Only use a pairing QR from your own reader. The browser handles a fresh Telegram connection key and, when needed, your password. Trust in the page publisher matters. The relay forwards encrypted messages. Papergram sends the Telegram login requests directly and stores the resulting session in the reader’s local vault. After login, the phone and relay are unnecessary for messaging, standby and sign-in restoration.
+
+See [sign-in and recovery](docs/reader.md), [trust and testing](docs/phone.md) and [Cloudflare and GitHub setup](docs/cloudflare.md).
 
 The inbox shows your Telegram name and photo above the six most recent conversations. Read channels, reply to individual messages, react, or check a photo in a larger view. The private X4 Pro simulator has been tested with a real account, including session restore, photos and a reversible channel reaction. Hardware and unattended network wakes still need testing.
 

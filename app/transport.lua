@@ -33,6 +33,16 @@ function M.new(ctx)
         reset()
     end
 
+    -- A phone-assisted exchange temporarily uses XTApp's single socket.
+    -- Release only an idle connection. Retain the Telegram client and salt.
+    function io.suspend(done)
+        assert(not pending and not closed)
+        local previous = channel
+        channel, protocol, dc = nil, nil, nil
+        if previous then return previous:close(done) end
+        done()
+    end
+
     function io.post(url, data, done)
         if closed then return done(nil, "inactive") end
         if pending then return done(nil, "transport_busy") end
@@ -88,7 +98,7 @@ function M.new(ctx)
                         if active then return end
                     end
                     return complete(nil, route or err)
-                end, dc, data)
+                end, dc, data, io.assisted)
                 if not answered then active = hello end
             end
             choose()
