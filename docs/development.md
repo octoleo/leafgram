@@ -24,7 +24,7 @@ node tests/seal-studio.mjs
 LUA=lua5.4 bash tests/distribution.sh
 ```
 
-The suite stages a credential-free tree under `dist/test`. It checks the upstream hashes and applies `tools/patches` only to the staged copy. The first QR uses four declarations from the pinned Telegram schema. Other lookups load the full schema on demand. Every bucket must still match the pinned library.
+The suite stages a credential-free tree under `dist/test`. It checks the upstream hashes and applies `tools/patches` only to the staged copy. A small set of pinned declarations covers the Telegram QR, scan, migration and password flow. The staged public-value validator reuses LuaGram’s group checks without initializing arithmetic tables for phone-assisted proofs. Other lookups load the full schema on demand. Every bucket must still match the pinned library.
 
 At build time, `tools/package-loop.lua` expands the fixed inner loop of LuaGram’s 2048-bit product so Lua keeps the working values in local registers. All models run the same Lua code. The suite checks the staged implementation against LuaGram’s independent key exchange and two-step verification vectors. The [emoji inputs](emoji.md) also have checksums.
 
@@ -55,3 +55,18 @@ The `papergram-distribution` artifact carries the same release files. Because th
 2. In the publisher's trusted Studio workspace, the build-only helper `tools/delivery.lua` uses `tools/studio-key.lua` to open the verified `app_registration.lua.sealed` payload. It accepts only the fixed application module format. For a new publisher workspace, `studio_key.prepare(ctx)` produces the public build key. Keep the private key in the workspace.
 3. Save the result directly as `app_registration.lua` in the extracted release directory. Remove the temporary transfer file and the sealed input. Exclude all build helpers from the installation. The release must match a local build made with the same application credentials.
 4. Run this directory in Studio, check the project revision and diagnostics, then push that same revision to the test reader. Never distribute the offline test tree. Keep the project binding when updating an existing workspace. See [reader checks](reader.md#live-checks-before-release) for hardware qualification.
+
+## Optional phone sign-in
+
+The browser, relay and device pairing UI live in Papergram. Follow the [deployment guide](cloudflare.md) to configure a build and the [phone protocol guide](phone.md) to verify it. Use Node 24 and a Chromium browser. Run the following after the ordinary suite, with the same Lua and LuaGram selections. To use a nonstandard browser location, set CHROME_BIN to its executable.
+
+```bash
+npm --prefix phone ci --ignore-scripts
+npm --prefix phone test
+LUA=lua5.4 bash tests/phone.sh
+npm --prefix phone run build
+npm --prefix phone run smoke
+(cd phone && npx --no-install wrangler deploy --config relay/wrangler.jsonc --dry-run)
+```
+
+The interoperability test stages test-only public origins and synthetic account responses. Rebuild the intended package before delivery. For a local release set PAPERGRAM_PHONE_URL in the same shell that runs tools/bundle. Leave it unset to build a standalone package.

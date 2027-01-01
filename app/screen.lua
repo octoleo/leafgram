@@ -105,7 +105,7 @@ local function standard(ctx, g, page, focus, f)
         if limit > y + 12 then
             local font = page.body_font or (page.settings and fonts.small or fonts.medium)
             emoji.text_box(g, x, y, w, limit - y - 12, page.body, {font = font, line_gap = 5,
-                wrap = "word", align = page.qr and "center" or "left", overflow = "ellipsis"})
+                wrap = page.body_wrap or "word", align = page.qr and "center" or "left", overflow = "ellipsis"})
         end
     end
     for i, item in ipairs(page.actions) do

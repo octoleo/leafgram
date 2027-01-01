@@ -251,3 +251,15 @@ Lookup @username	@username で検索
 Enter a Telegram username.	Telegram のユーザー名を入力してください。
 No available user found.	チャットできるユーザーが見つかりません。
 Open chat	チャットを開く
+
+Sign in with phone	スマホでログイン
+Use reader only	リーダーのみを使用
+A trusted phone speeds up sign-in. Its browser helps create your Telegram key and handles two-step verification.	信頼できるスマホを使うと、ログインが速くなります。ブラウザーが Telegram の鍵の作成を補助し、2 段階認証を行います。
+Scan with your phone camera. Open only this site.	スマホのカメラで読み取り、このサイトだけを開いてください。
+Confirm on both devices only if the codes match.	コードが一致する場合のみ、両方の端末で確認してください。
+Codes match	コードが一致しました
+In Telegram, open Settings, Devices, then Link Desktop Device. Scan and return to the same browser tab.	Telegram の「設定」→「端末」→「デスクトップ端末をリンク」で読み取り、元のブラウザーのタブに戻ってください。
+Return to the same browser tab on your phone for two-step verification.	2 段階認証のため、スマホのブラウザーで元のタブに戻ってください。
+Is this your Telegram account?	これはご自身の Telegram アカウントですか？
+Pairing expired. Start again.	ペアリングの有効期限が切れました。最初からやり直してください。
+If you approved this sign-in, remove it in Telegram under Settings and Devices.	このログインを承認した場合は、Telegram の「設定」→「端末」で該当のセッションを終了してください。

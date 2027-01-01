@@ -251,3 +251,15 @@ Lookup @username	查找 @username
 Enter a Telegram username.	请输入 Telegram 用户名。
 No available user found.	未找到可聊天的用户。
 Open chat	打开聊天
+
+Sign in with phone	用手机登录
+Use reader only	仅使用阅读器
+A trusted phone speeds up sign-in. Its browser helps create your Telegram key and handles two-step verification.	使用可信的手机可加快登录。手机浏览器将协助生成 Telegram 密钥并处理两步验证。
+Scan with your phone camera. Open only this site.	用手机相机扫码。请只打开以下网站。
+Confirm on both devices only if the codes match.	仅在验证码一致时，才在两台设备上确认。
+Codes match	验证码一致
+In Telegram, open Settings, Devices, then Link Desktop Device. Scan and return to the same browser tab.	在 Telegram 中依次打开“设置”、“设备”、“连接桌面设备”。扫码后，请返回原来的浏览器标签页。
+Return to the same browser tab on your phone for two-step verification.	请返回手机浏览器原来的标签页，完成两步验证。
+Is this your Telegram account?	这是你的 Telegram 账号吗？
+Pairing expired. Start again.	配对已过期。请重新开始。
+If you approved this sign-in, remove it in Telegram under Settings and Devices.	如果你批准了此次登录，请在 Telegram 的“设置”、“设备”中结束该会话。

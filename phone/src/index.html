@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Sign in with your phone · Papergram</title>
+  <link rel="icon" href="/plane.png">
+  <link rel="stylesheet" href="/STYLE_PATH">
+  <script defer src="/SCRIPT_PATH" integrity="SCRIPT_INTEGRITY"></script>
+</head>
+<body>
+  <main>
+    <header><img src="/plane.png" alt="" width="48" height="48"><strong>Papergram</strong></header>
+    <article aria-live="polite">
+      <small id="step">DEVICE PAIRING</small>
+      <h1 id="title">Sign in on your reader</h1>
+      <p id="message">Use a modern browser with JavaScript and Web Crypto enabled.</p>
+      <section id="compare" hidden>
+        <output id="digits" aria-label="Comparison code"></output>
+        <p>This browser will prepare your new connection key and, if needed, handle your two-step password. Use only a phone you trust.</p>
+        <button id="yes" type="button">Codes match</button>
+      </section>
+      <form id="form" hidden autocomplete="off">
+        <label for="password">Telegram two-step password</label>
+        <input type="password" id="password" autocomplete="off" autocapitalize="none" spellcheck="false" required maxlength="1024">
+        <button type="submit">Continue on reader</button>
+      </form>
+      <p id="network" hidden>Reconnecting…</p>
+      <button id="cancel" type="button" hidden>Cancel pairing</button>
+    </article>
+    <footer>Only pair a reader you hold in your hands. Never use a pairing link sent by someone else. Papergram is an independent Telegram client.</footer>
+  </main>
+</body>
+</html>

@@ -39,6 +39,7 @@ modules=(
     pin pin_guard keypad about dashboard
     avatars photos jpeg luma raster stripped tones emoji emoji_map reactions reaction_picker
     deletion service sponsored identity login vault probe network
+    phone phone_channel phone_login
     socket wire transport stream lock standby provider receive
 )
 for module in "${modules[@]}"; do
@@ -54,6 +55,7 @@ copy_file app/manifest.json manifest.json
 version=$(sed -n 's/^ *"version": *"\([0-9][0-9.]*\)",* *$/\1/p' "$stage/manifest.json")
 [[ $version =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Invalid app version" >&2; exit 1; }
 printf 'return "%s"\n' "$version" > "$stage/app_version.lua"
+node tools/phone-config.mjs > "$stage/phone_config.lua"
 copy_file app/assets/app_icon_s.png assets/app_icon_s.png
 copy_file app/assets/app_icon_l.png assets/app_icon_l.png
 copy_file app/assets/plane.png assets/plane.png
@@ -72,7 +74,7 @@ while read -r digest module; do
 done < tools/luagram.sha256
 (cd "$stage" && sha256sum --strict --quiet --check ../../tools/luagram.sha256)
 # Apply only to the verified staging copy of the pinned release.
-for module in messages peers xtapp tl; do
+for module in messages peers xtapp tl big; do
     patch --quiet --batch --forward --fuzz=0 -d "$stage" -p1 < "tools/patches/$module.patch"
 done
 "${LUA:-lua}" tools/package-schema.lua "$stage"

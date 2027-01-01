@@ -251,3 +251,15 @@ Lookup @username	Chercher @username
 Enter a Telegram username.	Saisissez un nom d’utilisateur Telegram.
 No available user found.	Utilisateur introuvable ou indisponible.
 Open chat	Ouvrir le chat
+
+Sign in with phone	Connexion avec le téléphone
+Use reader only	Utiliser la liseuse seule
+A trusted phone speeds up sign-in. Its browser helps create your Telegram key and handles two-step verification.	Un téléphone de confiance accélère la connexion. Son navigateur aide à créer votre clé Telegram et gère la vérification en deux étapes.
+Scan with your phone camera. Open only this site.	Scannez avec l’appareil photo du téléphone. Ouvrez uniquement ce site.
+Confirm on both devices only if the codes match.	Ne confirmez sur les deux appareils que si les codes sont identiques.
+Codes match	Codes identiques
+In Telegram, open Settings, Devices, then Link Desktop Device. Scan and return to the same browser tab.	Dans Telegram, ouvrez Paramètres, Appareils, puis Connecter un ordinateur. Scannez le code et revenez au même onglet du navigateur.
+Return to the same browser tab on your phone for two-step verification.	Pour la vérification en deux étapes, revenez au même onglet du navigateur de votre téléphone.
+Is this your Telegram account?	Est-ce votre compte Telegram ?
+Pairing expired. Start again.	Association expirée. Recommencez.
+If you approved this sign-in, remove it in Telegram under Settings and Devices.	Si vous avez approuvé cette connexion, fermez la session dans Telegram sous Paramètres, puis Appareils.

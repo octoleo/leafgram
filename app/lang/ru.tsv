@@ -251,3 +251,15 @@ Lookup @username	Найти @username
 Enter a Telegram username.	Введите имя пользователя Telegram.
 No available user found.	Доступных пользователей не найдено.
 Open chat	Открыть чат
+
+Sign in with phone	Войти с телефона
+Use reader only	Только на ридере
+A trusted phone speeds up sign-in. Its browser helps create your Telegram key and handles two-step verification.	Надёжный телефон ускоряет вход. Его браузер помогает создать ключ Telegram и выполняет двухэтапную проверку.
+Scan with your phone camera. Open only this site.	Сканируйте камерой телефона. Открывайте только этот сайт.
+Confirm on both devices only if the codes match.	Подтвердите на обоих устройствах, только если коды совпадают.
+Codes match	Коды совпадают
+In Telegram, open Settings, Devices, then Link Desktop Device. Scan and return to the same browser tab.	В Telegram откройте Настройки, Устройства, затем Подключить устройство. Сканируйте код и вернитесь в ту же вкладку браузера.
+Return to the same browser tab on your phone for two-step verification.	Для двухэтапной проверки вернитесь в ту же вкладку браузера на телефоне.
+Is this your Telegram account?	Это ваш аккаунт Telegram?
+Pairing expired. Start again.	Время сопряжения истекло. Начните заново.
+If you approved this sign-in, remove it in Telegram under Settings and Devices.	Если вы подтвердили вход, завершите этот сеанс в Telegram в разделе Настройки, Устройства.

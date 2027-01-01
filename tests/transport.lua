@@ -113,3 +113,16 @@ login.close()
 late(200)
 assert(responses == before)
 print("Single login request, Wi-Fi wake, prompt fallback and cancellation passed")
+
+-- An assisted login starts with an encrypted RPC. Bound only its public
+-- probe. On a timeout do not send a throwaway WebSocket or replay the RPC.
+local assisted = require("transport").new(ctx)
+assisted.assisted = true
+local probes = sockets
+assisted.post(mt.endpoint(2), private, record)
+assert(requests[#requests].timeout_ms == 2000 and #requests[#requests].body == 40)
+outstanding("timeout")
+assert(sockets == probes and not outstanding and streamDone)
+streamDone("authenticated")
+assert(status == "authenticated" and assisted.streaming())
+assisted.close()

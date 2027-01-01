@@ -1,0 +1,20 @@
+{
+  "name": "papergram-pair",
+  "main": "index.mjs",
+  "compatibility_date": "2026-05-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": false },
+  "assets": {
+    "directory": "../dist",
+    "run_worker_first": ["/health", "/v1/*"]
+  },
+  "durable_objects": {
+    "bindings": [{ "name": "ROOMS", "class_name": "PairRoom" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["PairRoom"] }],
+  "ratelimits": [
+    { "name": "PER_SOURCE", "namespace_id": "710031", "simple": { "limit": 24, "period": 60 } },
+    { "name": "PER_LOCATION", "namespace_id": "710032", "simple": { "limit": 300, "period": 60 } }
+  ]
+}

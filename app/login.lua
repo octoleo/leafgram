@@ -24,7 +24,7 @@ end
 
 -- On the welcome screen, request one token but wait for Sign in before
 -- displaying it or polling. Nothing is saved until Telegram authorizes us.
-function M.start(ctx, registration, notify)
+function M.start(ctx, registration, notify, assistant)
     local flow, stopped, timer, job, task, adapter, prepared = {}, false
     local awake_since
     local function awake(now)
@@ -53,8 +53,9 @@ function M.start(ctx, registration, notify)
         return flow
     end
 
-    local authorize = require("luagram.authorize")
+    local authorize = assistant or require("luagram.authorize")
     adapter = require("transport").new(ctx)
+    if assistant then adapter.assisted = true end
     local post, after = adapter.post, adapter.after
     -- Renew the idle hold only while foreground work is making progress.
     -- Use LuaGram's existing continuations, never an idle polling timer.
@@ -114,20 +115,21 @@ function M.start(ctx, registration, notify)
 
         -- The inbox refreshes its visible page. Stop decoding unsolicited
         -- updates for QR scans once the login is complete.
+        adapter.assisted = nil
         adapter.post, adapter.after, adapter.update = post, after, nil
         adapter, auth, registration = nil, nil, nil
         flow:cancel()
-        notify("authorized", session, client)
+        notify("authorized", session, client, user)
     end
 
     -- Only Telegram can request two-step verification. Each retry obtains
     -- new parameters. Only the SRP proof is serialized into a request.
     function flow:password(password)
         if stopped or not waiting then return end
-        if type(password) ~= "string" or password == "" then return fail("cancelled") end
+        if not assistant and (type(password) ~= "string" or password == "") then return fail("cancelled") end
         waiting = false
         awake(adapter.now())
-        notify("verifying")
+        if not assistant then notify("verifying") end
         if stopped then return end
         client:request({ _ = "account.getPassword" }, function(params)
             if stopped then return end
@@ -151,7 +153,7 @@ function M.start(ctx, registration, notify)
         local polling, hidden = false, false
         local function network_time()
             local now = adapter.now()
-            return now and now + (session.time_offset or 0)
+            return now and now + (client.transport and client.transport.offset or session.time_offset or 0)
         end
         local function tick()
             if stopped then return end
@@ -190,7 +192,7 @@ function M.start(ctx, registration, notify)
         end
         -- A delayed response can already be stale. Retry once without ever
         -- displaying it, then stop if the clock also rejects the new token.
-        if token.expires <= now then
+        if token.expires <= now or (assistant and token.expires - now < 12) then
             if stale then return fail("invalid_clock") end
             stale = true
             notify("refreshing")

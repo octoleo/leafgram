@@ -1,0 +1,19 @@
+--- a/luagram/big.lua
++++ b/luagram/big.lua
+@@ -177,2 +177 @@
+-local dh
+-function M.group(p, g, step)
++local function checked(p, g)
+@@ -180,0 +180,12 @@
++end
++
++-- A host computing the proof elsewhere only needs the existing public
++-- value check, not the full arithmetic tables built by new().
++function M.public_group(p, g)
++    checked(p, g)
++    return setmetatable({p = digits(p)}, Group)
++end
++
++local dh
++function M.group(p, g, step)
++    checked(p, g)

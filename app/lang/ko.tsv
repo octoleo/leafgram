@@ -251,3 +251,15 @@ Lookup @username	@username 검색
 Enter a Telegram username.	Telegram 사용자 이름을 입력하세요.
 No available user found.	대화할 수 있는 사용자를 찾지 못했습니다.
 Open chat	대화 열기
+
+Sign in with phone	휴대폰으로 로그인
+Use reader only	리더기만 사용
+A trusted phone speeds up sign-in. Its browser helps create your Telegram key and handles two-step verification.	신뢰할 수 있는 휴대폰으로 더 빠르게 로그인할 수 있습니다. 브라우저가 Telegram 키 생성을 돕고 2단계 인증을 처리합니다.
+Scan with your phone camera. Open only this site.	휴대폰 카메라로 스캔하세요. 이 사이트만 여세요.
+Confirm on both devices only if the codes match.	코드가 일치하는 경우에만 두 기기에서 확인하세요.
+Codes match	코드 일치
+In Telegram, open Settings, Devices, then Link Desktop Device. Scan and return to the same browser tab.	Telegram 설정에서 기기, 데스크톱 기기 연결을 차례로 여세요. 스캔 후 원래 브라우저 탭으로 돌아가세요.
+Return to the same browser tab on your phone for two-step verification.	2단계 인증을 위해 휴대폰 브라우저의 원래 탭으로 돌아가세요.
+Is this your Telegram account?	본인의 Telegram 계정인가요?
+Pairing expired. Start again.	연결 시간이 만료되었습니다. 다시 시작하세요.
+If you approved this sign-in, remove it in Telegram under Settings and Devices.	로그인을 승인했다면 Telegram 설정의 기기 메뉴에서 이 세션을 종료하세요.

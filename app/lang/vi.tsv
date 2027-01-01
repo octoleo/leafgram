@@ -251,3 +251,15 @@ Lookup @username	Tìm @username
 Enter a Telegram username.	Nhập tên người dùng Telegram.
 No available user found.	Không tìm thấy người dùng hoặc họ không khả dụng.
 Open chat	Mở chat
+
+Sign in with phone	Đăng nhập bằng điện thoại
+Use reader only	Chỉ dùng máy đọc sách
+A trusted phone speeds up sign-in. Its browser helps create your Telegram key and handles two-step verification.	Điện thoại đáng tin cậy giúp đăng nhập nhanh hơn. Trình duyệt hỗ trợ tạo khóa Telegram và xử lý xác minh hai bước.
+Scan with your phone camera. Open only this site.	Quét bằng camera điện thoại. Chỉ mở trang này.
+Confirm on both devices only if the codes match.	Chỉ xác nhận trên cả hai thiết bị nếu các mã khớp nhau.
+Codes match	Mã trùng khớp
+In Telegram, open Settings, Devices, then Link Desktop Device. Scan and return to the same browser tab.	Trong Telegram, mở Cài đặt, Thiết bị rồi Liên kết máy tính. Quét mã và quay lại đúng thẻ trình duyệt vừa mở.
+Return to the same browser tab on your phone for two-step verification.	Quay lại đúng thẻ trình duyệt trên điện thoại để xác minh hai bước.
+Is this your Telegram account?	Đây có phải tài khoản Telegram của bạn không?
+Pairing expired. Start again.	Đã hết hạn ghép nối. Hãy bắt đầu lại.
+If you approved this sign-in, remove it in Telegram under Settings and Devices.	Nếu đã phê duyệt lần đăng nhập này, hãy kết thúc phiên trong Telegram ở mục Cài đặt và Thiết bị.
